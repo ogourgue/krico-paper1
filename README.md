@@ -48,8 +48,7 @@ submitted version. Written for v3.0.0 so far:
   package of the clone gives back the stored outcome.
 
 The v3.0.0 outputs (`*/data/`) are produced from the full dataset on the
-laptop. Those of F2, S4, S5, S6 and S9 are committed; those of S2, F4, S7
-and S8 are not yet.
+laptop. Those of F2, S4, S5, S6, S2, F4, S7, S8 and S9 are committed.
 
 ## Folder naming
 
