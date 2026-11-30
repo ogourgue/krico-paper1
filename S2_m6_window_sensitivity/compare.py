@@ -1,225 +1,229 @@
 """
-S2 comparison: summarise the M6 window sweep.
+S2 comparison: the bracket of the advance window, per subarea, from
+data/window_sweep.nc.
 
-Reads data/m6_window_sweep.csv and reports, for each common cutoff:
+The reported classification (cutoff 09-30, which truncates nothing) gives
+the early cohorts a shorter detection window than the late ones, so its
+curve of recruitment potential is biased low at its early end and its peak
+is biased late. A common, shorter window takes advances away from the late
+cohorts instead: its curve is biased low at its late end and its peak is
+biased early. The peak date of each subarea is bracketed by the two.
 
-  - the domain-wide M6 fraction
-  - the climatological M6 share at the season endpoints (Nov 15, Mar 14)
-  - the seasonal slope, Nov 15 minus Mar 14, which is the quantity at issue
-  - the fraction of particles demoted
+For the domain and each release subarea, and for the two readings of
+recruitment (the on-shelf/slope class alone, and both classes):
 
-Censored is folded into M6 throughout, consistent with F3 and F4/F5.
+    per cutoff   season mean, peak and peak date of the curve, and the
+                 first and last spawning dates of the run of dates around
+                 the peak on which the curve stays at or above 90% of it
+    bracket      the earliest and the latest peak date over the cutoffs,
+                 and the constraint on each side of the reported window
 
-The September 30 cutoff truncates no cohort, so its row must reproduce the
-reported classification exactly: zero demotions, M6 45.8% -> 33.6%. That is
-the regression test, and it is checked rather than assumed.
+The definitions of the curve, season mean and peak are those of common.py,
+as in F2_phenology_curve/summary.py.
 
-Feb 29 cohorts carry no season day and are excluded from the endpoint and
-slope statistics, as in F2 and F3; they are retained in the domain-wide
-fraction.
+The constraint on each side of the window, from the reported
+classification: over the spawning dates before the 90% run, and over those
+after it, the constraint (M1, M3, M4, M5, or M6 with the censored
+particles) with the largest share of the releases, and the one whose share
+rises most from its mean inside the run. A side with no date (the run
+reaches the first or the last spawning date) is left empty: the window is
+cut off by the season that was simulated.
+
+Also, for the domain, the share of M6 (with the censored particles) on the
+first and the last spawning date under each cutoff, the comparison of the
+submitted Text S2.
+
+Input:   data/window_sweep.nc
+Outputs: data/window_sweep_summary.csv   one row per cutoff and subarea
+         data/window_bracket.csv         one row per subarea and reading
 
 Usage:
     python compare.py
-    python compare.py --csv data/m6_window_sweep.csv
 """
 
 from __future__ import annotations
 
 import argparse
-import datetime as dt
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
+import xarray as xr
+
+import common
+
+READINGS = ("on_shelf_slope", "both_classes")
+SHARE_OF_PEAK = 0.90
 
 
-# Reported values from the current classification (Figure 3), used as the
-# regression target for the no-truncation cutoff.
-REPORTED_M6_START = 45.77
-REPORTED_M6_END = 33.61
-TOLERANCE_PP = 0.05
-
-FIRST_SEASON_DAY = 0     # Nov 15
-LAST_SEASON_DAY = 119    # Mar 14
-
-
-def season_day_to_label(day: int) -> str:
-    """Calendar label for a season day index (e.g., 0 -> 'Nov 15')."""
-    if day <= 15:
-        return f"Nov {15 + day}"
-    if day <= 46:
-        return f"Dec {day - 15}"
-    if day <= 77:
-        return f"Jan {day - 46}"
-    if day <= 105:
-        return f"Feb {day - 77}"
-    return f"Mar {day - 105}"
-
-
-def load(csv_path: Path) -> pd.DataFrame:
-    df = pd.read_csv(csv_path)
-    # Fold censored into M6.
-    df["n_M6_total"] = df["n_killed_M6_no_advance"] + df["n_censored"]
-    return df
-
-
-def climatological_share(df: pd.DataFrame, season_day: int) -> float:
-    """Pooled M6 share (%) across years at one season day."""
-    sub = df[df["season_day"] == season_day]
-    if sub.empty:
-        return float("nan")
-    return 100.0 * sub["n_M6_total"].sum() / sub["n_particles"].sum()
-
-
-def summarise(df: pd.DataFrame) -> pd.DataFrame:
-    rows = []
-    for cutoff, sub in df.groupby("cutoff", sort=True):
-        start = climatological_share(sub, FIRST_SEASON_DAY)
-        end = climatological_share(sub, LAST_SEASON_DAY)
-        # The common detection window: April 1 to the cutoff. Unlike
-        # days_to_cutoff, which varies by cohort, this is the quantity the
-        # sweep equalises, and it is the same for every cohort at a cutoff.
-        month, day = (int(p) for p in cutoff.split("-"))
-        window_d = (dt.date(2001, month, day) - dt.date(2001, 4, 1)).days
-
-        rows.append({
-            "cutoff": cutoff,
-            "window_d": window_d,
-            "demoted_pct": 100.0 * sub["n_demoted"].sum() / sub["n_particles"].sum(),
-            "M6_overall_pct": 100.0 * sub["n_M6_total"].sum() / sub["n_particles"].sum(),
-            f"M6_{season_day_to_label(FIRST_SEASON_DAY).replace(' ', '')}_pct": start,
-            f"M6_{season_day_to_label(LAST_SEASON_DAY).replace(' ', '')}_pct": end,
-            "seasonal_slope_pp": start - end,
-        })
-    return pd.DataFrame(rows).sort_values("cutoff").reset_index(drop=True)
-
-
-def check_reference(summary: pd.DataFrame) -> None:
-    """The no-truncation cutoff must reproduce the reported classification."""
-    ref = summary[summary["cutoff"] == "09-30"]
-    if ref.empty:
-        print("\n[skip] no 09-30 cutoff in the sweep; regression check not run.")
-        return
-
-    row = ref.iloc[0]
-    start_col = f"M6_{season_day_to_label(FIRST_SEASON_DAY).replace(' ', '')}_pct"
-    end_col = f"M6_{season_day_to_label(LAST_SEASON_DAY).replace(' ', '')}_pct"
-
-    problems = []
-    if row["demoted_pct"] > 0.0:
-        problems.append(f"{row['demoted_pct']:.4f}% demoted, expected 0")
-    if abs(row[start_col] - REPORTED_M6_START) > TOLERANCE_PP:
-        problems.append(f"Nov 15 M6 {row[start_col]:.2f}%, expected {REPORTED_M6_START}%")
-    if abs(row[end_col] - REPORTED_M6_END) > TOLERANCE_PP:
-        problems.append(f"Mar 14 M6 {row[end_col]:.2f}%, expected {REPORTED_M6_END}%")
-
-    print()
-    if problems:
-        print("[FAIL] 09-30 cutoff does not reproduce the reported classification:")
-        for p in problems:
-            print(f"       - {p}")
-    else:
-        print("[ok]   09-30 cutoff reproduces the reported classification "
-              "(no demotions; M6 matches Figure 3).")
-
-
-def success_curve(df: pd.DataFrame) -> tuple[np.ndarray, np.ndarray]:
+def run_around_peak(curve: np.ndarray, share: float = SHARE_OF_PEAK):
     """
-    Pooled climatological success rate (%) by season day, for one cutoff.
-
-    Returns (season_days, rate_pct) over the days that carry data.
+    (peak day, first day, last day) of the run of consecutive days around
+    the peak on which the curve is at or above share times the peak, over
+    the common spawning dates. None if the curve holds no value.
     """
-    sub = df[df["season_day"].notna()]
-    grouped = sub.groupby("season_day", sort=True).agg(
-        s=("n_success", "sum"), n=("n_particles", "sum")
-    )
-    days = grouped.index.to_numpy().astype(int)
-    rate = 100.0 * grouped["s"].to_numpy() / grouped["n"].to_numpy()
-    return days, rate
+    part = np.asarray(curve[:common.N_COMMON_DAYS], dtype=np.float64)
+    if not np.isfinite(part).any():
+        return None
+    peak = int(np.nanargmax(part))
+    with np.errstate(invalid="ignore"):
+        above = part >= share * part[peak]
+    first = last = peak
+    while first > 0 and above[first - 1]:
+        first -= 1
+    while last < part.size - 1 and above[last + 1]:
+        last += 1
+    return peak, first, last
 
 
-def report_success(df: pd.DataFrame) -> None:
-    """
-    Report the recruitment-success curve under each cutoff.
+def constraint_curves(counts, has_data, labels, k):
+    """Curve of each constraint of common.CONSTRAINTS, in share of releases."""
+    releases = counts.sum(axis=3)
+    own = releases.sum(axis=2) if k is None else releases[:, :, k]
+    out = {}
+    for name, members in common.CONSTRAINTS.items():
+        values = sum(counts[..., labels.index(m)] for m in members)
+        values = values.sum(axis=2) if k is None else values[:, :, k]
+        out[name], _ = common.mean_curve(values, own, has_data)
+    return out
 
-    Success is evaluated at the advance event, so it is window-dependent in
-    the same way M6 is, but with the opposite consequence for the peak date.
-    Early cohorts have the shortest window, so their successes are the ones
-    most likely to be missed: the reported curve is biased low at its early
-    end, and its peak is therefore biased late. Truncating to a common
-    window strips real successes from late cohorts instead, biasing the peak
-    early. The two bracket the peak date from opposite sides.
-    """
-    print()
-    print("=" * 78)
-    print("Recruitment success under the same cutoffs")
-    print("=" * 78)
-    print("Success is evaluated at advance, so it moves with the window too.")
-    print("The reported (09-30) peak is biased late; the 06-03 peak is biased")
-    print("early. The peak date is bracketed between them.")
-    print()
-    print(f"{'cutoff':>8s} {'window_d':>9s} {'peak day':>10s} {'peak %':>8s} "
-          f"{'Nov 15 %':>9s} {'Mar 14 %':>9s} {'season mean %':>14s}")
-    print("-" * 78)
 
-    for cutoff, sub in df.groupby("cutoff", sort=True):
-        month, day = (int(p) for p in cutoff.split("-"))
-        window_d = (dt.date(2001, month, day) - dt.date(2001, 4, 1)).days
-        days, rate = success_curve(sub)
-        if days.size == 0:
-            continue
-        i = int(np.nanargmax(rate))
-        first = rate[days == FIRST_SEASON_DAY]
-        last = rate[days == LAST_SEASON_DAY]
-        with_data = sub[sub["season_day"].notna()]
-        mean_pct = 100.0 * with_data["n_success"].sum() / with_data["n_particles"].sum()
-        print(f"{cutoff:>8s} {window_d:9d} {season_day_to_label(int(days[i])):>10s} "
-              f"{rate[i]:8.2f} "
-              f"{(first[0] if first.size else float('nan')):9.2f} "
-              f"{(last[0] if last.size else float('nan')):9.2f} "
-              f"{mean_pct:14.2f}")
+def side(curves: dict, days: slice, inside: slice):
+    """(largest constraint, the one rising most from the run) over days."""
+    if days.stop <= days.start or not all(
+            np.isfinite(v[days]).any() and np.isfinite(v[inside]).any()
+            for v in curves.values()):
+        return "", ""
+    mean = {c: float(np.nanmean(v[days])) for c, v in curves.items()}
+    rise = {c: mean[c] - float(np.nanmean(v[inside])) for c, v in curves.items()}
+    return max(mean, key=mean.get), max(rise, key=rise.get)
 
-    print()
-    print("Note: the 06-03 peak is not an estimate of the true peak. It is the")
-    print("far side of the bracket. The unbiased answer requires extending the")
-    print("early cohorts, not truncating the late ones.")
+
+def compare(ds: xr.Dataset):
+    has_data = ds["has_data"].values
+    labels = [str(v) for v in ds["outcome"].values]
+    names = [str(v) for v in ds["release_subarea"].values]
+    cutoffs = [str(v) for v in ds["cutoff"].values]
+    reference = str(ds.attrs.get("reference_cutoff", cutoffs[-1]))
+    total = ds["total"].values
+    regions = [(name, k) for k, name in enumerate(names)] + [("domain", None)]
+
+    rows, runs = [], {}
+    for c, cutoff in enumerate(cutoffs):
+        counts = ds["counts"].isel(cutoff=c).values
+        summary, table = common.summarise(counts, has_data, labels, names)
+        summary = summary.set_index("subarea")
+        window = ds["window_days"].isel(cutoff=c).values[has_data]
+        for name, k in regions:
+            row = {"cutoff": cutoff, "subarea": name,
+                   "window_days_shortest": int(window.min()),
+                   "window_days_longest": int(window.max()),
+                   "demoted_pct": 100 * float(ds["demoted"].isel(cutoff=c).sum()
+                                              / total.sum())}
+            for reading in READINGS:
+                found = run_around_peak(table[f"{name}_{reading}"].values)
+                runs[cutoff, name, reading] = found
+                if found is None:
+                    continue
+                peak, first, last = found
+                for key in ("mean_pct", "peak_pct", "peak_date"):
+                    row[f"{reading}_{key}"] = summary.loc[name, f"{reading}_{key}"]
+                row[f"{reading}_peak_day"] = peak
+                row[f"{reading}_run_first_date"] = common.date_label(first)
+                row[f"{reading}_run_last_date"] = common.date_label(last)
+                row[f"{reading}_run_days"] = last - first + 1
+            m6 = constraint_curves(counts, has_data, labels, k)["M6"]
+            row["M6_first_date_pct"] = 100 * float(m6[0])
+            row["M6_last_date_pct"] = 100 * float(m6[common.N_COMMON_DAYS - 1])
+            rows.append(row)
+    per_cutoff = pd.DataFrame(rows)
+
+    # The bracket, and the constraints around the reported window.
+    stored = ds["counts"].sel(cutoff=reference).values
+    bracket = []
+    for name, k in regions:
+        curves = constraint_curves(stored, has_data, labels, k)
+        for reading in READINGS:
+            found = {c: runs[c, name, reading] for c in cutoffs}
+            if found[reference] is None:
+                continue
+            peak, first, last = found[reference]
+            peaks = {c: f[0] for c, f in found.items() if f is not None}
+            row = {"subarea": name,
+                   "name": "Domain" if k is None
+                   else common.SUBAREA_NAMES.get(name, name),
+                   "reading": reading,
+                   "reported_peak_date": common.date_label(peak),
+                   "reported_peak_day": peak}
+            for c in cutoffs:
+                if c != reference and c in peaks:
+                    row[f"peak_date_{c}"] = common.date_label(peaks[c])
+            row["earliest_peak_date"] = common.date_label(min(peaks.values()))
+            row["latest_peak_date"] = common.date_label(max(peaks.values()))
+            row["bracket_days"] = max(peaks.values()) - min(peaks.values())
+            row["reported_run_first_date"] = common.date_label(first)
+            row["reported_run_last_date"] = common.date_label(last)
+            row["reported_run_days"] = last - first + 1
+            row["peak_on_first_date"] = bool(peak == 0)
+            row["peak_on_last_date"] = bool(peak == common.N_COMMON_DAYS - 1)
+            inside = slice(first, last + 1)
+            row["largest_before"], row["rising_before"] = side(
+                curves, slice(0, first), inside)
+            row["largest_after"], row["rising_after"] = side(
+                curves, slice(last + 1, common.N_COMMON_DAYS), inside)
+            bracket.append(row)
+    return per_cutoff, pd.DataFrame(bracket), cutoffs, reference
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Summarise the S2 M6 window sweep.")
-    parser.add_argument("--csv", type=str, default="data/m6_window_sweep.csv")
-    args = parser.parse_args()
+    here = Path(__file__).resolve().parent
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--sweep", default=str(here / "data" / "window_sweep.nc"))
+    ap.add_argument("--out-dir", default=str(here / "data"))
+    args = ap.parse_args()
 
-    csv_path = Path(args.csv)
-    if not csv_path.is_file():
-        raise SystemExit(f"Not found: {csv_path}. Run sweep.py first.")
+    with xr.open_dataset(args.sweep) as ds:
+        per_cutoff, bracket, cutoffs, reference = compare(ds)
+    out = Path(args.out_dir)
+    out.mkdir(parents=True, exist_ok=True)
+    per_cutoff.to_csv(out / "window_sweep_summary.csv", index=False,
+                      float_format="%.4f")
+    bracket.to_csv(out / "window_bracket.csv", index=False)
+    print(f"Wrote {out / 'window_sweep_summary.csv'} and "
+          f"{out / 'window_bracket.csv'}")
 
-    df = load(csv_path)
-    summary = summarise(df)
+    domain = per_cutoff[per_cutoff["subarea"] == "domain"].set_index("cutoff")
+    print("\nDomain, both classes, and M6 with the censored particles on the "
+          "first and last spawning dates, in % of releases")
+    print(f"  {'cutoff':7s} {'window':>10s} {'demoted':>8s} {'mean':>7s} "
+          f"{'peak':>7s}  {'peak date':<12s} {'M6 first':>9s} {'M6 last':>8s} "
+          f"{'slope':>7s}")
+    for cutoff, r in domain.iterrows():
+        note = "  reported" if cutoff == reference else ""
+        span = f"{r['window_days_shortest']}-{r['window_days_longest']} d"
+        print(f"  {cutoff:7s} {span:>10s} {r['demoted_pct']:8.2f} {r['both_classes_mean_pct']:7.2f} "
+              f"{r['both_classes_peak_pct']:7.2f}  "
+              f"{r['both_classes_peak_date']:<12s} {r['M6_first_date_pct']:9.2f} "
+              f"{r['M6_last_date_pct']:8.2f} "
+              f"{r['M6_first_date_pct'] - r['M6_last_date_pct']:7.2f}{note}")
 
-    print()
-    print("=" * 78)
-    print("M6 under a common advance-detection cutoff")
-    print("=" * 78)
-    print("Censored folded into M6. Slope is Nov 15 minus Mar 14, in percentage")
-    print("points: larger means a steeper seasonal decline.")
-    print()
-    with pd.option_context("display.width", 200,
-                           "display.max_columns", 20,
-                           "display.float_format", lambda v: f"{v:8.2f}"):
-        print(summary.to_string(index=False))
-
-    check_reference(summary)
-    report_success(df)
-
-    print()
-    print("Reading: the 09-30 row is the reported classification. Rows above it")
-    print("truncate progressively harder, biasing the slope flat, so they bound")
-    print("the decline from below. A slope that stays clearly positive across the")
-    print("sweep indicates a real seasonal relaxation of the M6 constraint whose")
-    print("steepness is uncertain; a slope collapsing toward zero at 06-03 would")
-    print("indicate the reported decline is largely an artefact of the window.")
-    print()
+    print("\nPeak date of recruitment potential: reported, and the bracket "
+          "over the cutoffs; run of dates at or above "
+          f"{100 * SHARE_OF_PEAK:.0f}% of the reported peak; constraint "
+          "rising most before and after it")
+    for reading in READINGS:
+        print(f"\n  {reading.replace('_', ' ')}")
+        print(f"  {'':8s} {'reported':<12s} {'bracket':<27s} "
+              f"{'run at 90% of the peak':<34s} before  after")
+        for _, r in bracket[bracket["reading"] == reading].iterrows():
+            span = f"{r['earliest_peak_date']} to {r['latest_peak_date']}"
+            run = (f"{r['reported_run_first_date']} to "
+                   f"{r['reported_run_last_date']} ({r['reported_run_days']} d)")
+            edge = (" (first date)" if r["peak_on_first_date"] else
+                    " (last date)" if r["peak_on_last_date"] else "")
+            print(f"  {r['subarea']:8s} {r['reported_peak_date']:<12s} "
+                  f"{span:<27s} {run:<34s} {r['rising_before'] or '-':7s} "
+                  f"{r['rising_after'] or '-'}{edge}")
 
 
 if __name__ == "__main__":

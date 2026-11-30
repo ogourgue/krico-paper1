@@ -21,8 +21,13 @@ submitted version. Written for v3.0.0 so far:
 | `S4_threshold_sensitivity/` | `sweep.py`, `compare.py`, `overlap.py` | The classification under one changed parameter at a time; overlap of the criteria |
 | `S5_warm_limit/` | `aggregate.py`, `summary.py` | Counts by temperature at spawning; what a warm limit would remove |
 | `S6_spawning_zone/` | `aggregate.py` | Counts by depth band of the spawning zone |
+| `S2_m6_window_sensitivity/` | `sweep.py`, `compare.py` | The classification under a common closing date of the advance detection; the bracket of the peak date per subarea. `ice_reachability.py` is still that of the submitted version |
+| `F4_source_to_fate/` | `aggregate.py`, `summary.py` | Counts from release subarea to fate subarea, per outcome; the source-to-fate matrices |
+| `S7_chlorophyll/` | `aggregate.py`, `summary.py` | Every chlorophyll index of pass 2 by spawning date, release subarea and outcome; agreement of the two products |
+| `S8_no_transport_control/` | `control.py`, `summary.py` | Every particle classified again as a larva held in its release cell, beside its outcome with transport. Also reads the release-cell files (`KRICO_GLORYS12_RELEASE_CELLS`) |
+| `S9_spawning_weighting/` | `weighting.py` | The curves of F2 weighted by a spawning intensity (provisional curves). Reads the counts of F2, no cohort file |
 
-- **Each folder runs on its own.** The four folders each hold a copy of
+- **Each folder runs on its own.** These folders each hold a copy of
   `common.py` (the spawning-date axis, the subareas, reading and checking
   the cohort files, the definitions of the curves). The copies are
   identical and must stay so: `shasum -a 256 */common.py`.
@@ -42,8 +47,9 @@ submitted version. Written for v3.0.0 so far:
   (pass 2). Every file is checked when it is read, including that the
   package of the clone gives back the stored outcome.
 
-The v3.0.0 outputs (`*/data/`) are not committed yet: they are produced from
-the full dataset on the laptop.
+The v3.0.0 outputs (`*/data/`) are produced from the full dataset on the
+laptop. Those of F2, S4, S5, S6 and S9 are committed; those of S2, F4, S7
+and S8 are not yet.
 
 ## Folder naming
 

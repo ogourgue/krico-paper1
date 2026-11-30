@@ -2,7 +2,48 @@
 
 Supporting Information analysis for Paper 1.
 
-## What this answers
+## Revision (dataset v3.0.0)
+
+The sweep and its comparison are rewritten for the revision. The method is
+that of the submitted Text S2, described below; what changes is the
+dataset, the axis (spawning date) and the resolution (per release subarea).
+
+- `sweep.py` reads the 3,848 cohort files of
+  `$KRICO_POST/recruitment/data_v3.0_glorys12/` and writes
+  `data/window_sweep.nc`: particles by spawning date, release subarea and
+  outcome under each common closing date of the advance detection (3 June,
+  3 July, 3 August and 30 September, which truncates nothing). The outcome
+  under a cutoff is computed by the `krico_recruitment` package
+  (`classify.outcome_at_closing`): a recruit or an M5 whose advance comes
+  after the cutoff is M6.
+- `compare.py` reads it and writes `data/window_sweep_summary.csv` (per
+  cutoff and subarea: season mean, peak, peak date and the run of dates at
+  or above 90% of the peak, for the on-shelf/slope class and for both
+  classes; M6 on the first and last spawning dates) and
+  `data/window_bracket.csv` (per subarea: the reported peak date, the
+  earliest and latest peak date over the cutoffs, and the constraint on
+  each side of the reported window).
+- `common.py` is the helper file shared, as identical copies, with the
+  other folders written for v3.0.0.
+
+The reported peak is biased late and the peak under the shortest common
+window is biased early: the two bracket the peak date of each subarea, and
+neither measures it.
+
+```bash
+export KRICO_POST=/path/to/krico-post-production
+python sweep.py            # about 25 minutes
+python compare.py
+```
+
+`ice_reachability.py`, `data/m6_window_sweep.csv` and
+`data/m6_ice_reachability.csv` are those of the submitted version, which
+`sweep.py` no longer produces. The rest of this file describes that
+version.
+
+## Submitted version (dataset v2.0.0)
+
+### What this answers
 
 Sea-ice advance is detected from April 1 onward, within a tracking period
 fixed at 200 days from release. The opening date is common to every cohort;
