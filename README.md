@@ -9,6 +9,41 @@ Related repositories:
 * __[krico-templates](https://github.com/ogourgue/krico-templates)__ — Simulation templates (Parcels + GLORYS12v1)
 * __[krico-post-production](https://github.com/ogourgue/krico-post-production)__ — Post-processing and recruitment classification pipeline
 
+## Revision for dataset v3.0.0 (branch `paper1-revision`)
+
+The folders below the next heading reproduce the submitted version from
+dataset v2.0.0, and are unchanged on this branch. The scripts for the
+revision read dataset v3.0.0 and are added beside them:
+
+| Folder | Content |
+|---|---|
+| `krico_paper1/` | Shared helpers: the spawning-date axis, the subareas and their names, reading and checking the cohort files, the definitions of the curves |
+| `counts/` | Particle counts by spawning date, release subarea, fate subarea and outcome; season means and peaks per subarea |
+| `S4_threshold_sensitivity/` | The classification under one changed parameter at a time; overlap of the criteria |
+| `S5_warm_limit/` | Counts by temperature at spawning; what a warm limit would remove |
+| `S6_spawning_zone/` | Counts by depth band of the spawning zone |
+| `tests/` | Synthetic files in the v3.0.0 format and an independent check of every aggregate |
+
+- **Axis.** Results are drawn against the spawning date, 24 days before the
+  release date: 22 October to 18 February (19 February in a leap year). See
+  `krico_paper1/season.py`.
+- **Subareas.** A position takes its subarea from the 0.05° raster of the
+  CCAMLR shapefile, with 48.6 split at 60°S. Names: Bellingshausen Sea
+  (88.3), Antarctic Peninsula (48.1), South Orkney Islands (48.2), South
+  Georgia (48.3), South Sandwich Islands (48.4), Weddell Sea (48.5), Bouvet
+  (48.6 north of 60°S), Dronning Maud Land (48.6 south of 60°S).
+- **Rules.** No rule of the classification is written in this repository.
+  The scripts count particles; any variant of the outcome is computed by
+  the `krico_recruitment` package of krico-post-production.
+- **Data.** `KRICO_POST` points at a clone of krico-post-production (branch
+  `paper1-revision` until v3.0.0 is released) that holds
+  `recruitment/data_v3.0_glorys12/` (pass 1) and `recruitment/data_v3.0_chl/`
+  (pass 2). Every file is checked when it is read, including that the
+  package of the clone gives back the stored outcome.
+
+The outputs (`*/data/`) are not committed yet: they are produced from the
+full dataset on the laptop.
+
 ## Folder naming
 
 Four kinds of folder, distinguished by prefix:
