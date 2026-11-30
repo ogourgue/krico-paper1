@@ -40,15 +40,13 @@ Usage (about 20 minutes):
 from __future__ import annotations
 
 import argparse
-import sys
 from pathlib import Path
 
 import numpy as np
 import pandas as pd
 import xarray as xr
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from krico_paper1 import cohorts, season, subareas  # noqa: E402
+import common
 
 END_STATES = ("recruit_on_shelf_slope", "recruit_off_shelf_slope",
               "M5_overwintering_stage", "M6_overwintering_habitat",
@@ -81,31 +79,31 @@ def criteria(pkg, loaded):
 
 
 def overlap(folder: Path, pkg, limit=None, allow_incomplete=False,
-            shapefile: Path = subareas.SHAPEFILE) -> xr.Dataset:
-    n_sub, n_end = subareas.N_SUBAREAS, len(END_STATES)
+            shapefile: Path = common.SHAPEFILE) -> xr.Dataset:
+    n_sub, n_end = common.N_SUBAREAS, len(END_STATES)
     shape = (n_sub, 2, 2, 2, 2, n_end)
-    lookup = subareas.Lookup(shapefile)
-    files = cohorts.find(folder, pkg.sea_ice.SPAWNING_OFFSET_DAYS, limit,
+    lookup = common.SubareaLookup(shapefile)
+    files = common.find_cohorts(folder, pkg.sea_ice.SPAWNING_OFFSET_DAYS, limit,
                          allow_incomplete)
     print(f"{len(files)} cohort files in {folder}")
-    counts = np.zeros((season.N_YEARS, season.N_SPAWNING_DAYS) + shape,
+    counts = np.zeros((common.N_YEARS, common.N_SPAWNING_DAYS) + shape,
                       dtype=np.int32)
     stored = np.zeros(len(pkg.outcome.OUTCOME_MEANINGS), dtype=np.int64)
-    grid = cohorts.SeasonGrid()
-    provenance = cohorts.Provenance(folder, pkg,
+    grid = common.SeasonGrid()
+    provenance = common.Provenance(folder, pkg,
                                     "S4_threshold_sensitivity/overlap.py",
                                     lookup.shapefile)
     for k, cohort in enumerate(files, 1):
-        loaded = cohorts.read_pass1(cohort, pkg)
+        loaded = common.read_pass1(cohort, pkg)
         d = loaded.d
         release = lookup(d["release_lon"], d["release_lat"])
         m1, m3, m4, first, end = criteria(pkg, loaded)
-        counts[cohort.i_year, cohort.day] = cohorts.tally(
+        counts[cohort.i_year, cohort.day] = common.tally(
             shape, release, m1, m3, m4, first, end)
         stored += np.bincount(d["outcome"], minlength=stored.size)
         grid.add(cohort, loaded.n)
         provenance.add(loaded)
-        cohorts.progress(k, len(files))
+        common.progress(k, len(files))
 
     ds = xr.Dataset(
         data_vars={
@@ -117,8 +115,8 @@ def overlap(folder: Path, pkg, limit=None, allow_incomplete=False,
             **grid.variables(),
         },
         coords={
-            **cohorts.season_coords(),
-            "release_subarea": ("release_subarea", np.array(subareas.SUBAREAS)),
+            **common.season_coords(),
+            "release_subarea": ("release_subarea", np.array(common.SUBAREAS)),
             "m1": ("m1", np.array([0, 1], dtype=np.int8)),
             "m3": ("m3", np.array([0, 1], dtype=np.int8)),
             "m4": ("m4", np.array([0, 1], dtype=np.int8)),
@@ -197,15 +195,15 @@ def check(ds: xr.Dataset) -> None:
 def main() -> None:
     here = Path(__file__).resolve().parent
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    cohorts.add_arguments(ap)
+    common.add_arguments(ap)
     args = ap.parse_args()
 
-    pkg = cohorts.package()
-    folder = cohorts.data_dir("glorys12", args.data)
+    pkg = common.package()
+    folder = common.data_dir("glorys12", args.data)
     ds = overlap(folder, pkg, args.limit, args.allow_incomplete)
     check(ds)
     out = Path(args.out) if args.out else here / "data" / "criteria_overlap.nc"
-    cohorts.write(ds, out)
+    common.write_aggregate(ds, out)
     t = table(ds)
     t.to_csv(out.with_suffix(".csv"), index=False)
     print(f"Wrote {out.with_suffix('.csv')}")

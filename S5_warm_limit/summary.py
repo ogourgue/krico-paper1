@@ -12,7 +12,7 @@ mean of the top 200 m), for the domain and each release subarea:
     difference is what the limit costs.
 
 and, for the mean of the top 100 m, the share of the releases warmer than
-the limit by spawning date. Definitions as in krico_paper1/curves.py.
+the limit by spawning date. Definitions as in common.py.
 
 "Warmer than the limit" is T > limit; the limit must be a bin edge of the
 aggregate (a multiple of 0.25 degC). A particle with no temperature is
@@ -37,8 +37,7 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from krico_paper1 import curves, season  # noqa: E402
+import common
 
 
 def warm_bins(ds: xr.Dataset, limit: float) -> np.ndarray:
@@ -54,8 +53,8 @@ def summarise(ds: xr.Dataset, limit: float):
     has_data = ds["has_data"].values
     labels = [str(v) for v in ds["outcome"].values]
     names = [str(v) for v in ds["release_subarea"].values]
-    on, off = labels.index(curves.ON), labels.index(curves.OFF)
-    common = slice(0, season.N_COMMON_DAYS)
+    on, off = labels.index(common.RECRUIT_ON), labels.index(common.RECRUIT_OFF)
+    days = slice(0, common.N_COMMON_DAYS)
     rows = []
     by_date = {"spawning_day": ds["spawning_day"].values,
                "spawning_date": [str(v) for v in ds["spawning_date"].values]}
@@ -67,19 +66,19 @@ def summarise(ds: xr.Dataset, limit: float):
                         + [("domain", None)]):
             pick = (lambda a: a.sum(axis=2)) if k is None else (lambda a: a[:, :, k])
             own = pick(releases)
-            share, _ = curves.curves(pick(warm_releases), own, has_data)
+            share, _ = common.mean_curve(pick(warm_releases), own, has_data)
             row = {"layer": layer, "limit_degC": limit, "subarea": name,
-                   "warm_share_pct": 100 * float(np.nanmean(share[common]))
-                   if np.isfinite(share[common]).any() else np.nan}
+                   "warm_share_pct": 100 * float(np.nanmean(share[days]))
+                   if np.isfinite(share[days]).any() else np.nan}
             for reading, codes in (("on_shelf_slope", [on]),
                                    ("both_classes", [on, off])):
                 stored = pick(c[:, :, :, codes, :].sum(axis=(3, 4)))
                 kept = pick(c[:, :, :, codes, :][..., ~warm].sum(axis=(3, 4)))
                 for tag, values in (("stored", stored), ("with_limit", kept)):
-                    curve, _ = curves.curves(values, own, has_data)
+                    curve, _ = common.mean_curve(values, own, has_data)
                     row[f"{reading}_{tag}_pct"] = (
-                        100 * float(np.nanmean(curve[common]))
-                        if np.isfinite(curve[common]).any() else np.nan)
+                        100 * float(np.nanmean(curve[days]))
+                        if np.isfinite(curve[days]).any() else np.nan)
                 row[f"{reading}_cost_points"] = (
                     row[f"{reading}_stored_pct"] - row[f"{reading}_with_limit_pct"])
             rows.append(row)

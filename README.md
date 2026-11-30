@@ -11,22 +11,23 @@ Related repositories:
 
 ## Revision for dataset v3.0.0 (branch `paper1-revision`)
 
-The folders below the next heading reproduce the submitted version from
-dataset v2.0.0, and are unchanged on this branch. The scripts for the
-revision read dataset v3.0.0 and are added beside them:
+This branch is in transition from the submitted version (dataset v2.0.0) to
+the revision (dataset v3.0.0). The sections below still describe the
+submitted version. Written for v3.0.0 so far:
 
-| Folder | Content |
-|---|---|
-| `krico_paper1/` | Shared helpers: the spawning-date axis, the subareas and their names, reading and checking the cohort files, the definitions of the curves |
-| `counts/` | Particle counts by spawning date, release subarea, fate subarea and outcome; season means and peaks per subarea |
-| `S4_threshold_sensitivity/` | The classification under one changed parameter at a time; overlap of the criteria |
-| `S5_warm_limit/` | Counts by temperature at spawning; what a warm limit would remove |
-| `S6_spawning_zone/` | Counts by depth band of the spawning zone |
-| `tests/` | Synthetic files in the v3.0.0 format and an independent check of every aggregate |
+| Folder | Scripts | Content |
+|---|---|---|
+| `F2_phenology_curve/` | `aggregate.py`, `summary.py` | Particle counts by spawning date, release subarea and outcome; season means and peaks of recruitment potential per subarea. `plot.py` still draws the submitted figure from `data/aggregated.nc` |
+| `S4_threshold_sensitivity/` | `sweep.py`, `compare.py`, `overlap.py` | The classification under one changed parameter at a time; overlap of the criteria |
+| `S5_warm_limit/` | `aggregate.py`, `summary.py` | Counts by temperature at spawning; what a warm limit would remove |
+| `S6_spawning_zone/` | `aggregate.py` | Counts by depth band of the spawning zone |
 
+- **Each folder runs on its own.** The four folders each hold a copy of
+  `common.py` (the spawning-date axis, the subareas, reading and checking
+  the cohort files, the definitions of the curves). The copies are
+  identical and must stay so: `shasum -a 256 */common.py`.
 - **Axis.** Results are drawn against the spawning date, 24 days before the
-  release date: 22 October to 18 February (19 February in a leap year). See
-  `krico_paper1/season.py`.
+  release date: 22 October to 18 February (19 February in a leap year).
 - **Subareas.** A position takes its subarea from the 0.05° raster of the
   CCAMLR shapefile, with 48.6 split at 60°S. Names: Bellingshausen Sea
   (88.3), Antarctic Peninsula (48.1), South Orkney Islands (48.2), South
@@ -41,8 +42,8 @@ revision read dataset v3.0.0 and are added beside them:
   (pass 2). Every file is checked when it is read, including that the
   package of the clone gives back the stored outcome.
 
-The outputs (`*/data/`) are not committed yet: they are produced from the
-full dataset on the laptop.
+The v3.0.0 outputs (`*/data/`) are not committed yet: they are produced from
+the full dataset on the laptop.
 
 ## Folder naming
 

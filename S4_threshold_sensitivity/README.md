@@ -30,6 +30,9 @@ the `krico_recruitment` package: no rule is written here.
   (M1, M3, M4, the state at the advance or at the end of tracking), and the
   M4 particles whose advance came before their starvation day.
 
+`common.py` is the helper file shared, as identical copies, with the other
+folders written for v3.0.0.
+
 Limits, all from what the dataset stores: the rate variants rescale the
 stored development and are slightly approximate; the rate cannot be
 combined with another M4 threshold or go below 0.633; another opening date

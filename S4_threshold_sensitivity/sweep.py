@@ -59,8 +59,7 @@ from pathlib import Path
 import numpy as np
 import xarray as xr
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from krico_paper1 import cohorts, season, subareas  # noqa: E402
+import common
 
 # (parameter, value). The name of a variant is "parameter=value".
 VARIANTS = [
@@ -130,33 +129,33 @@ def evaluate(pkg, loaded, parameter: str, value: str) -> np.ndarray:
 
 
 def sweep(folder: Path, pkg, variants, limit=None, allow_incomplete=False,
-          shapefile: Path = subareas.SHAPEFILE) -> xr.Dataset:
+          shapefile: Path = common.SHAPEFILE) -> xr.Dataset:
     labels = pkg.outcome.OUTCOME_MEANINGS
-    n_sub, n_out, n_var = subareas.N_SUBAREAS, len(labels), len(variants)
-    lookup = subareas.Lookup(shapefile)
-    files = cohorts.find(folder, pkg.sea_ice.SPAWNING_OFFSET_DAYS, limit,
+    n_sub, n_out, n_var = common.N_SUBAREAS, len(labels), len(variants)
+    lookup = common.SubareaLookup(shapefile)
+    files = common.find_cohorts(folder, pkg.sea_ice.SPAWNING_OFFSET_DAYS, limit,
                          allow_incomplete)
     print(f"{len(files)} cohort files in {folder}, {n_var} variants")
 
-    counts = np.zeros((n_var, season.N_YEARS, season.N_SPAWNING_DAYS,
+    counts = np.zeros((n_var, common.N_YEARS, common.N_SPAWNING_DAYS,
                        n_sub, n_out), dtype=np.int32)
     changed = np.zeros(n_var, dtype=np.int64)
-    grid = cohorts.SeasonGrid()
-    provenance = cohorts.Provenance(folder, pkg,
+    grid = common.SeasonGrid()
+    provenance = common.Provenance(folder, pkg,
                                     "S4_threshold_sensitivity/sweep.py",
                                     lookup.shapefile)
     for k, cohort in enumerate(files, 1):
-        loaded = cohorts.read_pass1(cohort, pkg)
+        loaded = common.read_pass1(cohort, pkg)
         d = loaded.d
         release = lookup(d["release_lon"], d["release_lat"])
         for v, (parameter, value) in enumerate(variants):
             code = evaluate(pkg, loaded, parameter, value)
-            counts[v, cohort.i_year, cohort.day] = cohorts.tally(
+            counts[v, cohort.i_year, cohort.day] = common.tally(
                 (n_sub, n_out), release, code)
             changed[v] += int((code != d["outcome"]).sum())
         grid.add(cohort, loaded.n)
         provenance.add(loaded)
-        cohorts.progress(k, len(files), every=100)
+        common.progress(k, len(files), every=100)
 
     if not (counts.sum(axis=(3, 4)) == grid.total[None]).all():
         raise RuntimeError("counts do not sum to the number of particles")
@@ -177,10 +176,10 @@ def sweep(folder: Path, pkg, variants, limit=None, allow_incomplete=False,
             **grid.variables(),
         },
         coords={
-            **cohorts.season_coords(),
+            **common.season_coords(),
             "variant": ("variant", np.array([variant_name(p, v)
                                              for p, v in variants])),
-            "release_subarea": ("release_subarea", np.array(subareas.SUBAREAS)),
+            "release_subarea": ("release_subarea", np.array(common.SUBAREAS)),
             "outcome": ("outcome", np.array(labels)),
         },
         attrs={
@@ -206,7 +205,7 @@ def sweep(folder: Path, pkg, variants, limit=None, allow_incomplete=False,
 def main() -> None:
     here = Path(__file__).resolve().parent
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    cohorts.add_arguments(ap)
+    common.add_arguments(ap)
     ap.add_argument("--add", action="append", default=[], type=parse_variant,
                     metavar="PARAMETER=VALUE", help="one more variant")
     ap.add_argument("--only", default=None,
@@ -220,10 +219,10 @@ def main() -> None:
         variants.insert(0, ("baseline", ""))
     variants.sort(key=lambda v: v != ("baseline", ""))      # baseline first
 
-    pkg = cohorts.package()
-    folder = cohorts.data_dir("glorys12", args.data)
+    pkg = common.package()
+    folder = common.data_dir("glorys12", args.data)
     ds = sweep(folder, pkg, variants, args.limit, args.allow_incomplete)
-    cohorts.write(ds, Path(args.out) if args.out else here / "data" / "sweep.nc")
+    common.write_aggregate(ds, Path(args.out) if args.out else here / "data" / "sweep.nc")
 
     total = int(ds["total"].sum())
     recruits = ds["counts"].isel(outcome=[0, 1]).sum(

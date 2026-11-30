@@ -6,7 +6,7 @@ season-mean recruitment potential and its raw peak with its date, for the
 on-shelf/slope class alone and for both classes; the season-mean share of
 each outcome; the dominant constraint; and the rank of the subarea by
 recruitment potential (both classes). The definitions are those of
-krico_paper1/curves.py, as in counts/summary.py.
+common.py, as in F2_phenology_curve/summary.py.
 
 The claim the table lets one test: the peak date, the ranking of the
 subareas and the dominant constraints hold under each variant.
@@ -21,14 +21,12 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import sys
 from pathlib import Path
 
 import pandas as pd
 import xarray as xr
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from krico_paper1 import curves  # noqa: E402
+import common
 
 
 def compare(ds: xr.Dataset) -> pd.DataFrame:
@@ -38,8 +36,8 @@ def compare(ds: xr.Dataset) -> pd.DataFrame:
     tables = []
     for v, variant in enumerate(str(x) for x in ds["variant"].values):
         counts = ds["counts"].isel(variant=v).values
-        summary, _ = curves.summarise(counts, has_data, labels, names)
-        shares = curves.outcome_shares(counts, has_data, labels, names)
+        summary, _ = common.summarise(counts, has_data, labels, names)
+        shares = common.outcome_shares(counts, has_data, labels, names)
         table = summary.merge(shares, on="subarea")
         ranked = table[~table["subarea"].isin(["domain", "outside"])]
         table["rank_both_classes"] = ranked["both_classes_mean_pct"].rank(

@@ -31,14 +31,13 @@ Usage:
 from __future__ import annotations
 
 import argparse
-import sys
 from pathlib import Path
 
 import numpy as np
 import xarray as xr
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from krico_paper1 import curves  # noqa: E402
+import common
+
 
 def main() -> None:
     here = Path(__file__).resolve().parent
@@ -48,11 +47,11 @@ def main() -> None:
     args = ap.parse_args()
 
     with xr.open_dataset(args.counts) as ds:
-        counts = ds["counts"].sum("fate_subarea").values
+        counts = ds["counts"].values
         has_data = ds["has_data"].values
         labels = [str(v) for v in ds["outcome"].values]
         names = [str(v) for v in ds["release_subarea"].values]
-    summary, table = curves.summarise(counts, has_data, labels, names)
+    summary, table = common.summarise(counts, has_data, labels, names)
 
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)

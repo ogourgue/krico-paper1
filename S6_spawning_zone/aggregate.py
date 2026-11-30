@@ -23,7 +23,7 @@ Input:   $KRICO_POST/recruitment/data_v3.0_glorys12/YYYY_MM_DD.nc
 Outputs: data/depth_band_counts.nc
          data/depth_band_summary.csv   recruitment potential per band, for
                                        the domain and each release subarea
-                                       (definitions: krico_paper1/curves.py)
+                                       (definitions: common.py)
 
 Usage (about 20 minutes):
     export KRICO_POST=/path/to/krico-post-production
@@ -40,8 +40,7 @@ import numpy as np
 import pandas as pd
 import xarray as xr
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from krico_paper1 import cohorts, curves, season, subareas  # noqa: E402
+import common
 
 ZONE = (1000.0, 2000.0)
 OTHER = 2
@@ -58,28 +57,28 @@ def depth_band(depth, split: float) -> np.ndarray:
 
 def aggregate(folder: Path, pkg, split=1500.0, limit=None,
               allow_incomplete=False,
-              shapefile: Path = subareas.SHAPEFILE) -> xr.Dataset:
+              shapefile: Path = common.SHAPEFILE) -> xr.Dataset:
     labels = pkg.outcome.OUTCOME_MEANINGS
-    n_sub, n_out = subareas.N_SUBAREAS, len(labels)
-    lookup = subareas.Lookup(shapefile)
-    files = cohorts.find(folder, pkg.sea_ice.SPAWNING_OFFSET_DAYS, limit,
+    n_sub, n_out = common.N_SUBAREAS, len(labels)
+    lookup = common.SubareaLookup(shapefile)
+    files = common.find_cohorts(folder, pkg.sea_ice.SPAWNING_OFFSET_DAYS, limit,
                          allow_incomplete)
     print(f"{len(files)} cohort files in {folder}")
-    counts = np.zeros((3, season.N_YEARS, season.N_SPAWNING_DAYS, n_sub,
+    counts = np.zeros((3, common.N_YEARS, common.N_SPAWNING_DAYS, n_sub,
                        n_out), dtype=np.int32)
-    grid = cohorts.SeasonGrid()
-    provenance = cohorts.Provenance(folder, pkg, "S6_spawning_zone/aggregate.py",
+    grid = common.SeasonGrid()
+    provenance = common.Provenance(folder, pkg, "S6_spawning_zone/aggregate.py",
                                     lookup.shapefile)
     for k, cohort in enumerate(files, 1):
-        loaded = cohorts.read_pass1(cohort, pkg)
+        loaded = common.read_pass1(cohort, pkg)
         d = loaded.d
         release = lookup(d["release_lon"], d["release_lat"])
         band = depth_band(d["release_bathymetry"], split)
-        counts[:, cohort.i_year, cohort.day] = cohorts.tally(
+        counts[:, cohort.i_year, cohort.day] = common.tally(
             (3, n_sub, n_out), band, release, d["outcome"])
         grid.add(cohort, loaded.n)
         provenance.add(loaded)
-        cohorts.progress(k, len(files))
+        common.progress(k, len(files))
 
     bands = [f"{ZONE[0]:.0f}-{split:.0f} m", f"{split:.0f}-{ZONE[1]:.0f} m",
              "other"]
@@ -92,9 +91,9 @@ def aggregate(folder: Path, pkg, split=1500.0, limit=None,
             **grid.variables(),
         },
         coords={
-            **cohorts.season_coords(),
+            **common.season_coords(),
             "band": ("band", np.array(bands)),
-            "release_subarea": ("release_subarea", np.array(subareas.SUBAREAS)),
+            "release_subarea": ("release_subarea", np.array(common.SUBAREAS)),
             "outcome": ("outcome", np.array(labels)),
         },
         attrs={**provenance.attributes(
@@ -113,7 +112,7 @@ def summarise(ds: xr.Dataset) -> pd.DataFrame:
     names = [str(v) for v in ds["release_subarea"].values]
     tables = []
     for b, band in enumerate(str(v) for v in ds["band"].values):
-        summary, _ = curves.summarise(ds["counts"].isel(band=b).values,
+        summary, _ = common.summarise(ds["counts"].isel(band=b).values,
                                       has_data, labels, names)
         summary.insert(0, "band", band)
         tables.append(summary)
@@ -123,17 +122,17 @@ def summarise(ds: xr.Dataset) -> pd.DataFrame:
 def main() -> None:
     here = Path(__file__).resolve().parent
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    cohorts.add_arguments(ap)
+    common.add_arguments(ap)
     ap.add_argument("--split", type=float, default=1500.0,
                     help="depth separating the two bands, m")
     args = ap.parse_args()
     if not ZONE[0] < args.split < ZONE[1]:
         sys.exit("ERROR: --split must lie between 1000 and 2000 m")
-    pkg = cohorts.package()
-    folder = cohorts.data_dir("glorys12", args.data)
+    pkg = common.package()
+    folder = common.data_dir("glorys12", args.data)
     ds = aggregate(folder, pkg, args.split, args.limit, args.allow_incomplete)
     out = Path(args.out) if args.out else here / "data" / "depth_band_counts.nc"
-    cohorts.write(ds, out)
+    common.write_aggregate(ds, out)
     table = summarise(ds)
     csv = out.with_name("depth_band_summary.csv")
     table.to_csv(csv, index=False, float_format="%.4f")

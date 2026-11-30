@@ -1,5 +1,25 @@
 # F2 — Phenology curve
 
+## Revision (dataset v3.0.0)
+
+The aggregation is rewritten for the revision; the figure is not redrawn yet.
+
+- `aggregate.py` reads the 3,848 cohort files of `$KRICO_POST/recruitment/data_v3.0_glorys12/` and writes `data/outcome_counts.nc`: particles by spawning year, spawning day, release subarea and outcome.
+- `summary.py` reads that file and writes `data/subarea_summary.csv` (season mean and raw peak of recruitment potential, for the on-shelf/slope class and for both classes, per release subarea and for the domain) and `data/subarea_curves.csv` (the curves by spawning date).
+- `common.py` holds the conventions: the axis is the spawning date; a position takes its subarea from the 0.05° raster of the CCAMLR shapefile; the outcome is the stored one, checked against the package when each file is read. An identical copy sits in each folder that uses it.
+
+The peak dates of `summary.py` are raw: the bracket of the advance window (Text S2) has to be applied per subarea before an optimum date is quoted.
+
+```bash
+export KRICO_POST=/path/to/krico-post-production
+python aggregate.py        # about 20 minutes
+python summary.py
+```
+
+`plot.py` and `../FS1_phenology_per_year/plot.py` still read `data/aggregated.nc`, the aggregate of the submitted version, which `aggregate.py` no longer produces. The rest of this file describes that version.
+
+## Submitted version (dataset v2.0.0)
+
 Headline figure for KRICO Paper 1: 32-year climatological mean recruitment success rate as a function of release date, with 5th–95th percentile ribbon across years.
 
 ## Scope

@@ -31,14 +31,12 @@ Usage (about 20 minutes):
 from __future__ import annotations
 
 import argparse
-import sys
 from pathlib import Path
 
 import numpy as np
 import xarray as xr
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from krico_paper1 import cohorts, season, subareas  # noqa: E402
+import common
 
 LAYERS = {"surface": "spawning_temperature_surface",
           "mean_100m": "spawning_temperature_mean_100m",
@@ -57,29 +55,29 @@ def temperature_bin(values) -> np.ndarray:
 
 
 def aggregate(folder: Path, pkg, limit=None, allow_incomplete=False,
-              shapefile: Path = subareas.SHAPEFILE) -> xr.Dataset:
+              shapefile: Path = common.SHAPEFILE) -> xr.Dataset:
     labels = pkg.outcome.OUTCOME_MEANINGS
-    n_sub, n_out = subareas.N_SUBAREAS, len(labels)
-    lookup = subareas.Lookup(shapefile)
-    files = cohorts.find(folder, pkg.sea_ice.SPAWNING_OFFSET_DAYS, limit,
+    n_sub, n_out = common.N_SUBAREAS, len(labels)
+    lookup = common.SubareaLookup(shapefile)
+    files = common.find_cohorts(folder, pkg.sea_ice.SPAWNING_OFFSET_DAYS, limit,
                          allow_incomplete)
     print(f"{len(files)} cohort files in {folder}")
-    counts = np.zeros((len(LAYERS), season.N_YEARS, season.N_SPAWNING_DAYS,
+    counts = np.zeros((len(LAYERS), common.N_YEARS, common.N_SPAWNING_DAYS,
                        n_sub, n_out, N_BINS), dtype=np.int32)
-    grid = cohorts.SeasonGrid()
-    provenance = cohorts.Provenance(folder, pkg, "S5_warm_limit/aggregate.py",
+    grid = common.SeasonGrid()
+    provenance = common.Provenance(folder, pkg, "S5_warm_limit/aggregate.py",
                                     lookup.shapefile)
     for k, cohort in enumerate(files, 1):
-        loaded = cohorts.read_pass1(cohort, pkg)
+        loaded = common.read_pass1(cohort, pkg)
         d = loaded.d
         release = lookup(d["release_lon"], d["release_lat"])
         for j, variable in enumerate(LAYERS.values()):
-            counts[j, cohort.i_year, cohort.day] = cohorts.tally(
+            counts[j, cohort.i_year, cohort.day] = common.tally(
                 (n_sub, n_out, N_BINS), release, d["outcome"],
                 temperature_bin(d[variable]))
         grid.add(cohort, loaded.n)
         provenance.add(loaded)
-        cohorts.progress(k, len(files))
+        common.progress(k, len(files))
 
     lower = np.concatenate(([-np.inf], EDGES, [np.nan]))
     upper = np.concatenate((EDGES, [np.inf], [np.nan]))
@@ -98,9 +96,9 @@ def aggregate(folder: Path, pkg, limit=None, allow_incomplete=False,
             **grid.variables(),
         },
         coords={
-            **cohorts.season_coords(),
+            **common.season_coords(),
             "layer": ("layer", np.array(list(LAYERS))),
-            "release_subarea": ("release_subarea", np.array(subareas.SUBAREAS)),
+            "release_subarea": ("release_subarea", np.array(common.SUBAREAS)),
             "outcome": ("outcome", np.array(labels)),
         },
         attrs=provenance.attributes(
@@ -116,12 +114,12 @@ def aggregate(folder: Path, pkg, limit=None, allow_incomplete=False,
 def main() -> None:
     here = Path(__file__).resolve().parent
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    cohorts.add_arguments(ap)
+    common.add_arguments(ap)
     args = ap.parse_args()
-    pkg = cohorts.package()
-    folder = cohorts.data_dir("glorys12", args.data)
+    pkg = common.package()
+    folder = common.data_dir("glorys12", args.data)
     ds = aggregate(folder, pkg, args.limit, args.allow_incomplete)
-    cohorts.write(ds, Path(args.out) if args.out
+    common.write_aggregate(ds, Path(args.out) if args.out
                   else here / "data" / "spawning_temperature_counts.nc")
     total = int(ds["total"].sum())
     by_bin = ds["counts"].sum(("year", "spawning_day", "release_subarea",
