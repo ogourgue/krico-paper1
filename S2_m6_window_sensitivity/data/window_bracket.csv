@@ -1,0 +1,21 @@
+subarea,name,reading,reported_peak_date,reported_peak_day,peak_date_06-03,peak_date_07-03,peak_date_08-03,earliest_peak_date,latest_peak_date,bracket_days,reported_run_first_date,reported_run_last_date,reported_run_days,peak_on_first_date,peak_on_last_date,largest_before,rising_before,largest_after,rising_after
+88.3,Bellingshausen Sea,on_shelf_slope,6 January,76,6 January,6 January,6 January,6 January,6 January,0,31 December,18 January,19,False,False,M1,M1,M5,M5
+88.3,Bellingshausen Sea,both_classes,6 January,76,6 January,6 January,6 January,6 January,6 January,0,2 January,22 January,21,False,False,M1,M1,M5,M5
+48.1,Antarctic Peninsula,on_shelf_slope,16 December,55,13 December,16 December,16 December,13 December,16 December,3,2 December,30 January,60,False,False,M6,M6,M5,M5
+48.1,Antarctic Peninsula,both_classes,8 January,78,13 December,15 December,25 December,13 December,8 January,26,10 December,30 January,52,False,False,M6,M6,M5,M5
+48.2,South Orkney Islands,on_shelf_slope,1 January,71,29 December,30 December,30 December,29 December,1 January,3,11 December,25 January,46,False,False,M6,M1,M5,M5
+48.2,South Orkney Islands,both_classes,9 January,79,30 December,30 December,30 December,30 December,9 January,10,16 December,31 January,47,False,False,M6,M1,M5,M5
+48.3,South Georgia,on_shelf_slope,19 January,89,28 October,27 November,29 December,28 October,19 January,83,19 January,19 January,1,False,False,M6,M6,M6,M1
+48.3,South Georgia,both_classes,18 February,119,30 October,26 November,27 December,30 October,18 February,111,27 January,18 February,23,False,True,M6,M6,,
+48.4,South Sandwich Islands,on_shelf_slope,3 February,104,18 January,30 January,31 January,18 January,3 February,16,9 January,14 February,37,False,False,M6,M6,M5,M5
+48.4,South Sandwich Islands,both_classes,19 January,89,31 December,31 December,31 December,31 December,19 January,19,23 December,17 February,57,False,False,M6,M6,M5,M5
+48.5,Weddell Sea,on_shelf_slope,14 December,53,14 December,14 December,14 December,14 December,14 December,0,14 December,19 December,6,False,False,M1,M1,M1,M4
+48.5,Weddell Sea,both_classes,15 December,54,15 December,15 December,15 December,15 December,15 December,0,14 December,22 December,9,False,False,M1,M1,M1,M4
+48.6N,Bouvet,on_shelf_slope,18 February,119,7 February,16 February,18 February,7 February,18 February,11,13 February,18 February,6,False,True,M6,M6,,
+48.6N,Bouvet,both_classes,18 February,119,18 February,18 February,18 February,18 February,18 February,0,15 February,18 February,4,False,True,M6,M6,,
+48.6S,Dronning Maud Land,on_shelf_slope,3 December,42,26 November,3 December,3 December,26 November,3 December,7,1 December,6 December,6,False,False,M1,M1,M5,M5
+48.6S,Dronning Maud Land,both_classes,3 December,42,3 December,3 December,3 December,3 December,3 December,0,25 November,18 December,24,False,False,M1,M1,M5,M4
+outside,Outside the subareas,on_shelf_slope,27 November,36,27 November,27 November,27 November,27 November,27 November,0,27 November,29 November,3,False,False,M6,M1,M6,M5
+outside,Outside the subareas,both_classes,28 November,37,28 November,28 November,28 November,28 November,28 November,0,27 November,28 November,2,False,False,M6,M1,M6,M5
+domain,Domain,on_shelf_slope,5 January,75,28 December,28 December,28 December,28 December,5 January,8,13 December,27 January,46,False,False,M6,M1,M6,M4
+domain,Domain,both_classes,6 January,76,18 December,28 December,28 December,18 December,6 January,19,15 December,4 February,52,False,False,M6,M1,M6,M4
