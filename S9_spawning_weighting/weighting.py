@@ -85,8 +85,8 @@ TIMING = {
     # Category 1, southern boundary of the ACC: spawning starts early, from
     # late November to early December, and lasts 3 to 3.5 months as a rule.
     # Start: the category for the central date; southern Drake Passage in
-    # Figure 2, nine seasons, from 22 November (1983/84) to 25 December
-    # (1976/77); Scotia Sea in Figures 4 and 5, from the second third of
+    # Figure 2, eight dated starts, from 22 November (1983/84) to 25
+    # December (1976/77); Scotia Sea in Figures 4 and 5, from the second third of
     # November to the first third of December. Duration: the category for
     # the central value; Drake Passage in Figure 2, 61 days (1980/81) to
     # 110 days (1981/82).
@@ -94,7 +94,7 @@ TIMING = {
                               "duration": (60, 98, 110)},
     # Category 3, Bransfield Strait and Palmer Archipelago: the start moves
     # by 1 to 1.5 months between years and spawning lasts about 3 months.
-    # Start: the 22 bars of the Bransfield Strait, the South Shetland
+    # Start: the 22 starts of the Bransfield Strait, the South Shetland
     # Islands and the Palmer Archipelago in Figure 2, from 22 November
     # (1983/84) to 16 January (1981/82), median 13 December. Duration: the
     # category for the central value; the seasons of Figure 2 with a dated
@@ -103,7 +103,7 @@ TIMING = {
                           "duration": (50, 90, 110)},
     # Category 4, Bellingshausen Sea (with the D'Urville Sea and the
     # Balleny Islands): spawning starts late, from late December to
-    # January, and lasts long. Start: the five bars of the Bellingshausen
+    # January, and lasts long. Start: the five starts of the Bellingshausen
     # Sea in Figure 2, from 27 December (1978/79) to 22 January (1975/76),
     # median 8 January. Duration: no number in the category; 3-3.5 months
     # in the D'Urville Sea and off the Balleny Islands for the central
