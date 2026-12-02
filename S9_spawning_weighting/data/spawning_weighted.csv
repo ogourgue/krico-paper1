@@ -1,325 +1,325 @@
 subarea,region_type,reading,start,duration_days,shape,central,coverage_pct,weighted_pct,contribution_pct,contribution_peak_date
-88.3,bellingshausen,on_shelf_slope,12-20,90,bell,False,82.0854,13.5199,11.0979,23 January
-88.3,bellingshausen,both_classes,12-20,90,bell,False,82.0854,24.3428,19.9819,26 January
-88.3,bellingshausen,on_shelf_slope,12-20,90,flat,False,67.7778,14.7946,10.0274,6 January
-88.3,bellingshausen,both_classes,12-20,90,flat,False,67.7778,25.5264,17.3012,6 January
-88.3,bellingshausen,on_shelf_slope,12-20,98,bell,False,73.3189,13.1671,9.6540,28 January
-88.3,bellingshausen,both_classes,12-20,98,bell,False,73.3189,23.8506,17.4870,28 January
-88.3,bellingshausen,on_shelf_slope,12-20,98,flat,False,62.2449,14.7946,9.2089,6 January
-88.3,bellingshausen,both_classes,12-20,98,flat,False,62.2449,25.5264,15.8889,6 January
-88.3,bellingshausen,on_shelf_slope,12-20,105,bell,False,65.8471,12.9335,8.5164,28 January
-88.3,bellingshausen,both_classes,12-20,105,bell,False,65.8471,23.5234,15.4895,28 January
-88.3,bellingshausen,on_shelf_slope,12-20,105,flat,False,58.0952,14.7946,8.5949,6 January
-88.3,bellingshausen,both_classes,12-20,105,flat,False,58.0952,25.5264,14.8296,6 January
-88.3,bellingshausen,on_shelf_slope,01-01,90,bell,False,58.8322,11.6815,6.8725,2 February
-88.3,bellingshausen,both_classes,01-01,90,bell,False,58.8322,21.8430,12.8507,4 February
-88.3,bellingshausen,on_shelf_slope,01-01,90,flat,False,54.4444,14.4148,7.8481,6 January
-88.3,bellingshausen,both_classes,01-01,90,flat,False,54.4444,25.4670,13.8654,6 January
-88.3,bellingshausen,on_shelf_slope,01-01,98,bell,True,50.0000,11.5045,5.7522,4 February
-88.3,bellingshausen,both_classes,01-01,98,bell,True,50.0000,21.5827,10.7914,5 February
-88.3,bellingshausen,on_shelf_slope,01-01,98,flat,False,50.0000,14.4148,7.2074,6 January
-88.3,bellingshausen,both_classes,01-01,98,flat,False,50.0000,25.4670,12.7335,6 January
-88.3,bellingshausen,on_shelf_slope,01-01,105,bell,False,43.3572,11.3865,4.9369,4 February
-88.3,bellingshausen,both_classes,01-01,105,bell,False,43.3572,21.4091,9.2824,5 February
-88.3,bellingshausen,on_shelf_slope,01-01,105,flat,False,46.6667,14.4148,6.7269,6 January
-88.3,bellingshausen,both_classes,01-01,105,flat,False,46.6667,25.4670,11.8846,6 January
-88.3,bellingshausen,on_shelf_slope,01-15,90,bell,False,28.6565,9.7771,2.8018,18 February
-88.3,bellingshausen,both_classes,01-15,90,bell,False,28.6565,19.0679,5.4642,18 February
-88.3,bellingshausen,on_shelf_slope,01-15,90,flat,False,38.8889,12.6323,4.9126,15 January
-88.3,bellingshausen,both_classes,01-15,90,flat,False,38.8889,23.2472,9.0406,15 January
-88.3,bellingshausen,on_shelf_slope,01-15,98,bell,False,23.2689,9.7224,2.2623,18 February
-88.3,bellingshausen,both_classes,01-15,98,bell,False,23.2689,18.9834,4.4172,18 February
-88.3,bellingshausen,on_shelf_slope,01-15,98,flat,False,35.7143,12.6323,4.5115,15 January
-88.3,bellingshausen,both_classes,01-15,98,flat,False,35.7143,23.2472,8.3026,15 January
-88.3,bellingshausen,on_shelf_slope,01-15,105,bell,False,19.5481,9.6852,1.8933,18 February
-88.3,bellingshausen,both_classes,01-15,105,bell,False,19.5481,18.9261,3.6997,18 February
-88.3,bellingshausen,on_shelf_slope,01-15,105,flat,False,33.3333,12.6323,4.2108,15 January
-88.3,bellingshausen,both_classes,01-15,105,flat,False,33.3333,23.2472,7.7491,15 January
-48.1,bransfield_palmer,on_shelf_slope,12-01,80,bell,False,100.0000,18.2425,18.2425,10 January
-48.1,bransfield_palmer,both_classes,12-01,80,bell,False,100.0000,54.8458,54.8458,8 January
-48.1,bransfield_palmer,on_shelf_slope,12-01,80,flat,False,100.0000,17.6344,17.6344,16 December
-48.1,bransfield_palmer,both_classes,12-01,80,flat,False,100.0000,52.4676,52.4676,8 January
-48.1,bransfield_palmer,on_shelf_slope,12-01,90,bell,False,99.1212,17.9297,17.7722,15 January
-48.1,bransfield_palmer,both_classes,12-01,90,bell,False,99.1212,53.9981,53.5236,15 January
-48.1,bransfield_palmer,on_shelf_slope,12-01,90,flat,False,88.8889,17.6344,15.6750,16 December
-48.1,bransfield_palmer,both_classes,12-01,90,flat,False,88.8889,52.4676,46.6379,8 January
-48.1,bransfield_palmer,on_shelf_slope,12-01,100,bell,False,95.1390,17.6624,16.8039,18 January
-48.1,bransfield_palmer,both_classes,12-01,100,bell,False,95.1390,53.2515,50.6630,18 January
-48.1,bransfield_palmer,on_shelf_slope,12-01,100,flat,False,80.0000,17.6344,14.1075,16 December
-48.1,bransfield_palmer,both_classes,12-01,100,flat,False,80.0000,52.4676,41.9741,8 January
-48.1,bransfield_palmer,on_shelf_slope,12-20,80,bell,False,92.1205,17.1307,15.7809,26 January
-48.1,bransfield_palmer,both_classes,12-20,80,bell,False,92.1205,51.8569,47.7708,26 January
-48.1,bransfield_palmer,on_shelf_slope,12-20,80,flat,False,76.2500,17.4948,13.3398,22 December
-48.1,bransfield_palmer,both_classes,12-20,80,flat,False,76.2500,52.7892,40.2518,8 January
-48.1,bransfield_palmer,on_shelf_slope,12-20,90,bell,True,82.0854,16.9130,13.8831,30 January
-48.1,bransfield_palmer,both_classes,12-20,90,bell,True,82.0854,51.2016,42.0290,31 January
-48.1,bransfield_palmer,on_shelf_slope,12-20,90,flat,False,67.7778,17.4948,11.8576,22 December
-48.1,bransfield_palmer,both_classes,12-20,90,flat,False,67.7778,52.7892,35.7794,8 January
-48.1,bransfield_palmer,on_shelf_slope,12-20,100,bell,False,71.1466,16.7662,11.9286,4 February
-48.1,bransfield_palmer,both_classes,12-20,100,bell,False,71.1466,50.7610,36.1147,4 February
-48.1,bransfield_palmer,on_shelf_slope,12-20,100,flat,False,61.0000,17.4948,10.6719,22 December
-48.1,bransfield_palmer,both_classes,12-20,100,flat,False,61.0000,52.7892,32.2014,8 January
-48.1,bransfield_palmer,on_shelf_slope,01-10,80,bell,False,50.0000,15.9092,7.9546,15 February
-48.1,bransfield_palmer,both_classes,01-10,80,bell,False,50.0000,48.1740,24.0870,15 February
-48.1,bransfield_palmer,on_shelf_slope,01-10,80,flat,False,50.0000,16.8588,8.4294,10 January
-48.1,bransfield_palmer,both_classes,01-10,80,flat,False,50.0000,51.0551,25.5275,10 January
-48.1,bransfield_palmer,on_shelf_slope,01-10,90,bell,False,38.9999,15.8500,6.1815,18 February
-48.1,bransfield_palmer,both_classes,01-10,90,bell,False,38.9999,48.0019,18.7207,18 February
-48.1,bransfield_palmer,on_shelf_slope,01-10,90,flat,False,44.4444,16.8588,7.4928,10 January
-48.1,bransfield_palmer,both_classes,01-10,90,flat,False,44.4444,51.0551,22.6911,10 January
-48.1,bransfield_palmer,on_shelf_slope,01-10,100,bell,False,30.6436,15.8095,4.8446,18 February
-48.1,bransfield_palmer,both_classes,01-10,100,bell,False,30.6436,47.8843,14.6735,18 February
-48.1,bransfield_palmer,on_shelf_slope,01-10,100,flat,False,40.0000,16.8588,6.7435,10 January
-48.1,bransfield_palmer,both_classes,01-10,100,flat,False,40.0000,51.0551,20.4220,10 January
-48.2,acc_southern_boundary,on_shelf_slope,11-20,90,bell,False,100.0000,21.6869,21.6869,3 January
-48.2,acc_southern_boundary,both_classes,11-20,90,bell,False,100.0000,73.7395,73.7395,4 January
-48.2,acc_southern_boundary,on_shelf_slope,11-20,90,flat,False,100.0000,19.6786,19.6786,1 January
-48.2,acc_southern_boundary,both_classes,11-20,90,flat,False,100.0000,66.9305,66.9305,9 January
+88.3,bellingshausen,on_shelf_slope,12-27,80,bell,False,81.6845,12.8819,10.5225,28 January
+88.3,bellingshausen,both_classes,12-27,80,bell,False,81.6845,23.5333,19.2230,28 January
+88.3,bellingshausen,on_shelf_slope,12-27,80,flat,False,67.5000,14.6961,9.9199,6 January
+88.3,bellingshausen,both_classes,12-27,80,flat,False,67.5000,25.6718,17.3285,6 January
+88.3,bellingshausen,on_shelf_slope,12-27,98,bell,False,60.1180,12.1954,7.3316,31 January
+88.3,bellingshausen,both_classes,12-27,98,bell,False,60.1180,22.5463,13.5544,1 February
+88.3,bellingshausen,on_shelf_slope,12-27,98,flat,False,55.1020,14.6961,8.0979,6 January
+88.3,bellingshausen,both_classes,12-27,98,flat,False,55.1020,25.6718,14.1457,6 January
+88.3,bellingshausen,on_shelf_slope,12-27,115,bell,False,43.9312,11.8591,5.2098,2 February
+88.3,bellingshausen,both_classes,12-27,115,bell,False,43.9312,22.0599,9.6912,5 February
+88.3,bellingshausen,on_shelf_slope,12-27,115,flat,False,46.9565,14.6961,6.9008,6 January
+88.3,bellingshausen,both_classes,12-27,115,flat,False,46.9565,25.6718,12.0546,6 January
+88.3,bellingshausen,on_shelf_slope,01-08,80,bell,False,54.9904,10.8642,5.9743,5 February
+88.3,bellingshausen,both_classes,01-08,80,bell,False,54.9904,20.6841,11.3742,5 February
+88.3,bellingshausen,on_shelf_slope,01-08,80,flat,False,52.5000,13.7180,7.2019,10 January
+88.3,bellingshausen,both_classes,01-08,80,flat,False,52.5000,24.6549,12.9438,10 January
+88.3,bellingshausen,on_shelf_slope,01-08,98,bell,True,35.9505,10.5750,3.8017,11 February
+88.3,bellingshausen,both_classes,01-08,98,bell,True,35.9505,20.2481,7.2793,12 February
+88.3,bellingshausen,on_shelf_slope,01-08,98,flat,False,42.8571,13.7180,5.8791,10 January
+88.3,bellingshausen,both_classes,01-08,98,flat,False,42.8571,24.6549,10.5664,10 January
+88.3,bellingshausen,on_shelf_slope,01-08,115,bell,False,24.5963,10.4288,2.5651,18 February
+88.3,bellingshausen,both_classes,01-08,115,bell,False,24.5963,20.0274,4.9260,18 February
+88.3,bellingshausen,on_shelf_slope,01-08,115,flat,False,36.5217,13.7180,5.0101,10 January
+88.3,bellingshausen,both_classes,01-08,115,flat,False,36.5217,24.6549,9.0044,10 January
+88.3,bellingshausen,on_shelf_slope,01-22,80,bell,False,22.1208,9.0298,1.9975,18 February
+88.3,bellingshausen,both_classes,01-22,80,bell,False,22.1208,17.9291,3.9661,18 February
+88.3,bellingshausen,on_shelf_slope,01-22,80,flat,False,35.0000,11.3318,3.9661,22 January
+88.3,bellingshausen,both_classes,01-22,80,flat,False,35.0000,21.4411,7.5044,22 January
+88.3,bellingshausen,on_shelf_slope,01-22,98,bell,False,13.0523,8.9613,1.1697,18 February
+88.3,bellingshausen,both_classes,01-22,98,bell,False,13.0523,17.8213,2.3261,18 February
+88.3,bellingshausen,on_shelf_slope,01-22,98,flat,False,28.5714,11.3318,3.2377,22 January
+88.3,bellingshausen,both_classes,01-22,98,flat,False,28.5714,21.4411,6.1260,22 January
+88.3,bellingshausen,on_shelf_slope,01-22,115,bell,False,8.4437,8.9253,0.7536,18 February
+88.3,bellingshausen,both_classes,01-22,115,bell,False,8.4437,17.7645,1.5000,18 February
+88.3,bellingshausen,on_shelf_slope,01-22,115,flat,False,24.3478,11.3318,2.7591,22 January
+88.3,bellingshausen,both_classes,01-22,115,flat,False,24.3478,21.4411,5.2205,22 January
+48.1,bransfield_palmer,on_shelf_slope,11-22,50,bell,False,100.0000,18.3997,18.3997,16 December
+48.1,bransfield_palmer,both_classes,11-22,50,bell,False,100.0000,53.2679,53.2679,17 December
+48.1,bransfield_palmer,on_shelf_slope,11-22,50,flat,False,100.0000,18.0089,18.0089,16 December
+48.1,bransfield_palmer,both_classes,11-22,50,flat,False,100.0000,52.1597,52.1597,8 January
+48.1,bransfield_palmer,on_shelf_slope,11-22,90,bell,False,99.9993,18.2704,18.2702,4 January
+48.1,bransfield_palmer,both_classes,11-22,90,bell,False,99.9993,54.6087,54.6084,7 January
+48.1,bransfield_palmer,on_shelf_slope,11-22,90,flat,False,98.8889,17.4861,17.2918,16 December
+48.1,bransfield_palmer,both_classes,11-22,90,flat,False,98.8889,51.6151,51.0416,8 January
+48.1,bransfield_palmer,on_shelf_slope,11-22,110,bell,False,95.7422,17.7945,17.0368,15 January
+48.1,bransfield_palmer,both_classes,11-22,110,bell,False,95.7422,53.4348,51.1597,15 January
+48.1,bransfield_palmer,on_shelf_slope,11-22,110,flat,False,80.9091,17.4861,14.1478,16 December
+48.1,bransfield_palmer,both_classes,11-22,110,flat,False,80.9091,51.6151,41.7613,8 January
+48.1,bransfield_palmer,on_shelf_slope,12-13,50,bell,False,100.0000,18.5550,18.5550,7 January
+48.1,bransfield_palmer,both_classes,12-13,50,bell,False,100.0000,56.0215,56.0215,7 January
+48.1,bransfield_palmer,on_shelf_slope,12-13,50,flat,False,100.0000,18.3772,18.3772,16 December
+48.1,bransfield_palmer,both_classes,12-13,50,flat,False,100.0000,55.0112,55.0112,8 January
+48.1,bransfield_palmer,on_shelf_slope,12-13,90,bell,True,91.4646,17.2943,15.8181,23 January
+48.1,bransfield_palmer,both_classes,12-13,90,bell,True,91.4646,52.3199,47.8541,23 January
+48.1,bransfield_palmer,on_shelf_slope,12-13,90,flat,False,75.5556,17.6239,13.3158,16 December
+48.1,bransfield_palmer,both_classes,12-13,90,flat,False,75.5556,52.9076,39.9746,8 January
+48.1,bransfield_palmer,on_shelf_slope,12-13,110,bell,False,72.5813,16.9597,12.3096,31 January
+48.1,bransfield_palmer,both_classes,12-13,110,bell,False,72.5813,51.3229,37.2508,31 January
+48.1,bransfield_palmer,on_shelf_slope,12-13,110,flat,False,61.8182,17.6239,10.8948,16 December
+48.1,bransfield_palmer,both_classes,12-13,110,flat,False,61.8182,52.9076,32.7065,8 January
+48.1,bransfield_palmer,on_shelf_slope,01-16,50,bell,False,82.4102,15.9146,13.1153,8 February
+48.1,bransfield_palmer,both_classes,01-16,50,bell,False,82.4102,48.1734,39.6998,9 February
+48.1,bransfield_palmer,on_shelf_slope,01-16,50,flat,False,68.0000,16.5680,11.2663,16 January
+48.1,bransfield_palmer,both_classes,01-16,50,flat,False,68.0000,50.1315,34.0894,16 January
+48.1,bransfield_palmer,on_shelf_slope,01-16,90,bell,False,26.7197,15.5757,4.1618,18 February
+48.1,bransfield_palmer,both_classes,01-16,90,bell,False,26.7197,47.1969,12.6109,18 February
+48.1,bransfield_palmer,on_shelf_slope,01-16,90,flat,False,37.7778,16.5680,6.2590,16 January
+48.1,bransfield_palmer,both_classes,01-16,90,flat,False,37.7778,50.1315,18.9386,16 January
+48.1,bransfield_palmer,on_shelf_slope,01-16,110,bell,False,16.0760,15.5340,2.4972,18 February
+48.1,bransfield_palmer,both_classes,01-16,110,bell,False,16.0760,47.0773,7.5682,18 February
+48.1,bransfield_palmer,on_shelf_slope,01-16,110,flat,False,30.9091,16.5680,5.1210,16 January
+48.1,bransfield_palmer,both_classes,01-16,110,flat,False,30.9091,50.1315,15.4952,16 January
+48.2,acc_southern_boundary,on_shelf_slope,11-20,60,bell,False,100.0000,21.4074,21.4074,20 December
+48.2,acc_southern_boundary,both_classes,11-20,60,bell,False,100.0000,70.2779,70.2779,21 December
+48.2,acc_southern_boundary,on_shelf_slope,11-20,60,flat,False,100.0000,20.3042,20.3042,1 January
+48.2,acc_southern_boundary,both_classes,11-20,60,flat,False,100.0000,66.5953,66.5953,9 January
 48.2,acc_southern_boundary,on_shelf_slope,11-20,98,bell,False,99.7638,21.4045,21.3539,7 January
 48.2,acc_southern_boundary,both_classes,11-20,98,bell,False,99.7638,73.4128,73.2394,8 January
 48.2,acc_southern_boundary,on_shelf_slope,11-20,98,flat,False,92.8571,19.6115,18.2107,1 January
 48.2,acc_southern_boundary,both_classes,11-20,98,flat,False,92.8571,66.7946,62.0235,9 January
-48.2,acc_southern_boundary,on_shelf_slope,11-20,105,bell,False,98.4959,21.1272,20.8094,10 January
-48.2,acc_southern_boundary,both_classes,11-20,105,bell,False,98.4959,72.9595,71.8621,11 January
-48.2,acc_southern_boundary,on_shelf_slope,11-20,105,flat,False,86.6667,19.6115,16.9967,1 January
-48.2,acc_southern_boundary,both_classes,11-20,105,flat,False,86.6667,66.7946,57.8886,9 January
-48.2,acc_southern_boundary,on_shelf_slope,12-01,90,bell,False,99.1212,21.1912,21.0050,13 January
-48.2,acc_southern_boundary,both_classes,12-01,90,bell,False,99.1212,73.8112,73.1626,14 January
-48.2,acc_southern_boundary,on_shelf_slope,12-01,90,flat,False,88.8889,20.3155,18.0582,1 January
-48.2,acc_southern_boundary,both_classes,12-01,90,flat,False,88.8889,70.0416,62.2592,9 January
+48.2,acc_southern_boundary,on_shelf_slope,11-20,110,bell,False,96.8054,20.9400,20.2711,12 January
+48.2,acc_southern_boundary,both_classes,11-20,110,bell,False,96.8054,72.6224,70.3024,12 January
+48.2,acc_southern_boundary,on_shelf_slope,11-20,110,flat,False,82.7273,19.6115,16.2241,1 January
+48.2,acc_southern_boundary,both_classes,11-20,110,flat,False,82.7273,66.7946,55.2573,9 January
+48.2,acc_southern_boundary,on_shelf_slope,12-01,60,bell,False,100.0000,22.3052,22.3052,31 December
+48.2,acc_southern_boundary,both_classes,12-01,60,bell,False,100.0000,75.3020,75.3020,31 December
+48.2,acc_southern_boundary,on_shelf_slope,12-01,60,flat,False,100.0000,21.4701,21.4701,1 January
+48.2,acc_southern_boundary,both_classes,12-01,60,flat,False,100.0000,72.2610,72.2610,9 January
 48.2,acc_southern_boundary,on_shelf_slope,12-01,98,bell,True,96.1885,20.7806,19.9886,16 January
 48.2,acc_southern_boundary,both_classes,12-01,98,bell,True,96.1885,72.9006,70.1220,17 January
 48.2,acc_southern_boundary,on_shelf_slope,12-01,98,flat,False,81.6327,20.3155,16.5841,1 January
 48.2,acc_southern_boundary,both_classes,12-01,98,flat,False,81.6327,70.0416,57.1768,9 January
-48.2,acc_southern_boundary,on_shelf_slope,12-01,105,bell,False,92.0638,20.4834,18.8578,18 January
-48.2,acc_southern_boundary,both_classes,12-01,105,bell,False,92.0638,72.2242,66.4924,19 January
-48.2,acc_southern_boundary,on_shelf_slope,12-01,105,flat,False,76.1905,20.3155,15.4785,1 January
-48.2,acc_southern_boundary,both_classes,12-01,105,flat,False,76.1905,70.0416,53.3650,9 January
-48.2,acc_southern_boundary,on_shelf_slope,12-10,90,bell,False,94.3348,20.3582,19.2048,21 January
-48.2,acc_southern_boundary,both_classes,12-10,90,bell,False,94.3348,72.2044,68.1139,21 January
-48.2,acc_southern_boundary,on_shelf_slope,12-10,90,flat,False,78.8889,20.4964,16.1694,1 January
-48.2,acc_southern_boundary,both_classes,12-10,90,flat,False,78.8889,71.4570,56.3717,9 January
-48.2,acc_southern_boundary,on_shelf_slope,12-10,98,bell,False,88.1632,20.0027,17.6350,24 January
-48.2,acc_southern_boundary,both_classes,12-10,98,bell,False,88.1632,71.3323,62.8888,25 January
-48.2,acc_southern_boundary,on_shelf_slope,12-10,98,flat,False,72.4490,20.4964,14.8494,1 January
-48.2,acc_southern_boundary,both_classes,12-10,98,flat,False,72.4490,71.4570,51.7699,9 January
-48.2,acc_southern_boundary,on_shelf_slope,12-10,105,bell,False,81.8556,19.7611,16.1756,27 January
-48.2,acc_southern_boundary,both_classes,12-10,105,bell,False,81.8556,70.7355,57.9010,27 January
-48.2,acc_southern_boundary,on_shelf_slope,12-10,105,flat,False,67.6190,20.4964,13.8595,1 January
-48.2,acc_southern_boundary,both_classes,12-10,105,flat,False,67.6190,71.4570,48.3186,9 January
-48.3,acc_southern_boundary,on_shelf_slope,11-20,90,bell,False,100.0000,0.0012,0.0012,12 January
-48.3,acc_southern_boundary,both_classes,11-20,90,bell,False,100.0000,0.9400,0.9400,8 January
-48.3,acc_southern_boundary,on_shelf_slope,11-20,90,flat,False,100.0000,0.0012,0.0012,19 January
-48.3,acc_southern_boundary,both_classes,11-20,90,flat,False,100.0000,0.9559,0.9559,2 February
+48.2,acc_southern_boundary,on_shelf_slope,12-01,110,bell,False,88.4829,20.3045,17.9661,20 January
+48.2,acc_southern_boundary,both_classes,12-01,110,bell,False,88.4829,71.8116,63.5410,21 January
+48.2,acc_southern_boundary,on_shelf_slope,12-01,110,flat,False,72.7273,20.3155,14.7749,1 January
+48.2,acc_southern_boundary,both_classes,12-01,110,flat,False,72.7273,70.0416,50.9393,9 January
+48.2,acc_southern_boundary,on_shelf_slope,12-25,60,bell,False,99.8097,20.5032,20.4642,22 January
+48.2,acc_southern_boundary,both_classes,12-25,60,bell,False,99.8097,72.8740,72.7353,22 January
+48.2,acc_southern_boundary,on_shelf_slope,12-25,60,flat,False,93.3333,20.1887,18.8428,1 January
+48.2,acc_southern_boundary,both_classes,12-25,60,flat,False,93.3333,71.6999,66.9199,9 January
+48.2,acc_southern_boundary,on_shelf_slope,12-25,98,bell,False,64.0495,18.5784,11.8993,4 February
+48.2,acc_southern_boundary,both_classes,12-25,98,bell,False,64.0495,67.8955,43.4868,5 February
+48.2,acc_southern_boundary,on_shelf_slope,12-25,98,flat,False,57.1429,20.1887,11.5364,1 January
+48.2,acc_southern_boundary,both_classes,12-25,98,flat,False,57.1429,71.6999,40.9714,9 January
+48.2,acc_southern_boundary,on_shelf_slope,12-25,110,bell,False,51.8178,18.3696,9.5187,6 February
+48.2,acc_southern_boundary,both_classes,12-25,110,bell,False,51.8178,67.3520,34.9004,9 February
+48.2,acc_southern_boundary,on_shelf_slope,12-25,110,flat,False,50.9091,20.1887,10.2779,1 January
+48.2,acc_southern_boundary,both_classes,12-25,110,flat,False,50.9091,71.6999,36.5018,9 January
+48.3,acc_southern_boundary,on_shelf_slope,11-20,60,bell,False,100.0000,0.0010,0.0010,15 December
+48.3,acc_southern_boundary,both_classes,11-20,60,bell,False,100.0000,0.6931,0.6931,20 December
+48.3,acc_southern_boundary,on_shelf_slope,11-20,60,flat,False,100.0000,0.0011,0.0011,12 January
+48.3,acc_southern_boundary,both_classes,11-20,60,flat,False,100.0000,0.6844,0.6844,18 January
 48.3,acc_southern_boundary,on_shelf_slope,11-20,98,bell,False,99.7638,0.0013,0.0013,12 January
 48.3,acc_southern_boundary,both_classes,11-20,98,bell,False,99.7638,1.0111,1.0087,21 January
 48.3,acc_southern_boundary,on_shelf_slope,11-20,98,flat,False,92.8571,0.0012,0.0011,19 January
 48.3,acc_southern_boundary,both_classes,11-20,98,flat,False,92.8571,0.9632,0.8944,18 February
-48.3,acc_southern_boundary,on_shelf_slope,11-20,105,bell,False,98.4959,0.0013,0.0013,19 January
-48.3,acc_southern_boundary,both_classes,11-20,105,bell,False,98.4959,1.0644,1.0484,23 January
-48.3,acc_southern_boundary,on_shelf_slope,11-20,105,flat,False,86.6667,0.0012,0.0010,19 January
-48.3,acc_southern_boundary,both_classes,11-20,105,flat,False,86.6667,0.9632,0.8348,18 February
-48.3,acc_southern_boundary,on_shelf_slope,12-01,90,bell,False,99.1212,0.0014,0.0014,19 January
-48.3,acc_southern_boundary,both_classes,12-01,90,bell,False,99.1212,1.1296,1.1196,23 January
-48.3,acc_southern_boundary,on_shelf_slope,12-01,90,flat,False,88.8889,0.0013,0.0011,19 January
-48.3,acc_southern_boundary,both_classes,12-01,90,flat,False,88.8889,1.0532,0.9362,18 February
+48.3,acc_southern_boundary,on_shelf_slope,11-20,110,bell,False,96.8054,0.0013,0.0013,19 January
+48.3,acc_southern_boundary,both_classes,11-20,110,bell,False,96.8054,1.0965,1.0614,27 January
+48.3,acc_southern_boundary,on_shelf_slope,11-20,110,flat,False,82.7273,0.0012,0.0010,19 January
+48.3,acc_southern_boundary,both_classes,11-20,110,flat,False,82.7273,0.9632,0.7968,18 February
+48.3,acc_southern_boundary,on_shelf_slope,12-01,60,bell,False,100.0000,0.0012,0.0012,29 December
+48.3,acc_southern_boundary,both_classes,12-01,60,bell,False,100.0000,0.8561,0.8561,1 January
+48.3,acc_southern_boundary,on_shelf_slope,12-01,60,flat,False,100.0000,0.0012,0.0012,19 January
+48.3,acc_southern_boundary,both_classes,12-01,60,flat,False,100.0000,0.8762,0.8762,29 January
 48.3,acc_southern_boundary,on_shelf_slope,12-01,98,bell,True,96.1885,0.0014,0.0013,19 January
 48.3,acc_southern_boundary,both_classes,12-01,98,bell,True,96.1885,1.1828,1.1377,27 January
 48.3,acc_southern_boundary,on_shelf_slope,12-01,98,flat,False,81.6327,0.0013,0.0010,19 January
 48.3,acc_southern_boundary,both_classes,12-01,98,flat,False,81.6327,1.0532,0.8598,18 February
-48.3,acc_southern_boundary,on_shelf_slope,12-01,105,bell,False,92.0638,0.0014,0.0013,19 January
-48.3,acc_southern_boundary,both_classes,12-01,105,bell,False,92.0638,1.2182,1.1215,30 January
-48.3,acc_southern_boundary,on_shelf_slope,12-01,105,flat,False,76.1905,0.0013,0.0010,19 January
-48.3,acc_southern_boundary,both_classes,12-01,105,flat,False,76.1905,1.0532,0.8025,18 February
-48.3,acc_southern_boundary,on_shelf_slope,12-10,90,bell,False,94.3348,0.0014,0.0014,19 January
-48.3,acc_southern_boundary,both_classes,12-10,90,bell,False,94.3348,1.2653,1.1936,30 January
-48.3,acc_southern_boundary,on_shelf_slope,12-10,90,flat,False,78.8889,0.0013,0.0010,19 January
-48.3,acc_southern_boundary,both_classes,12-10,90,flat,False,78.8889,1.1287,0.8904,18 February
-48.3,acc_southern_boundary,on_shelf_slope,12-10,98,bell,False,88.1632,0.0014,0.0013,19 January
-48.3,acc_southern_boundary,both_classes,12-10,98,bell,False,88.1632,1.2998,1.1459,2 February
-48.3,acc_southern_boundary,on_shelf_slope,12-10,98,flat,False,72.4490,0.0013,0.0010,19 January
-48.3,acc_southern_boundary,both_classes,12-10,98,flat,False,72.4490,1.1287,0.8177,18 February
-48.3,acc_southern_boundary,on_shelf_slope,12-10,105,bell,False,81.8556,0.0014,0.0012,19 January
-48.3,acc_southern_boundary,both_classes,12-10,105,bell,False,81.8556,1.3220,1.0821,2 February
-48.3,acc_southern_boundary,on_shelf_slope,12-10,105,flat,False,67.6190,0.0013,0.0009,19 January
-48.3,acc_southern_boundary,both_classes,12-10,105,flat,False,67.6190,1.1287,0.7632,18 February
-48.4,acc_southern_boundary,on_shelf_slope,11-20,90,bell,False,100.0000,11.5620,11.5620,8 January
-48.4,acc_southern_boundary,both_classes,11-20,90,bell,False,100.0000,81.2934,81.2934,4 January
-48.4,acc_southern_boundary,on_shelf_slope,11-20,90,flat,False,100.0000,10.4505,10.4505,3 February
-48.4,acc_southern_boundary,both_classes,11-20,90,flat,False,100.0000,74.6387,74.6387,19 January
+48.3,acc_southern_boundary,on_shelf_slope,12-01,110,bell,False,88.4829,0.0014,0.0012,19 January
+48.3,acc_southern_boundary,both_classes,12-01,110,bell,False,88.4829,1.2386,1.0959,1 February
+48.3,acc_southern_boundary,on_shelf_slope,12-01,110,flat,False,72.7273,0.0013,0.0009,19 January
+48.3,acc_southern_boundary,both_classes,12-01,110,flat,False,72.7273,1.0532,0.7660,18 February
+48.3,acc_southern_boundary,on_shelf_slope,12-25,60,bell,False,99.8097,0.0015,0.0015,19 January
+48.3,acc_southern_boundary,both_classes,12-25,60,bell,False,99.8097,1.3098,1.3073,27 January
+48.3,acc_southern_boundary,on_shelf_slope,12-25,60,flat,False,93.3333,0.0014,0.0013,19 January
+48.3,acc_southern_boundary,both_classes,12-25,60,flat,False,93.3333,1.2516,1.1681,18 February
+48.3,acc_southern_boundary,on_shelf_slope,12-25,98,bell,False,64.0495,0.0015,0.0009,10 February
+48.3,acc_southern_boundary,both_classes,12-25,98,bell,False,64.0495,1.4489,0.9280,14 February
+48.3,acc_southern_boundary,on_shelf_slope,12-25,98,flat,False,57.1429,0.0014,0.0008,19 January
+48.3,acc_southern_boundary,both_classes,12-25,98,flat,False,57.1429,1.2516,0.7152,18 February
+48.3,acc_southern_boundary,on_shelf_slope,12-25,110,bell,False,51.8178,0.0015,0.0008,10 February
+48.3,acc_southern_boundary,both_classes,12-25,110,bell,False,51.8178,1.4611,0.7571,18 February
+48.3,acc_southern_boundary,on_shelf_slope,12-25,110,flat,False,50.9091,0.0014,0.0007,19 January
+48.3,acc_southern_boundary,both_classes,12-25,110,flat,False,50.9091,1.2516,0.6372,18 February
+48.4,acc_southern_boundary,on_shelf_slope,11-20,60,bell,False,100.0000,9.1276,9.1276,23 December
+48.4,acc_southern_boundary,both_classes,11-20,60,bell,False,100.0000,73.3101,73.3101,21 December
+48.4,acc_southern_boundary,on_shelf_slope,11-20,60,flat,False,100.0000,8.7412,8.7412,18 January
+48.4,acc_southern_boundary,both_classes,11-20,60,flat,False,100.0000,69.3124,69.3124,18 January
 48.4,acc_southern_boundary,on_shelf_slope,11-20,98,bell,False,99.7638,11.9583,11.9301,12 January
 48.4,acc_southern_boundary,both_classes,11-20,98,bell,False,99.7638,82.2304,82.0362,9 January
 48.4,acc_southern_boundary,on_shelf_slope,11-20,98,flat,False,92.8571,10.4712,9.7232,3 February
 48.4,acc_southern_boundary,both_classes,11-20,98,flat,False,92.8571,74.6801,69.3458,19 January
-48.4,acc_southern_boundary,on_shelf_slope,11-20,105,bell,False,98.4959,12.2147,12.0310,16 January
-48.4,acc_southern_boundary,both_classes,11-20,105,bell,False,98.4959,82.7643,81.5194,12 January
-48.4,acc_southern_boundary,on_shelf_slope,11-20,105,flat,False,86.6667,10.4712,9.0750,3 February
-48.4,acc_southern_boundary,both_classes,11-20,105,flat,False,86.6667,74.6801,64.7228,19 January
-48.4,acc_southern_boundary,on_shelf_slope,12-01,90,bell,False,99.1212,12.8280,12.7152,16 January
-48.4,acc_southern_boundary,both_classes,12-01,90,bell,False,99.1212,84.7923,84.0472,16 January
-48.4,acc_southern_boundary,on_shelf_slope,12-01,90,flat,False,88.8889,11.5211,10.2410,3 February
-48.4,acc_southern_boundary,both_classes,12-01,90,flat,False,88.8889,79.7033,70.8474,19 January
+48.4,acc_southern_boundary,on_shelf_slope,11-20,110,bell,False,96.8054,12.3562,11.9615,18 January
+48.4,acc_southern_boundary,both_classes,11-20,110,bell,False,96.8054,83.0334,80.3808,14 January
+48.4,acc_southern_boundary,on_shelf_slope,11-20,110,flat,False,82.7273,10.4712,8.6625,3 February
+48.4,acc_southern_boundary,both_classes,11-20,110,flat,False,82.7273,74.6801,61.7808,19 January
+48.4,acc_southern_boundary,on_shelf_slope,12-01,60,bell,False,100.0000,11.3505,11.3505,2 January
+48.4,acc_southern_boundary,both_classes,12-01,60,bell,False,100.0000,81.8090,81.8090,31 December
+48.4,acc_southern_boundary,on_shelf_slope,12-01,60,flat,False,100.0000,10.8069,10.8069,29 January
+48.4,acc_southern_boundary,both_classes,12-01,60,flat,False,100.0000,78.3619,78.3619,19 January
 48.4,acc_southern_boundary,on_shelf_slope,12-01,98,bell,True,96.1885,12.9874,12.4924,19 January
 48.4,acc_southern_boundary,both_classes,12-01,98,bell,True,96.1885,84.8928,81.6571,19 January
 48.4,acc_southern_boundary,on_shelf_slope,12-01,98,flat,False,81.6327,11.5211,9.4050,3 February
 48.4,acc_southern_boundary,both_classes,12-01,98,flat,False,81.6327,79.7033,65.0639,19 January
-48.4,acc_southern_boundary,on_shelf_slope,12-01,105,bell,False,92.0638,13.0811,12.0430,23 January
-48.4,acc_southern_boundary,both_classes,12-01,105,bell,False,92.0638,84.9126,78.1738,21 January
-48.4,acc_southern_boundary,on_shelf_slope,12-01,105,flat,False,76.1905,11.5211,8.7780,3 February
-48.4,acc_southern_boundary,both_classes,12-01,105,flat,False,76.1905,79.7033,60.7263,19 January
-48.4,acc_southern_boundary,on_shelf_slope,12-10,90,bell,False,94.3348,13.3915,12.6328,25 January
-48.4,acc_southern_boundary,both_classes,12-10,90,bell,False,94.3348,85.6594,80.8065,23 January
-48.4,acc_southern_boundary,on_shelf_slope,12-10,90,flat,False,78.8889,12.2992,9.7027,3 February
-48.4,acc_southern_boundary,both_classes,12-10,90,flat,False,78.8889,82.7338,65.2678,19 January
-48.4,acc_southern_boundary,on_shelf_slope,12-10,98,bell,False,88.1632,13.4379,11.8473,29 January
-48.4,acc_southern_boundary,both_classes,12-10,98,bell,False,88.1632,85.5064,75.3852,27 January
-48.4,acc_southern_boundary,on_shelf_slope,12-10,98,flat,False,72.4490,12.2992,8.9106,3 February
-48.4,acc_southern_boundary,both_classes,12-10,98,flat,False,72.4490,82.7338,59.9398,19 January
-48.4,acc_southern_boundary,on_shelf_slope,12-10,105,bell,False,81.8556,13.4628,11.0201,31 January
-48.4,acc_southern_boundary,both_classes,12-10,105,bell,False,81.8556,85.3881,69.8950,31 January
-48.4,acc_southern_boundary,on_shelf_slope,12-10,105,flat,False,67.6190,12.2992,8.3166,3 February
-48.4,acc_southern_boundary,both_classes,12-10,105,flat,False,67.6190,82.7338,55.9438,19 January
-48.5,weddell_lazarev,on_shelf_slope,12-20,40,bell,False,100.0000,0.0991,0.0991,30 December
-48.5,weddell_lazarev,both_classes,12-20,40,bell,False,100.0000,0.1776,0.1776,31 December
-48.5,weddell_lazarev,on_shelf_slope,12-20,40,flat,False,100.0000,0.1383,0.1383,20 December
-48.5,weddell_lazarev,both_classes,12-20,40,flat,False,100.0000,0.2213,0.2213,20 December
-48.5,weddell_lazarev,on_shelf_slope,12-20,45,bell,False,100.0000,0.0852,0.0852,31 December
-48.5,weddell_lazarev,both_classes,12-20,45,bell,False,100.0000,0.1596,0.1596,31 December
-48.5,weddell_lazarev,on_shelf_slope,12-20,45,flat,False,100.0000,0.1252,0.1252,20 December
-48.5,weddell_lazarev,both_classes,12-20,45,flat,False,100.0000,0.2022,0.2022,20 December
-48.5,weddell_lazarev,on_shelf_slope,12-20,50,bell,False,100.0000,0.0742,0.0742,31 December
-48.5,weddell_lazarev,both_classes,12-20,50,bell,False,100.0000,0.1439,0.1439,9 January
-48.5,weddell_lazarev,on_shelf_slope,12-20,50,flat,False,100.0000,0.1142,0.1142,20 December
-48.5,weddell_lazarev,both_classes,12-20,50,flat,False,100.0000,0.1853,0.1853,20 December
-48.5,weddell_lazarev,on_shelf_slope,01-05,40,bell,False,100.0000,0.0340,0.0340,19 January
-48.5,weddell_lazarev,both_classes,01-05,40,bell,False,100.0000,0.0820,0.0820,20 January
-48.5,weddell_lazarev,on_shelf_slope,01-05,40,flat,False,100.0000,0.0367,0.0367,5 January
-48.5,weddell_lazarev,both_classes,01-05,40,flat,False,100.0000,0.0828,0.0828,5 January
-48.5,weddell_lazarev,on_shelf_slope,01-05,45,bell,True,100.0000,0.0300,0.0300,22 January
-48.5,weddell_lazarev,both_classes,01-05,45,bell,True,100.0000,0.0720,0.0720,22 January
+48.4,acc_southern_boundary,on_shelf_slope,12-01,110,bell,False,88.4829,13.1307,11.6185,25 January
+48.4,acc_southern_boundary,both_classes,12-01,110,bell,False,88.4829,84.9079,75.1290,24 January
+48.4,acc_southern_boundary,on_shelf_slope,12-01,110,flat,False,72.7273,11.5211,8.3790,3 February
+48.4,acc_southern_boundary,both_classes,12-01,110,flat,False,72.7273,79.7033,57.9661,19 January
+48.4,acc_southern_boundary,on_shelf_slope,12-25,60,bell,False,99.8097,13.7800,13.7538,25 January
+48.4,acc_southern_boundary,both_classes,12-25,60,bell,False,99.8097,86.6330,86.4682,23 January
+48.4,acc_southern_boundary,on_shelf_slope,12-25,60,flat,False,93.3333,13.2373,12.3548,3 February
+48.4,acc_southern_boundary,both_classes,12-25,60,flat,False,93.3333,85.2613,79.5772,19 January
+48.4,acc_southern_boundary,on_shelf_slope,12-25,98,bell,False,64.0495,13.7009,8.7754,7 February
+48.4,acc_southern_boundary,both_classes,12-25,98,bell,False,64.0495,85.0637,54.4829,9 February
+48.4,acc_southern_boundary,on_shelf_slope,12-25,98,flat,False,57.1429,13.2373,7.5641,3 February
+48.4,acc_southern_boundary,both_classes,12-25,98,flat,False,57.1429,85.2613,48.7208,19 January
+48.4,acc_southern_boundary,on_shelf_slope,12-25,110,bell,False,51.8178,13.6794,7.0884,11 February
+48.4,acc_southern_boundary,both_classes,12-25,110,bell,False,51.8178,84.8678,43.9767,13 February
+48.4,acc_southern_boundary,on_shelf_slope,12-25,110,flat,False,50.9091,13.2373,6.7390,3 February
+48.4,acc_southern_boundary,both_classes,12-25,110,flat,False,50.9091,85.2613,43.4058,19 January
+48.5,weddell_lazarev,on_shelf_slope,12-26,45,bell,False,100.0000,0.0531,0.0531,14 January
+48.5,weddell_lazarev,both_classes,12-26,45,bell,False,100.0000,0.1164,0.1164,15 January
+48.5,weddell_lazarev,on_shelf_slope,12-26,45,flat,False,100.0000,0.0764,0.0764,26 December
+48.5,weddell_lazarev,both_classes,12-26,45,flat,False,100.0000,0.1376,0.1376,26 December
+48.5,weddell_lazarev,on_shelf_slope,12-26,60,bell,False,99.6281,0.0375,0.0374,15 January
+48.5,weddell_lazarev,both_classes,12-26,60,bell,False,99.6281,0.0847,0.0844,19 January
+48.5,weddell_lazarev,on_shelf_slope,12-26,60,flat,False,91.6667,0.0640,0.0587,26 December
+48.5,weddell_lazarev,both_classes,12-26,60,flat,False,91.6667,0.1156,0.1060,26 December
+48.5,weddell_lazarev,on_shelf_slope,12-26,70,bell,False,94.0931,0.0313,0.0295,19 January
+48.5,weddell_lazarev,both_classes,12-26,70,bell,False,94.0931,0.0710,0.0668,19 January
+48.5,weddell_lazarev,on_shelf_slope,12-26,70,flat,False,78.5714,0.0640,0.0503,26 December
+48.5,weddell_lazarev,both_classes,12-26,70,flat,False,78.5714,0.1156,0.0908,26 December
+48.5,weddell_lazarev,on_shelf_slope,01-05,45,bell,False,100.0000,0.0300,0.0300,22 January
+48.5,weddell_lazarev,both_classes,01-05,45,bell,False,100.0000,0.0720,0.0720,22 January
 48.5,weddell_lazarev,on_shelf_slope,01-05,45,flat,False,100.0000,0.0333,0.0333,5 January
 48.5,weddell_lazarev,both_classes,01-05,45,flat,False,100.0000,0.0750,0.0750,5 January
-48.5,weddell_lazarev,on_shelf_slope,01-05,50,bell,False,99.3611,0.0267,0.0265,22 January
-48.5,weddell_lazarev,both_classes,01-05,50,bell,False,99.3611,0.0634,0.0630,23 January
-48.5,weddell_lazarev,on_shelf_slope,01-05,50,flat,False,90.0000,0.0333,0.0300,5 January
-48.5,weddell_lazarev,both_classes,01-05,50,flat,False,90.0000,0.0750,0.0675,5 January
-48.5,weddell_lazarev,on_shelf_slope,01-20,40,bell,False,90.9319,0.0142,0.0130,3 February
-48.5,weddell_lazarev,both_classes,01-20,40,bell,False,90.9319,0.0316,0.0287,2 February
-48.5,weddell_lazarev,on_shelf_slope,01-20,40,flat,False,75.0000,0.0194,0.0145,20 January
-48.5,weddell_lazarev,both_classes,01-20,40,flat,False,75.0000,0.0458,0.0344,20 January
-48.5,weddell_lazarev,on_shelf_slope,01-20,45,bell,False,80.4611,0.0133,0.0107,7 February
-48.5,weddell_lazarev,both_classes,01-20,45,bell,False,80.4611,0.0293,0.0236,4 February
-48.5,weddell_lazarev,on_shelf_slope,01-20,45,flat,False,66.6667,0.0194,0.0129,20 January
-48.5,weddell_lazarev,both_classes,01-20,45,flat,False,66.6667,0.0458,0.0305,20 January
-48.5,weddell_lazarev,on_shelf_slope,01-20,50,bell,False,69.3611,0.0127,0.0088,8 February
-48.5,weddell_lazarev,both_classes,01-20,50,bell,False,69.3611,0.0278,0.0193,8 February
-48.5,weddell_lazarev,on_shelf_slope,01-20,50,flat,False,60.0000,0.0194,0.0116,20 January
-48.5,weddell_lazarev,both_classes,01-20,50,flat,False,60.0000,0.0458,0.0275,20 January
-48.6N,acc_southern_boundary,on_shelf_slope,11-20,90,bell,False,100.0000,0.1580,0.1580,22 January
-48.6N,acc_southern_boundary,both_classes,11-20,90,bell,False,100.0000,2.3799,2.3799,15 January
-48.6N,acc_southern_boundary,on_shelf_slope,11-20,90,flat,False,100.0000,0.2135,0.2135,17 February
-48.6N,acc_southern_boundary,both_classes,11-20,90,flat,False,100.0000,2.8648,2.8648,17 February
-48.6N,acc_southern_boundary,on_shelf_slope,11-20,98,bell,False,99.7638,0.1959,0.1955,27 January
-48.6N,acc_southern_boundary,both_classes,11-20,98,bell,False,99.7638,2.7810,2.7744,23 January
-48.6N,acc_southern_boundary,on_shelf_slope,11-20,98,flat,False,92.8571,0.2194,0.2037,18 February
-48.6N,acc_southern_boundary,both_classes,11-20,98,flat,False,92.8571,2.9315,2.7221,18 February
-48.6N,acc_southern_boundary,on_shelf_slope,11-20,105,bell,False,98.4959,0.2271,0.2236,2 February
-48.6N,acc_southern_boundary,both_classes,11-20,105,bell,False,98.4959,3.1083,3.0616,28 January
-48.6N,acc_southern_boundary,on_shelf_slope,11-20,105,flat,False,86.6667,0.2194,0.1901,18 February
-48.6N,acc_southern_boundary,both_classes,11-20,105,flat,False,86.6667,2.9315,2.5407,18 February
-48.6N,acc_southern_boundary,on_shelf_slope,12-01,90,bell,False,99.1212,0.2518,0.2496,29 January
-48.6N,acc_southern_boundary,both_classes,12-01,90,bell,False,99.1212,3.3942,3.3644,28 January
-48.6N,acc_southern_boundary,on_shelf_slope,12-01,90,flat,False,88.8889,0.2495,0.2217,18 February
-48.6N,acc_southern_boundary,both_classes,12-01,90,flat,False,88.8889,3.2975,2.9312,18 February
-48.6N,acc_southern_boundary,on_shelf_slope,12-01,98,bell,True,96.1885,0.2875,0.2766,3 February
-48.6N,acc_southern_boundary,both_classes,12-01,98,bell,True,96.1885,3.7624,3.6190,3 February
-48.6N,acc_southern_boundary,on_shelf_slope,12-01,98,flat,False,81.6327,0.2495,0.2036,18 February
-48.6N,acc_southern_boundary,both_classes,12-01,98,flat,False,81.6327,3.2975,2.6919,18 February
-48.6N,acc_southern_boundary,on_shelf_slope,12-01,105,bell,False,92.0638,0.3124,0.2876,5 February
-48.6N,acc_southern_boundary,both_classes,12-01,105,bell,False,92.0638,4.0193,3.7004,6 February
-48.6N,acc_southern_boundary,on_shelf_slope,12-01,105,flat,False,76.1905,0.2495,0.1901,18 February
-48.6N,acc_southern_boundary,both_classes,12-01,105,flat,False,76.1905,3.2975,2.5124,18 February
-48.6N,acc_southern_boundary,on_shelf_slope,12-10,90,bell,False,94.3348,0.3341,0.3152,5 February
-48.6N,acc_southern_boundary,both_classes,12-10,90,bell,False,94.3348,4.2530,4.0121,4 February
-48.6N,acc_southern_boundary,on_shelf_slope,12-10,90,flat,False,78.8889,0.2800,0.2209,18 February
-48.6N,acc_southern_boundary,both_classes,12-10,90,flat,False,78.8889,3.6484,2.8782,18 February
-48.6N,acc_southern_boundary,on_shelf_slope,12-10,98,bell,False,88.1632,0.3611,0.3184,5 February
-48.6N,acc_southern_boundary,both_classes,12-10,98,bell,False,88.1632,4.5301,3.9938,6 February
-48.6N,acc_southern_boundary,on_shelf_slope,12-10,98,flat,False,72.4490,0.2800,0.2029,18 February
-48.6N,acc_southern_boundary,both_classes,12-10,98,flat,False,72.4490,3.6484,2.6433,18 February
-48.6N,acc_southern_boundary,on_shelf_slope,12-10,105,bell,False,81.8556,0.3792,0.3104,13 February
-48.6N,acc_southern_boundary,both_classes,12-10,105,bell,False,81.8556,4.7155,3.8599,14 February
-48.6N,acc_southern_boundary,on_shelf_slope,12-10,105,flat,False,67.6190,0.2800,0.1894,18 February
-48.6N,acc_southern_boundary,both_classes,12-10,105,flat,False,67.6190,3.6484,2.4670,18 February
-48.6S,weddell_lazarev,on_shelf_slope,12-20,40,bell,False,100.0000,0.6331,0.6331,2 January
-48.6S,weddell_lazarev,both_classes,12-20,40,bell,False,100.0000,7.1504,7.1504,5 January
-48.6S,weddell_lazarev,on_shelf_slope,12-20,40,flat,False,100.0000,0.8147,0.8147,20 December
-48.6S,weddell_lazarev,both_classes,12-20,40,flat,False,100.0000,7.5798,7.5798,20 December
-48.6S,weddell_lazarev,on_shelf_slope,12-20,45,bell,False,100.0000,0.5608,0.5608,2 January
-48.6S,weddell_lazarev,both_classes,12-20,45,bell,False,100.0000,6.7335,6.7335,8 January
-48.6S,weddell_lazarev,on_shelf_slope,12-20,45,flat,False,100.0000,0.7572,0.7572,20 December
-48.6S,weddell_lazarev,both_classes,12-20,45,flat,False,100.0000,7.2307,7.2307,20 December
-48.6S,weddell_lazarev,on_shelf_slope,12-20,50,bell,False,100.0000,0.5063,0.5063,4 January
-48.6S,weddell_lazarev,both_classes,12-20,50,bell,False,100.0000,6.3738,6.3738,10 January
-48.6S,weddell_lazarev,on_shelf_slope,12-20,50,flat,False,100.0000,0.7086,0.7086,20 December
-48.6S,weddell_lazarev,both_classes,12-20,50,flat,False,100.0000,6.9088,6.9088,20 December
-48.6S,weddell_lazarev,on_shelf_slope,01-05,40,bell,False,100.0000,0.3159,0.3159,25 January
-48.6S,weddell_lazarev,both_classes,01-05,40,bell,False,100.0000,4.9491,4.9491,23 January
-48.6S,weddell_lazarev,on_shelf_slope,01-05,40,flat,False,100.0000,0.3416,0.3416,5 January
-48.6S,weddell_lazarev,both_classes,01-05,40,flat,False,100.0000,5.0577,5.0577,5 January
-48.6S,weddell_lazarev,on_shelf_slope,01-05,45,bell,True,100.0000,0.3064,0.3064,27 January
-48.6S,weddell_lazarev,both_classes,01-05,45,bell,True,100.0000,4.7439,4.7439,25 January
+48.5,weddell_lazarev,on_shelf_slope,01-05,60,bell,True,90.9228,0.0223,0.0203,26 January
+48.5,weddell_lazarev,both_classes,01-05,60,bell,True,90.9228,0.0523,0.0476,26 January
+48.5,weddell_lazarev,on_shelf_slope,01-05,60,flat,False,75.0000,0.0333,0.0250,5 January
+48.5,weddell_lazarev,both_classes,01-05,60,flat,False,75.0000,0.0750,0.0563,5 January
+48.5,weddell_lazarev,on_shelf_slope,01-05,70,bell,False,76.7331,0.0200,0.0154,26 January
+48.5,weddell_lazarev,both_classes,01-05,70,bell,False,76.7331,0.0465,0.0357,26 January
+48.5,weddell_lazarev,on_shelf_slope,01-05,70,flat,False,64.2857,0.0333,0.0214,5 January
+48.5,weddell_lazarev,both_classes,01-05,70,flat,False,64.2857,0.0750,0.0482,5 January
+48.5,weddell_lazarev,on_shelf_slope,01-25,45,bell,False,61.0034,0.0108,0.0066,10 February
+48.5,weddell_lazarev,both_classes,01-25,45,bell,False,61.0034,0.0227,0.0139,8 February
+48.5,weddell_lazarev,on_shelf_slope,01-25,45,flat,False,55.5556,0.0158,0.0088,25 January
+48.5,weddell_lazarev,both_classes,01-25,45,flat,False,55.5556,0.0361,0.0200,25 January
+48.5,weddell_lazarev,on_shelf_slope,01-25,60,bell,False,33.7053,0.0102,0.0034,10 February
+48.5,weddell_lazarev,both_classes,01-25,60,bell,False,33.7053,0.0213,0.0072,8 February
+48.5,weddell_lazarev,on_shelf_slope,01-25,60,flat,False,41.6667,0.0158,0.0066,25 January
+48.5,weddell_lazarev,both_classes,01-25,60,flat,False,41.6667,0.0361,0.0150,25 January
+48.5,weddell_lazarev,on_shelf_slope,01-25,70,bell,False,23.2669,0.0100,0.0023,10 February
+48.5,weddell_lazarev,both_classes,01-25,70,bell,False,23.2669,0.0208,0.0048,14 February
+48.5,weddell_lazarev,on_shelf_slope,01-25,70,flat,False,35.7143,0.0158,0.0057,25 January
+48.5,weddell_lazarev,both_classes,01-25,70,flat,False,35.7143,0.0361,0.0129,25 January
+48.6N,bransfield_palmer,on_shelf_slope,11-22,50,bell,False,100.0000,0.0548,0.0548,20 December
+48.6N,bransfield_palmer,both_classes,11-22,50,bell,False,100.0000,1.1288,1.1288,21 December
+48.6N,bransfield_palmer,on_shelf_slope,11-22,50,flat,False,100.0000,0.0577,0.0577,10 January
+48.6N,bransfield_palmer,both_classes,11-22,50,flat,False,100.0000,1.1658,1.1658,10 January
+48.6N,bransfield_palmer,on_shelf_slope,11-22,90,bell,False,99.9993,0.1734,0.1734,22 January
+48.6N,bransfield_palmer,both_classes,11-22,90,bell,False,99.9993,2.5505,2.5505,19 January
+48.6N,bransfield_palmer,on_shelf_slope,11-22,90,flat,False,98.8889,0.2243,0.2218,18 February
+48.6N,bransfield_palmer,both_classes,11-22,90,flat,False,98.8889,2.9932,2.9600,18 February
+48.6N,bransfield_palmer,on_shelf_slope,11-22,110,bell,False,95.7422,0.2614,0.2503,3 February
+48.6N,bransfield_palmer,both_classes,11-22,110,bell,False,95.7422,3.4734,3.3255,3 February
+48.6N,bransfield_palmer,on_shelf_slope,11-22,110,flat,False,80.9091,0.2243,0.1815,18 February
+48.6N,bransfield_palmer,both_classes,11-22,110,flat,False,80.9091,2.9932,2.4218,18 February
+48.6N,bransfield_palmer,on_shelf_slope,12-13,50,bell,False,100.0000,0.1481,0.1481,14 January
+48.6N,bransfield_palmer,both_classes,12-13,50,bell,False,100.0000,2.3785,2.3785,12 January
+48.6N,bransfield_palmer,on_shelf_slope,12-13,50,flat,False,100.0000,0.1747,0.1747,31 January
+48.6N,bransfield_palmer,both_classes,12-13,50,flat,False,100.0000,2.5762,2.5762,31 January
+48.6N,bransfield_palmer,on_shelf_slope,12-13,90,bell,True,91.4646,0.3608,0.3300,5 February
+48.6N,bransfield_palmer,both_classes,12-13,90,bell,True,91.4646,4.5275,4.1411,6 February
+48.6N,bransfield_palmer,on_shelf_slope,12-13,90,flat,False,75.5556,0.2908,0.2197,18 February
+48.6N,bransfield_palmer,both_classes,12-13,90,flat,False,75.5556,3.7728,2.8506,18 February
+48.6N,bransfield_palmer,on_shelf_slope,12-13,110,bell,False,72.5813,0.4097,0.2974,18 February
+48.6N,bransfield_palmer,both_classes,12-13,110,bell,False,72.5813,5.0306,3.6513,18 February
+48.6N,bransfield_palmer,on_shelf_slope,12-13,110,flat,False,61.8182,0.2908,0.1798,18 February
+48.6N,bransfield_palmer,both_classes,12-13,110,flat,False,61.8182,3.7728,2.3323,18 February
+48.6N,bransfield_palmer,on_shelf_slope,01-16,50,bell,False,82.4102,0.5643,0.4651,13 February
+48.6N,bransfield_palmer,both_classes,01-16,50,bell,False,82.4102,6.5771,5.4202,14 February
+48.6N,bransfield_palmer,on_shelf_slope,01-16,50,flat,False,68.0000,0.4763,0.3239,18 February
+48.6N,bransfield_palmer,both_classes,01-16,50,flat,False,68.0000,5.7057,3.8799,18 February
+48.6N,bransfield_palmer,on_shelf_slope,01-16,90,bell,False,26.7197,0.6050,0.1617,18 February
+48.6N,bransfield_palmer,both_classes,01-16,90,bell,False,26.7197,7.0505,1.8839,18 February
+48.6N,bransfield_palmer,on_shelf_slope,01-16,90,flat,False,37.7778,0.4763,0.1799,18 February
+48.6N,bransfield_palmer,both_classes,01-16,90,flat,False,37.7778,5.7057,2.1555,18 February
+48.6N,bransfield_palmer,on_shelf_slope,01-16,110,bell,False,16.0760,0.6099,0.0981,18 February
+48.6N,bransfield_palmer,both_classes,01-16,110,bell,False,16.0760,7.1089,1.1428,18 February
+48.6N,bransfield_palmer,on_shelf_slope,01-16,110,flat,False,30.9091,0.4763,0.1472,18 February
+48.6N,bransfield_palmer,both_classes,01-16,110,flat,False,30.9091,5.7057,1.7636,18 February
+48.6S,weddell_lazarev,on_shelf_slope,12-26,45,bell,False,100.0000,0.4017,0.4017,14 January
+48.6S,weddell_lazarev,both_classes,12-26,45,bell,False,100.0000,5.7880,5.7880,15 January
+48.6S,weddell_lazarev,on_shelf_slope,12-26,45,flat,False,100.0000,0.5260,0.5260,26 December
+48.6S,weddell_lazarev,both_classes,12-26,45,flat,False,100.0000,6.1717,6.1717,26 December
+48.6S,weddell_lazarev,on_shelf_slope,12-26,60,bell,False,99.6281,0.3421,0.3408,25 January
+48.6S,weddell_lazarev,both_classes,12-26,60,bell,False,99.6281,5.0577,5.0389,22 January
+48.6S,weddell_lazarev,on_shelf_slope,12-26,60,flat,False,91.6667,0.4741,0.4346,26 December
+48.6S,weddell_lazarev,both_classes,12-26,60,flat,False,91.6667,5.6515,5.1805,26 December
+48.6S,weddell_lazarev,on_shelf_slope,12-26,70,bell,False,94.0931,0.3203,0.3013,27 January
+48.6S,weddell_lazarev,both_classes,12-26,70,bell,False,94.0931,4.7307,4.4513,27 January
+48.6S,weddell_lazarev,on_shelf_slope,12-26,70,flat,False,78.5714,0.4741,0.3725,26 December
+48.6S,weddell_lazarev,both_classes,12-26,70,flat,False,78.5714,5.6515,4.4404,26 December
+48.6S,weddell_lazarev,on_shelf_slope,01-05,45,bell,False,100.0000,0.3064,0.3064,27 January
+48.6S,weddell_lazarev,both_classes,01-05,45,bell,False,100.0000,4.7439,4.7439,25 January
 48.6S,weddell_lazarev,on_shelf_slope,01-05,45,flat,False,100.0000,0.3292,0.3292,5 January
 48.6S,weddell_lazarev,both_classes,01-05,45,flat,False,100.0000,4.8398,4.8398,5 January
-48.6S,weddell_lazarev,on_shelf_slope,01-05,50,bell,False,99.3611,0.2976,0.2957,29 January
-48.6S,weddell_lazarev,both_classes,01-05,50,bell,False,99.3611,4.5505,4.5215,27 January
-48.6S,weddell_lazarev,on_shelf_slope,01-05,50,flat,False,90.0000,0.3292,0.2963,5 January
-48.6S,weddell_lazarev,both_classes,01-05,50,flat,False,90.0000,4.8398,4.3558,5 January
-48.6S,weddell_lazarev,on_shelf_slope,01-20,40,bell,False,90.9319,0.2649,0.2409,8 February
-48.6S,weddell_lazarev,both_classes,01-20,40,bell,False,90.9319,3.8272,3.4801,7 February
-48.6S,weddell_lazarev,on_shelf_slope,01-20,40,flat,False,75.0000,0.2770,0.2078,20 January
-48.6S,weddell_lazarev,both_classes,01-20,40,flat,False,75.0000,4.1210,3.0907,20 January
-48.6S,weddell_lazarev,on_shelf_slope,01-20,45,bell,False,80.4611,0.2611,0.2101,11 February
-48.6S,weddell_lazarev,both_classes,01-20,45,bell,False,80.4611,3.7481,3.0157,9 February
-48.6S,weddell_lazarev,on_shelf_slope,01-20,45,flat,False,66.6667,0.2770,0.1847,20 January
-48.6S,weddell_lazarev,both_classes,01-20,45,flat,False,66.6667,4.1210,2.7473,20 January
-48.6S,weddell_lazarev,on_shelf_slope,01-20,50,bell,False,69.3611,0.2586,0.1794,12 February
-48.6S,weddell_lazarev,both_classes,01-20,50,bell,False,69.3611,3.6956,2.5633,11 February
-48.6S,weddell_lazarev,on_shelf_slope,01-20,50,flat,False,60.0000,0.2770,0.1662,20 January
-48.6S,weddell_lazarev,both_classes,01-20,50,flat,False,60.0000,4.1210,2.4726,20 January
-domain,each subarea its own,on_shelf_slope,early,short,bell,False,98.8135,6.4720,6.3952,
-domain,each subarea its own,on_shelf_slope,early,short,flat,False,97.9707,6.0690,5.9459,
-domain,each subarea its own,on_shelf_slope,early,central,bell,False,98.0899,6.3571,6.2357,
-domain,each subarea its own,on_shelf_slope,early,central,flat,False,92.7758,5.8682,5.4442,
-domain,each subarea its own,on_shelf_slope,early,long,bell,False,96.6040,6.2129,6.0019,
-domain,each subarea its own,on_shelf_slope,early,long,flat,False,88.3785,5.6958,5.0339,
-domain,each subarea its own,on_shelf_slope,central,short,bell,False,96.2566,6.0859,5.8581,
-domain,each subarea its own,on_shelf_slope,central,short,flat,False,89.0275,5.7257,5.0974,
-domain,each subarea its own,on_shelf_slope,central,central,bell,True,93.2430,5.8527,5.4573,
-domain,each subarea its own,on_shelf_slope,central,central,flat,False,84.0737,5.5281,4.6477,
-domain,each subarea its own,on_shelf_slope,central,long,bell,False,89.4348,5.6300,5.0352,
-domain,each subarea its own,on_shelf_slope,central,long,flat,False,77.2371,5.5680,4.3006,
-domain,each subarea its own,on_shelf_slope,late,short,bell,False,85.2896,5.4342,4.6348,
-domain,each subarea its own,on_shelf_slope,late,short,flat,False,72.6215,5.7062,4.1439,
-domain,each subarea its own,on_shelf_slope,late,central,bell,False,77.4108,5.3674,4.1550,
-domain,each subarea its own,on_shelf_slope,late,central,flat,False,65.8785,5.7414,3.7824,
-domain,each subarea its own,on_shelf_slope,late,long,bell,False,69.6014,5.3686,3.7367,
-domain,each subarea its own,on_shelf_slope,late,long,flat,False,60.6677,5.7803,3.5068,
-domain,each subarea its own,both_classes,early,short,bell,False,98.8135,24.0646,23.7791,
-domain,each subarea its own,both_classes,early,short,flat,False,97.9707,22.5670,22.1091,
-domain,each subarea its own,both_classes,early,central,bell,False,98.0899,23.9609,23.5032,
-domain,each subarea its own,both_classes,early,central,flat,False,92.7758,21.9344,20.3498,
-domain,each subarea its own,both_classes,early,long,bell,False,96.6040,23.6972,22.8925,
-domain,each subarea its own,both_classes,early,long,flat,False,88.3785,21.3542,18.8726,
-domain,each subarea its own,both_classes,central,short,bell,False,96.2566,23.5811,22.6984,
-domain,each subarea its own,both_classes,central,short,flat,False,89.0275,21.9337,19.5270,
-domain,each subarea its own,both_classes,central,central,bell,True,93.2430,23.0241,21.4684,
-domain,each subarea its own,both_classes,central,central,flat,False,84.0737,21.2319,17.8504,
-domain,each subarea its own,both_classes,central,long,bell,False,89.4348,22.4326,20.0625,
-domain,each subarea its own,both_classes,central,long,flat,False,77.2371,21.4039,16.5318,
-domain,each subarea its own,both_classes,late,short,bell,False,85.2896,22.3754,19.0839,
-domain,each subarea its own,both_classes,late,short,flat,False,72.6215,22.5898,16.4050,
-domain,each subarea its own,both_classes,late,central,bell,False,77.4108,22.4029,17.3423,
-domain,each subarea its own,both_classes,late,central,flat,False,65.8785,22.7482,14.9861,
-domain,each subarea its own,both_classes,late,long,bell,False,69.6014,22.6301,15.7509,
-domain,each subarea its own,both_classes,late,long,flat,False,60.6677,22.9231,13.9069,
+48.6S,weddell_lazarev,on_shelf_slope,01-05,60,bell,True,90.9228,0.2854,0.2595,2 February
+48.6S,weddell_lazarev,both_classes,01-05,60,bell,True,90.9228,4.2845,3.8956,31 January
+48.6S,weddell_lazarev,on_shelf_slope,01-05,60,flat,False,75.0000,0.3292,0.2469,5 January
+48.6S,weddell_lazarev,both_classes,01-05,60,flat,False,75.0000,4.8398,3.6298,5 January
+48.6S,weddell_lazarev,on_shelf_slope,01-05,70,bell,False,76.7331,0.2786,0.2138,4 February
+48.6S,weddell_lazarev,both_classes,01-05,70,bell,False,76.7331,4.1377,3.1750,4 February
+48.6S,weddell_lazarev,on_shelf_slope,01-05,70,flat,False,64.2857,0.3292,0.2116,5 January
+48.6S,weddell_lazarev,both_classes,01-05,70,flat,False,64.2857,4.8398,3.1113,5 January
+48.6S,weddell_lazarev,on_shelf_slope,01-25,45,bell,False,61.0034,0.2510,0.1531,15 February
+48.6S,weddell_lazarev,both_classes,01-25,45,bell,False,61.0034,3.5382,2.1584,14 February
+48.6S,weddell_lazarev,on_shelf_slope,01-25,45,flat,False,55.5556,0.2701,0.1501,27 January
+48.6S,weddell_lazarev,both_classes,01-25,45,flat,False,55.5556,3.9265,2.1814,25 January
+48.6S,weddell_lazarev,on_shelf_slope,01-25,60,bell,False,33.7053,0.2481,0.0836,17 February
+48.6S,weddell_lazarev,both_classes,01-25,60,bell,False,33.7053,3.4775,1.1721,17 February
+48.6S,weddell_lazarev,on_shelf_slope,01-25,60,flat,False,41.6667,0.2701,0.1126,27 January
+48.6S,weddell_lazarev,both_classes,01-25,60,flat,False,41.6667,3.9265,1.6360,25 January
+48.6S,weddell_lazarev,on_shelf_slope,01-25,70,bell,False,23.2669,0.2472,0.0575,18 February
+48.6S,weddell_lazarev,both_classes,01-25,70,bell,False,23.2669,3.4586,0.8047,18 February
+48.6S,weddell_lazarev,on_shelf_slope,01-25,70,flat,False,35.7143,0.2701,0.0965,27 January
+48.6S,weddell_lazarev,both_classes,01-25,70,flat,False,35.7143,3.9265,1.4023,25 January
+domain,each subarea its own,on_shelf_slope,early,short,bell,False,98.7899,6.1998,6.1248,
+domain,each subarea its own,on_shelf_slope,early,short,flat,False,97.9543,6.0083,5.8854,
+domain,each subarea its own,on_shelf_slope,early,central,bell,False,97.3141,6.2722,6.1037,
+domain,each subarea its own,on_shelf_slope,early,central,flat,False,91.6414,5.9740,5.4746,
+domain,each subarea its own,on_shelf_slope,early,long,bell,False,92.4636,6.1792,5.7135,
+domain,each subarea its own,on_shelf_slope,early,long,flat,False,78.7790,6.0176,4.7406,
+domain,each subarea its own,on_shelf_slope,central,short,bell,False,97.2174,6.3206,6.1448,
+domain,each subarea its own,on_shelf_slope,central,short,flat,False,97.0707,6.2321,6.0496,
+domain,each subarea its own,on_shelf_slope,central,central,bell,True,89.7179,6.1502,5.5178,
+domain,each subarea its own,on_shelf_slope,central,central,flat,False,75.6881,6.1987,4.6917,
+domain,each subarea its own,on_shelf_slope,central,long,bell,False,77.0340,6.1778,4.7590,
+domain,each subarea its own,on_shelf_slope,central,long,flat,False,65.1888,6.2515,4.0753,
+domain,each subarea its own,on_shelf_slope,late,short,bell,False,78.8196,6.7547,5.3240,
+domain,each subarea its own,on_shelf_slope,late,short,flat,False,71.8397,6.8483,4.9198,
+domain,each subarea its own,on_shelf_slope,late,central,bell,False,42.3405,6.6485,2.8150,
+domain,each subarea its own,on_shelf_slope,late,central,flat,False,45.8069,6.5538,3.0021,
+domain,each subarea its own,on_shelf_slope,late,long,bell,False,31.5210,6.8657,2.1641,
+domain,each subarea its own,on_shelf_slope,late,long,flat,False,39.6288,6.6202,2.6235,
+domain,each subarea its own,both_classes,early,short,bell,False,98.7899,22.4149,22.1436,
+domain,each subarea its own,both_classes,early,short,flat,False,97.9543,21.6276,21.1852,
+domain,each subarea its own,both_classes,early,central,bell,False,97.3141,23.7429,23.1052,
+domain,each subarea its own,both_classes,early,central,flat,False,91.6414,22.2655,20.4044,
+domain,each subarea its own,both_classes,early,long,bell,False,92.4636,23.8756,22.0762,
+domain,each subarea its own,both_classes,early,long,flat,False,78.7790,22.5366,17.7541,
+domain,each subarea its own,both_classes,central,short,bell,False,97.2174,23.9717,23.3046,
+domain,each subarea its own,both_classes,central,short,flat,False,97.0707,23.3647,22.6802,
+domain,each subarea its own,both_classes,central,central,bell,True,89.7179,24.2512,21.7577,
+domain,each subarea its own,both_classes,central,central,flat,False,75.6881,23.7415,17.9695,
+domain,each subarea its own,both_classes,central,long,bell,False,77.0340,24.7765,19.0863,
+domain,each subarea its own,both_classes,central,long,flat,False,65.1888,24.0439,15.6739,
+domain,each subarea its own,both_classes,late,short,bell,False,78.8196,27.3107,21.5262,
+domain,each subarea its own,both_classes,late,short,flat,False,71.8397,27.3652,19.6591,
+domain,each subarea its own,both_classes,late,central,bell,False,42.3405,27.9532,11.8355,
+domain,each subarea its own,both_classes,late,central,flat,False,45.8069,26.1005,11.9558,
+domain,each subarea its own,both_classes,late,long,bell,False,31.5210,29.1516,9.1889,
+domain,each subarea its own,both_classes,late,long,flat,False,39.6288,26.4488,10.4813,

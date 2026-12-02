@@ -13,16 +13,27 @@ Two quantities, under two names:
 Particles do not interact, so weighting the curve afterwards is the same
 as releasing particles in proportion to spawning.
 
-Spawning intensity. Spiridonov (1995, Polar Biology 15, 161-174) gives,
-from larval stage compositions corrected with adult maturity stages, a
-start and a duration of spawning per type of region, not a distribution.
-TIMING below turns his abstract into a family of curves per type of
-region: three starts, three durations, and two shapes (a bell, sin2 from
-the start to the end, and a flat season). ASSIGNMENT gives each subarea a
-type of region. Both are PROVISIONAL: they rest on the abstract alone,
-which dates the start for two types only and gives no date of maximum
-spawning; the dates marked "assumed" are ours. Replace them from the paper
-itself.
+Spawning intensity. Spiridonov (1995, Polar Biology 15, 161-174) dates
+the start, the end and, for some seasons, the maxima of spawning from
+larval stage compositions, corrected with adult maturity stages: ten
+seasons from 1975/76 to 1986/87 around the Antarctic Peninsula (his
+Figure 2), and single seasons elsewhere (his Figures 4 and 5, Table 4).
+His Discussion groups the regions into five types by start and duration.
+He gives no distribution of spawning within a season. TIMING below turns
+his dates into a family of curves per type of region: three starts, three
+durations, and two shapes (a bell, sin2 from the start to the end, and a
+flat season). ASSIGNMENT gives each subarea a type of region. The source
+of each number is given beside it; what is ours is marked "ours".
+
+Limits to state with any result. The dates of Figure 2 are read from the
+drawn bars, to within a few days, and the estimates behind them are
+approximate (25 days from the egg to calyptopis I, 13 days per stage after
+that, no error given). The seasons are 1975/76 to 1986/87, before the
+simulated years. The start moves by one to one and a half months from year
+to year, with the retreat of the sea ice: one curve per type of region is
+a climatology of it. The shape is ours: where the paper dates a single
+maximum, it falls 10 to 35 days after the start (five of six in the first
+half of the season), and the long seasons have two or three maxima.
 
 What is not simulated. Spawning dates run from 22 October to 18 February.
 Eggs spawned later have no curve to be weighted with, so three numbers are
@@ -67,36 +78,79 @@ import xarray as xr
 import common
 
 # Start (MM-DD: early, central, late) and duration (days: short, central,
-# long) of spawning per type of region, from the abstract of Spiridonov
-# (1995).
+# long) of spawning per type of region, from Spiridonov (1995). "Category"
+# is one of the five of his Discussion (p. 170); the dates of his Figure 2
+# are read from the drawn bars.
 TIMING = {
-    # "early start (late November-early December) and usually long
-    # duration (3-3.5 months)"
-    "acc_southern_boundary": {"start": ("11-20", "12-01", "12-10"),
-                              "duration": (90, 98, 105)},
-    # "timing of start may vary by 1-1.5 months, the duration is about 3
-    # months". The central start is assumed.
-    "bransfield_palmer": {"start": ("12-01", "12-20", "01-10"),
-                          "duration": (80, 90, 100)},
-    # "late start (late December-January), long duration"; the duration is
-    # taken as that of the first type.
-    "bellingshausen": {"start": ("12-20", "01-01", "01-15"),
-                       "duration": (90, 98, 105)},
-    # "start of spawning is delayed and its duration is very short (about
-    # 1.5 months)". The start is assumed.
-    "weddell_lazarev": {"start": ("12-20", "01-05", "01-20"),
-                        "duration": (40, 45, 50)},
+    # Category 1, southern boundary of the ACC: spawning starts early, from
+    # late November to early December, and lasts 3 to 3.5 months as a rule.
+    # Start: the category for the central date; southern Drake Passage in
+    # Figure 2, nine seasons, from 22 November (1983/84) to 25 December
+    # (1976/77); Scotia Sea in Figures 4 and 5, from the second third of
+    # November to the first third of December. Duration: the category for
+    # the central value; Drake Passage in Figure 2, 61 days (1980/81) to
+    # 110 days (1981/82).
+    "acc_southern_boundary": {"start": ("11-20", "12-01", "12-25"),
+                              "duration": (60, 98, 110)},
+    # Category 3, Bransfield Strait and Palmer Archipelago: the start moves
+    # by 1 to 1.5 months between years and spawning lasts about 3 months.
+    # Start: the 22 bars of the Bransfield Strait, the South Shetland
+    # Islands and the Palmer Archipelago in Figure 2, from 22 November
+    # (1983/84) to 16 January (1981/82), median 13 December. Duration: the
+    # category for the central value; the seasons of Figure 2 with a dated
+    # end, 50 days (1980/81) to 109 days (1983/84).
+    "bransfield_palmer": {"start": ("11-22", "12-13", "01-16"),
+                          "duration": (50, 90, 110)},
+    # Category 4, Bellingshausen Sea (with the D'Urville Sea and the
+    # Balleny Islands): spawning starts late, from late December to
+    # January, and lasts long. Start: the five bars of the Bellingshausen
+    # Sea in Figure 2, from 27 December (1978/79) to 22 January (1975/76),
+    # median 8 January. Duration: no number in the category; 3-3.5 months
+    # in the D'Urville Sea and off the Balleny Islands for the central
+    # value; Figure 2, 79 days (1981/82) and 113 days (1985/86).
+    "bellingshausen": {"start": ("12-27", "01-08", "01-22"),
+                       "duration": (80, 98, 115)},
+    # Category 5, Ross Sea slope and, with less certainty in the paper, the
+    # Coastal Current off the Lazarev Sea shelf and the south-eastern
+    # Weddell Sea: spawning starts late and lasts about 1.5 months. Start,
+    # 1980/81 (Figure 4): last third of December off Kapp Norvegia and off
+    # the Lazarev Sea shelf, last third of January over Maud Rise (the text
+    # says early January); 1983/84 (Figure 5): first third of January near
+    # 25 E, second third of January near 60 S, 2 E. Duration: the category
+    # for the short value; some 2 months off the Lazarev Sea shelf in the
+    # text, last third of December to first third of March in Figure 4.
+    "weddell_lazarev": {"start": ("12-26", "01-05", "01-25"),
+                        "duration": (45, 60, 70)},
 }
 
-# Type of region of each subarea: ours, to confirm with the paper.
+
+# Type of region of each subarea. The paper works with its own regions, not
+# with the CCAMLR subareas: where its sampling falls is given for each.
 ASSIGNMENT = {
+    # The Bellingshausen Sea of Figure 2.
     "88.3": "bellingshausen",
+    # 48.1 holds four of the paper's regions: the southern Drake Passage
+    # (category 1), the Bransfield Strait, South Shetland Islands and
+    # Palmer Archipelago (category 3), the Gerlache Strait (category 2,
+    # early and short) and the south-western shelf (as late as the
+    # Bellingshausen Sea). One type for the subarea is ours.
     "48.1": "bransfield_palmer",
+    # The Scotia Sea samples of Figures 4 and 5, 57 to 62 S, to about 34 W.
     "48.2": "acc_southern_boundary",
+    # South Georgia is not placed by the paper: ours.
     "48.3": "acc_southern_boundary",
+    # No sample east of about 34 W in the Scotia Sea: ours, by extension.
     "48.4": "acc_southern_boundary",
+    # No sample in the subarea; the nearest, north of it (north-western
+    # Weddell Sea, 1980/81), starts in the last third of December: ours.
     "48.5": "weddell_lazarev",
-    "48.6N": "acc_southern_boundary",
+    # The paper says the Bouvet area may belong to category 3, with
+    # spawning that can last longer there.
+    "48.6N": "bransfield_palmer",
+    # Kapp Norvegia, the Lazarev Sea shelf and Maud Rise (1980/81) and the
+    # sample near 60 S, 2 E (1983/84) are in this subarea. The sample drawn
+    # near 25 E in Figure 5 is at its eastern edge: the text names the
+    # Gunnerus Plateau, which is east of 30 E.
     "48.6S": "weddell_lazarev",
 }
 
