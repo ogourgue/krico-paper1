@@ -7,8 +7,9 @@ Particles do not interact, so weighting the curve afterwards is the same
 as releasing particles in proportion to spawning.
 
 `weighting.py` reads `../F2_phenology_curve/data/outcome_counts.nc` and
-writes `data/spawning_weighted.csv`, `data/spawning_weighted_summary.csv`
-and `data/spawning_curves.csv`. It needs no cohort file.
+writes `data/spawning_weighted.csv`, `data/spawning_weighted_summary.csv`,
+`data/spawning_curves.csv` and `data/spawning_type_sensitivity.csv`. It
+needs no cohort file.
 
 Spawning timing is from Spiridonov (1995, Polar Biology 15, 161–174):
 start, end and some maxima of spawning from larval stage compositions,
@@ -43,6 +44,23 @@ To state with any result:
 Each type gives a family of 18 curves: three starts, three durations, and
 two shapes (a bell, and a flat season). The summary gives the central
 member and the range over the family.
+
+**Sensitivity to the type of region.** 48.1 holds four of the paper's
+regions and is given one type. `data/spawning_type_sensitivity.csv` gives
+its weighted potential under each type it could take (`ALTERNATIVES`),
+every other subarea keeping its own, with what the domain value becomes.
+Both classes, central member:
+
+| Type given to 48.1 | 48.1 | Share of its season on simulated dates | Domain |
+|---|---|---|---|
+| Bransfield Strait and Palmer Archipelago (the one used) | 52.32% | 91% | 24.25% |
+| Southern boundary of the ACC | 53.39% | 96% | 24.49% |
+| Bellingshausen Sea | 48.17% | 36% | 22.43% |
+
+The domain value is the potential of the eggs spawned on simulated dates,
+over the eight subareas. A type that puts most of a subarea's season after
+18 February therefore takes that subarea's eggs out of it: this, more than
+the change within 48.1, is what lowers the domain value in the last row.
 
 Spawning dates are simulated from 22 October to 18 February. Eggs spawned
 later have no curve to be weighted with, so each member comes with its

@@ -1,0 +1,7 @@
+subarea,region_type,assigned,reading,unweighted_season_mean_pct,weighted_central_pct,weighted_lowest_pct,weighted_highest_pct,coverage_central_pct,coverage_lowest_pct,coverage_highest_pct,contribution_central_pct,domain_weighted_central_pct,domain_weighted_lowest_pct,domain_weighted_highest_pct
+48.1,bransfield_palmer,True,on_shelf_slope,15.9901,17.2943,15.5340,18.5550,91.4646,16.0760,100.0000,15.8181,6.1502,5.9740,6.8657
+48.1,bransfield_palmer,True,both_classes,46.1581,52.3199,47.0773,56.0215,91.4646,16.0760,100.0000,47.8541,24.2512,21.6276,29.1516
+48.1,acc_southern_boundary,False,on_shelf_slope,15.9901,17.7104,16.4524,18.6248,96.1885,50.9091,100.0000,17.0354,6.2430,5.8997,7.7945
+48.1,acc_southern_boundary,False,both_classes,46.1581,53.3864,49.8190,55.5830,96.1885,50.9091,100.0000,51.3515,24.4868,21.6383,31.1858
+48.1,bellingshausen,False,on_shelf_slope,15.9901,15.9057,15.2922,17.3268,35.9505,8.4437,81.6845,5.7182,5.4374,5.4374,6.6660
+48.1,bellingshausen,False,both_classes,46.1581,48.1693,46.3773,52.4457,35.9505,8.4437,81.6845,17.3171,22.4310,20.7030,28.7336

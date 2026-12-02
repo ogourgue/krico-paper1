@@ -15,5 +15,5 @@ subarea,region_type,reading,unweighted_season_mean_pct,weighted_central_pct,weig
 48.6N,bransfield_palmer,both_classes,2.2347,4.5275,1.1288,7.1089,91.4646,16.0760,100.0000,4.1411,6 February
 48.6S,weddell_lazarev,on_shelf_slope,1.3218,0.2854,0.2472,0.5260,90.9228,23.2669,100.0000,0.2595,2 February
 48.6S,weddell_lazarev,both_classes,7.4094,4.2845,3.4586,6.1717,90.9228,23.2669,100.0000,3.8956,31 January
-domain,each subarea its own,on_shelf_slope,5.2584,6.1502,5.9740,6.8657,89.7179,31.5210,98.7899,5.5178,
-domain,each subarea its own,both_classes,18.6972,24.2512,21.6276,29.1516,89.7179,31.5210,98.7899,21.7577,
+domain,each subarea its own,on_shelf_slope,5.2584,6.1502,5.9740,6.8657,89.8358,31.5624,98.9197,5.5250,
+domain,each subarea its own,both_classes,18.6972,24.2512,21.6276,29.1516,89.8358,31.5624,98.9197,21.7863,

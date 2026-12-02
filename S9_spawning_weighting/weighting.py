@@ -47,6 +47,12 @@ given for each member of the family:
 
 The domain value gives every release cell the same number of eggs and
 each subarea its own timing: the spawning stock is not known per subarea.
+It is taken over the eight subareas; the particles released outside every
+subarea have no timing.
+
+Sensitivity to the type of region. A subarea of ALTERNATIVES is weighted
+again with each other type it could take, every other subarea keeping its
+own: its weighted potential, and what the domain value becomes.
 
 Input:   ../F2_phenology_curve/data/outcome_counts.nc
 Outputs: data/spawning_weighted.csv           every subarea, reading and
@@ -59,6 +65,10 @@ Outputs: data/spawning_weighted.csv           every subarea, reading and
                                               central spawning intensity,
                                               the per-egg potential and
                                               their product (both classes)
+         data/spawning_type_sensitivity.csv   the subareas of ALTERNATIVES
+                                              under each type of region
+                                              they could take, with the
+                                              domain value
 
 Usage:
     python weighting.py
@@ -154,6 +164,14 @@ ASSIGNMENT = {
     "48.6S": "weddell_lazarev",
 }
 
+# Other types of region a subarea could take, for the sensitivity of its
+# weighted potential to ASSIGNMENT. 48.1: the southern Drake Passage is of
+# category 1, and the south-western shelf starts as late as the
+# Bellingshausen Sea (Figure 2).
+ALTERNATIVES = {
+    "48.1": ("acc_southern_boundary", "bellingshausen"),
+}
+
 SHAPES = ("bell", "flat")
 CENTRAL = (1, 1, "bell")           # index of start, index of duration, shape
 N_AXIS = 240                       # days from 22 October, to cover late seasons
@@ -237,12 +255,17 @@ def main() -> None:
                 recruits[reading][:, :, k], releases[:, :, k], has_data)
         part, _ = common.mean_curve(releases[:, :, k], domain_releases, has_data)
         share[name] = float(np.nanmean(part[:days]))
+    # Of the eggs of the eight subareas: the particles released outside
+    # every subarea have no timing.
+    eight = sum(share.values())
+    share = {name: value / eight for name, value in share.items()}
 
     rows, curves = [], {"spawning_day": np.arange(N_AXIS),
                         "spawning_date": [common.date_label(k)
                                           for k in range(N_AXIS)],
                         "simulated": np.arange(N_AXIS) < days}
     domain = {reading: {} for reading in READINGS}
+    parts = {}
     for name, region in ASSIGNMENT.items():
         if (name, "both_classes") not in potential:
             continue
@@ -257,9 +280,10 @@ def main() -> None:
                 rows.append(row)
                 # Domain: every cell the same number of eggs.
                 key = (i, j, shape)
+                parts[name, reading, key] = np.array(
+                    [row["coverage_pct"], row["contribution_pct"]])
                 total = domain[reading].setdefault(key, np.zeros(2))
-                total += share[name] * np.array([row["coverage_pct"],
-                                                 row["contribution_pct"]])
+                total += share[name] * parts[name, reading, key]
             if (i, j, shape) == CENTRAL:
                 curve = np.full(N_AXIS, np.nan)
                 curve[:days] = 100 * potential[name, "both_classes"][:days]
@@ -303,6 +327,46 @@ def main() -> None:
             "contribution_peak_date_central": central["contribution_peak_date"]})
     summary = pd.DataFrame(summary)
 
+    # Sensitivity to the type of region: a subarea under each type it could
+    # take, every other subarea keeping its own.
+    sensitivity = []
+    for name, others in ALTERNATIVES.items():
+        if (name, "both_classes") not in potential:
+            continue
+        for region in (ASSIGNMENT[name],) + tuple(others):
+            for reading in READINGS:
+                members = []
+                for i, j, shape, w in family(region):
+                    key = (i, j, shape)
+                    found = weigh(potential[name, reading], w)
+                    coverage, contribution = domain[reading][key] + share[name] * (
+                        np.array([found["coverage_pct"], found["contribution_pct"]])
+                        - parts[name, reading, key])
+                    found["domain_weighted_pct"] = (
+                        100 * contribution / coverage if coverage > 0 else np.nan)
+                    found["central"] = key == CENTRAL
+                    members.append(found)
+                members = pd.DataFrame(members)
+                central = members[members["central"]].iloc[0]
+                sensitivity.append({
+                    "subarea": name, "region_type": region,
+                    "assigned": region == ASSIGNMENT[name], "reading": reading,
+                    "unweighted_season_mean_pct":
+                        100 * float(np.nanmean(potential[name, reading][:days])),
+                    "weighted_central_pct": central["weighted_pct"],
+                    "weighted_lowest_pct": members["weighted_pct"].min(),
+                    "weighted_highest_pct": members["weighted_pct"].max(),
+                    "coverage_central_pct": central["coverage_pct"],
+                    "coverage_lowest_pct": members["coverage_pct"].min(),
+                    "coverage_highest_pct": members["coverage_pct"].max(),
+                    "contribution_central_pct": central["contribution_pct"],
+                    "domain_weighted_central_pct": central["domain_weighted_pct"],
+                    "domain_weighted_lowest_pct":
+                        members["domain_weighted_pct"].min(),
+                    "domain_weighted_highest_pct":
+                        members["domain_weighted_pct"].max()})
+    sensitivity = pd.DataFrame(sensitivity)
+
     out = Path(args.out_dir)
     out.mkdir(parents=True, exist_ok=True)
     table.to_csv(out / "spawning_weighted.csv", index=False, float_format="%.4f")
@@ -310,8 +374,10 @@ def main() -> None:
                    float_format="%.4f")
     pd.DataFrame(curves).to_csv(out / "spawning_curves.csv", index=False,
                                 float_format="%.5f")
-    print(f"Wrote spawning_weighted.csv, spawning_weighted_summary.csv and "
-          f"spawning_curves.csv in {out}")
+    sensitivity.to_csv(out / "spawning_type_sensitivity.csv", index=False,
+                       float_format="%.4f")
+    print(f"Wrote spawning_weighted.csv, spawning_weighted_summary.csv, "
+          f"spawning_curves.csv and spawning_type_sensitivity.csv in {out}")
 
     for reading in READINGS:
         print(f"\n{reading.replace('_', ' ')}: per-egg potential, in % of the "
@@ -330,6 +396,24 @@ def main() -> None:
             print(f"  {r['subarea']:8s} {r['region_type']:22s} "
                   f"{r['unweighted_season_mean_pct']:10.2f} {weighted:>24s} "
                   f"{coverage:>22s} {r['contribution_central_pct']:13.2f}")
+
+    if len(sensitivity):
+        print("\nSensitivity to the type of region, both classes (* is the "
+              "type used)")
+        print(f"  {'':8s} {'region type':22s} {'weighted (range)':>24s} "
+              f"{'coverage':>9s} {'domain (range)':>24s}")
+        for _, r in sensitivity[sensitivity["reading"]
+                                == "both_classes"].iterrows():
+            weighted = (f"{r['weighted_central_pct']:6.2f} "
+                        f"({r['weighted_lowest_pct']:.2f}-"
+                        f"{r['weighted_highest_pct']:.2f})")
+            whole = (f"{r['domain_weighted_central_pct']:6.2f} "
+                     f"({r['domain_weighted_lowest_pct']:.2f}-"
+                     f"{r['domain_weighted_highest_pct']:.2f})")
+            mark = "*" if r["assigned"] else " "
+            print(f"  {r['subarea']:7s}{mark} {r['region_type']:22s} "
+                  f"{weighted:>24s} {r['coverage_central_pct']:8.0f}% "
+                  f"{whole:>24s}")
 
 
 if __name__ == "__main__":

@@ -25,7 +25,7 @@ submitted version. Written for v3.0.0 so far:
 | `F4_source_to_fate/` | `aggregate.py`, `summary.py` | Counts from release subarea to fate subarea, per outcome; the source-to-fate matrices |
 | `S7_chlorophyll/` | `aggregate.py`, `summary.py` | Every chlorophyll index of pass 2 by spawning date, release subarea and outcome; agreement of the two products |
 | `S8_no_transport_control/` | `control.py`, `summary.py` | Every particle classified again as a larva held in its release cell, beside its outcome with transport. Also reads the release-cell files (`KRICO_GLORYS12_RELEASE_CELLS`) |
-| `S9_spawning_weighting/` | `weighting.py` | The curves of F2 weighted by a spawning intensity (provisional curves). Reads the counts of F2, no cohort file |
+| `S9_spawning_weighting/` | `weighting.py` | The curves of F2 weighted by a spawning intensity, with spawning timing from Spiridonov (1995); the sensitivity of 48.1 to its type of region. Reads the counts of F2, no cohort file |
 
 - **Each folder runs on its own.** These folders each hold a copy of
   `common.py` (the spawning-date axis, the subareas, reading and checking
