@@ -26,7 +26,7 @@ Inputs:  data/subarea_curves.csv                              (summary.py)
          ../S8_no_transport_control/data/control_curves.csv   (its summary.py)
 Outputs: phenology_curve.pdf    for the submission (AGU takes no PNG)
          phenology_curve.png    the same figure at 300 dpi, for the
-                                manuscript draft and the repository
+                                manuscript draft
 
 Usage:
     python plot.py
@@ -191,8 +191,11 @@ def plot(curves_path: Path, control_path: Path, out_path: Path) -> None:
                       [curve[where["day"]], y - 0.5 * line],
                       color="0.6", linewidth=0.5)
 
-    for path, options in ((out_path.with_suffix(".pdf"), {}),
-                          (out_path.with_suffix(".png"), {"dpi": PNG_DPI})):
+    # No creation date in the PDF: two runs then write the same file, and
+    # git shows a change only when the figure changes.
+    for path, options in (
+            (out_path.with_suffix(".pdf"), {"metadata": {"CreationDate": None}}),
+            (out_path.with_suffix(".png"), {"dpi": PNG_DPI})):
         fig.savefig(path, **options)
         print(f"Wrote {path}")
     plt.close(fig)

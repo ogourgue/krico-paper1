@@ -15,10 +15,11 @@ __pycache__/
 # exception (see below): its aggregation is too large to track, so it alone
 # needs aggregate.py re-run on the HPC.
 #
-# A figure redrawn for the resubmission is written twice by its plot.py: as
-# PNG, committed, and as PDF, the file submitted to the journal, which takes
-# no PNG. The PDF is not tracked: plot.py writes it again.
+# A figure redrawn for the resubmission is written twice by its plot.py, at
+# the top of its folder: as PDF, the file submitted to the journal, which
+# takes no PNG, and as PNG. Both are committed. Any other PDF is ignored.
 **/*.pdf
+!/F*/*.pdf
 
 # Downloaded sea-ice concentration files (F1; re-fetch with download_sic.sh,
 # verify against F1_domain_map/sic_provenance.txt)
