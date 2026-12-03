@@ -1,21 +1,47 @@
 """
-F2 plot: phenology curve.
+Figure 2: recruitment potential by spawning date.
 
-Reads data/aggregated.nc and produces phenology_curve.png:
-  - 32-year mean success rate vs. release season-day, with 5th-95th ribbon
-  - Climatological peak day annotated
-  - Reference line at 90% of the climatological peak value
+    (a)  the domain: the two classes of recruits stacked (on-shelf/slope
+         below, off-shelf/slope above), and above them the curve of the
+         same classification without transport, in which every larva is
+         held in its release cell (S8_no_transport_control)
+    (b)  one curve per release subarea, both classes, as a share of the
+         releases of the subarea
+
+A curve is the mean over the 32 spawning years of the rate of each cohort,
+over the 120 spawning dates that exist in every year (22 October to
+18 February). No peak date is marked: a raw peak date is not an optimum
+(S2_m6_window_sensitivity).
+
+The curve without transport compares with the top of the stack (both
+classes): a held larva stays over the sea floor of its release cell, so
+its recruits are all on-shelf/slope by construction.
+
+The figure follows the AGU graphic requirements and is saved as PDF. The
+font is Arial with 8 points as the base size; every other setting keeps
+matplotlib's default. Panel (b) takes the default colours, C0 to C7;
+panel (a) is in greys and black, because the domain is none of the subareas.
+
+Inputs:  data/subarea_curves.csv                              (summary.py)
+         ../S8_no_transport_control/data/control_curves.csv   (its summary.py)
+Output:  phenology_curve.pdf
+
+Usage:
+    python plot.py
 """
 
 from __future__ import annotations
 
+import argparse
 from pathlib import Path
 
 import matplotlib as mpl
+
+mpl.use("Agg")
+
 import matplotlib.pyplot as plt
 import numpy as np
-import xarray as xr
-
+import pandas as pd
 
 # ---------------------------------------------------------------------------
 # Style
@@ -23,171 +49,157 @@ import xarray as xr
 
 mpl.rcParams.update({
     "font.family": "Arial",
-    "font.size": 9,
-    "figure.figsize": (6.5, 4.875),       # 6.5 in wide, 4:3 aspect
+    "font.size": 8,
 })
 
+# The width of an AGU quarter page (95 mm) and two panels of 4:3, in inches.
+# The size is still to decide: the AGU full page is (190 / 25.4, 230 / 25.4),
+# and the script draws it as well.
+FIGSIZE = (95 / 25.4, 2 * 95 * 0.75 / 25.4)
 
-# ---------------------------------------------------------------------------
-# Configuration
-# ---------------------------------------------------------------------------
+# Panel (a): two greys for the two classes of recruits; both curves in
+# black, dashed without transport.
+COLOR_ON = "0.55"
+COLOR_OFF = "0.85"
 
-# Reference dates for x-axis tick labels (season-day -> calendar label).
-# season_day 0 = Nov 15. Show first of each month only.
-TICK_DAYS = [16, 47, 78, 106]
-TICK_LABELS = ["Dec 1", "Jan 1", "Feb 1", "Mar 1"]
+# Panel (b): the release subareas, west to east, take C0 to C7 in this order.
+SUBAREAS = ["88.3", "48.1", "48.2", "48.3", "48.4", "48.5", "48.6N", "48.6S"]
 
-# Fraction of the climatological peak value marked by the horizontal
-# reference line (the manuscript's "within 10% of its peak value").
-PEAK_FRACTION = 0.9
+# Where the code of each subarea is written in panel (b): the spawning day
+# under the middle of the label, and the side of the curve it sits on. They
+# are chosen by eye, where the curve is flat and no other curve is near.
+# 48.3 lies on the axis under 48.6N and 48.6S: its label is lifted by two
+# lines of text and a grey hairline leads to the curve.
+LABELS = {
+    "88.3": dict(day=80, side="above"),
+    "48.1": dict(day=75, side="below"),
+    "48.2": dict(day=78, side="below"),
+    "48.3": dict(day=90, side="above", lift=2.0),
+    "48.4": dict(day=100, side="below"),
+    "48.5": dict(day=57, side="above"),
+    "48.6N": dict(day=108, side="above"),
+    "48.6S": dict(day=33, side="above"),
+}
+
+# Distance of a panel letter from the corner of its panel, in points.
+LETTER_MARGIN = 4
+
+N_COMMON_DAYS = 120     # 22 October (day 0) to 18 February (day 119)
+TICK_DAYS = [10, 40, 71, 102]
+TICK_LABELS = ["1 Nov", "1 Dec", "1 Jan", "1 Feb"]
 
 
 # ---------------------------------------------------------------------------
 # Helpers
 # ---------------------------------------------------------------------------
 
-def season_day_to_label(day: int) -> str:
-    """Calendar label for a season day index, for annotation text."""
-    # November has 30 days, December 31, January 31, February 28, March up to 15.
-    # season_day 0 is Nov 15.
-    if day <= 15:
-        return f"Nov {15 + day}"
-    if day <= 46:                                  # Dec 1 .. Dec 31
-        return f"Dec {day - 15}"
-    if day <= 77:                                  # Jan 1 .. Jan 31
-        return f"Jan {day - 46}"
-    if day <= 105:                                 # Feb 1 .. Feb 28
-        return f"Feb {day - 77}"
-    return f"Mar {day - 105}"                      # Mar 1 .. Mar 15
+def panel_letter(ax, letter: str) -> None:
+    """The letter of a panel, as plain text in its upper left corner."""
+    ax.annotate(letter, xy=(0, 1), xycoords="axes fraction",
+                xytext=(LETTER_MARGIN, -LETTER_MARGIN),
+                textcoords="offset points", ha="left", va="top")
 
 
 # ---------------------------------------------------------------------------
 # Plot
 # ---------------------------------------------------------------------------
 
-def plot(aggregated_path: Path, out_path: Path) -> None:
-    ds = xr.open_dataset(aggregated_path)
-    sr = ds["success_rate"].values * 100.0         # percent
-    has_data = ds["has_data"].values
-    season_day = ds["season_day"].values
+def plot(curves_path: Path, control_path: Path, out_path: Path) -> None:
+    curves = pd.read_csv(curves_path).iloc[:N_COMMON_DAYS]
+    control = pd.read_csv(control_path).iloc[:N_COMMON_DAYS]
+    days = curves["spawning_day"].to_numpy()
+    if not np.array_equal(days, np.arange(N_COMMON_DAYS)):
+        raise ValueError(f"{curves_path}: unexpected spawning days")
+    if not np.array_equal(control["spawning_day"].to_numpy(), days):
+        raise ValueError(f"{control_path}: unexpected spawning days")
 
-    sr_masked = np.where(has_data, sr, np.nan)
+    on = curves["domain_on_shelf_slope"].to_numpy()
+    both = curves["domain_both_classes"].to_numpy()
+    held = control["domain_held"].to_numpy()
+    # The control must describe the same classification with transport.
+    gap = float(np.abs(control["domain_transported"].to_numpy() - both).max())
+    if gap > 2e-4:
+        raise ValueError("the transported curve of the control differs from "
+                         f"the curve of F2 by up to {gap:.4f} points")
 
-    # Climatological statistics across years (axis 0). Suppress all-NaN
-    # warnings — for cohorts that are missing across all years (e.g. Nov 31,
-    # Feb 30, or sparse synthetic test data), nanmean/nanpercentile of an
-    # all-NaN column raises a benign warning.
-    import warnings
-
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore", category=RuntimeWarning)
-        mean = np.nanmean(sr_masked, axis=0)
-        p5 = np.nanpercentile(sr_masked, 5, axis=0)
-        p95 = np.nanpercentile(sr_masked, 95, axis=0)
-
-    # Climatological peak.
-    peak_day = int(season_day[np.nanargmax(mean)])
-    peak_value = float(np.nanmax(mean))
+    fig, (ax_a, ax_b) = plt.subplots(2, 1, figsize=FIGSIZE, sharex=True,
+                                     constrained_layout=True)
+    size = mpl.rcParams["font.size"]
 
     # ------------------------------------------------------------------
-    # Figure
+    # (a) the domain, in greys and black: it is none of the subareas
     # ------------------------------------------------------------------
-    fig, ax = plt.subplots(constrained_layout=True)
+    ax_a.stackplot(days, on, both - on, colors=[COLOR_ON, COLOR_OFF],
+                   labels=["On-shelf/slope", "Off-shelf/slope"])
+    # The top of the stack is the curve of both classes with transport.
+    ax_a.plot(days, both, color="black", label="With transport")
+    ax_a.plot(days, held, color="black", linestyle="--",
+              label="Without transport")
 
-    ax.fill_between(
-        season_day, p5, p95,
-        alpha=0.2, color="C0", linewidth=0,
-        label="5th-95th percentile",
-    )
-    ax.plot(
-        season_day, mean,
-        color="C0",
-        label="32-year mean",
-    )
+    ax_a.set_ylim(0, 30)
+    ax_a.set_yticks([0, 10, 20, 30])
+    ax_a.set_ylabel("Recruitment potential (%)")
+    panel_letter(ax_a, "(a)")
+    # Legend from top to bottom, as the curves are.
+    handles, labels = ax_a.get_legend_handles_labels()
+    ax_a.legend(handles[::-1], labels[::-1])
 
-    # Mark the climatological peak with a vertical line styled like the axes.
-    axes_lw = mpl.rcParams["axes.linewidth"]
-    ax.axvline(peak_day, color="black", linewidth=axes_lw, linestyle="--")
+    # ------------------------------------------------------------------
+    # (b) per release subarea: C0 to C7, west to east
+    # ------------------------------------------------------------------
+    for name in SUBAREAS:
+        ax_b.plot(days, curves[f"{name}_both_classes"].to_numpy())
 
-    # Mark PEAK_FRACTION of the peak value with a horizontal line in the
-    # same style, at low opacity. Its text label is added below, with the
-    # peak label.
-    threshold_value = PEAK_FRACTION * peak_value
-    ax.axhline(
-        threshold_value, color="black", linewidth=axes_lw, linestyle="--",
-        alpha=0.2,
-    )
+    ax_b.set_xlim(0, N_COMMON_DAYS - 1)
+    ax_b.set_xticks(TICK_DAYS)
+    ax_b.set_xticklabels(TICK_LABELS)
+    ax_b.set_ylim(0, 90)
+    ax_b.set_yticks([0, 20, 40, 60, 80])
+    ax_b.set_ylabel("Recruitment potential (%)")
+    ax_b.set_xlabel("Spawning date")
+    panel_letter(ax_b, "(b)")
 
-    # Peak label above the mean line, horizontally centered on the peak date.
-    # Frame styled to match the legend visually. Note: matplotlib's defaults
-    # for legend.facecolor and legend.edgecolor are the literal string
-    # "inherit", which means "use the axes face/edge color" — a legend-only
-    # sentinel. We resolve it explicitly for the bbox patch.
-    def resolve_legend_color(rc_key, axes_attr):
-        val = mpl.rcParams[rc_key]
-        if val == "inherit":
-            return mpl.rcParams[axes_attr]
-        return val
+    # The code of each subarea beside its curve (LABELS), in the colour of
+    # the curve. The label clears the curve over its whole width, by a
+    # quarter of a line of text.
+    fig.canvas.draw()
+    box = ax_b.get_window_extent()
+    y_low, y_high = ax_b.get_ylim()
+    line = 1.15 * size * fig.dpi / 72 / box.height * (y_high - y_low)
+    for k, name in enumerate(SUBAREAS):
+        where = LABELS[name]
+        curve = curves[f"{name}_both_classes"].to_numpy()
+        text = ax_b.text(where["day"], 0, name, ha="center", va="center",
+                         color=f"C{k}")
+        half = (text.get_window_extent().width / box.width
+                * (N_COMMON_DAYS - 1) / 2)
+        under = curve[max(0, int(where["day"] - half)):
+                      int(np.ceil(where["day"] + half)) + 1]
+        lift = where.get("lift", 0.0) * line
+        if where["side"] == "above":
+            y = under.max() + 0.75 * line + lift
+        else:
+            y = under.min() - 0.75 * line - lift
+        text.set_y(y)
+        if lift:
+            ax_b.plot([where["day"]] * 2,
+                      [curve[where["day"]], y - 0.5 * line],
+                      color="0.6", linewidth=0.5)
 
-    legend_facecolor = resolve_legend_color("legend.facecolor", "axes.facecolor")
-    legend_edgecolor = resolve_legend_color("legend.edgecolor", "axes.edgecolor")
-
-    bbox = dict(
-        boxstyle="round",
-        facecolor=legend_facecolor,
-        edgecolor=legend_edgecolor,
-        linewidth=axes_lw,
-    )
-    ax.annotate(
-        f"Peak: {season_day_to_label(peak_day)} ({peak_value:.1f}%)",
-        xy=(peak_day, peak_value),
-        xytext=(0, 8),
-        textcoords="offset points",
-        ha="center", va="bottom",
-        color="black",
-        bbox=bbox,
-    )
-
-    # Threshold label on the horizontal line at the left edge, where the
-    # line runs clear of the curve and the ribbon. Same frame as the peak
-    # label; x in axes fraction, y in data units.
-    ax.annotate(
-        f"{PEAK_FRACTION:.0%} of peak ({threshold_value:.1f}%)",
-        xy=(0, threshold_value),
-        xycoords=ax.get_yaxis_transform(),
-        xytext=(8, 0),
-        textcoords="offset points",
-        ha="left", va="center",
-        color="black",
-        bbox=bbox,
-    )
-
-    # Last release date is Mar 14 (season_day 119), not Mar 15 (120).
-    ax.set_xlim(season_day[0], 119)
-    ax.set_xticks(TICK_DAYS)
-    ax.set_xticklabels(TICK_LABELS)
-    ax.set_xlabel("Release date")
-    ax.set_ylabel("Recruitment success rate (%)")
-    ax.grid(True, axis="y", alpha=0.5)
-    ax.legend(loc="upper left", framealpha=1.0)
-
-    fig.savefig(out_path, dpi=500)
+    fig.savefig(out_path)
     plt.close(fig)
     print(f"Wrote {out_path}")
 
 
-def main():
+def main() -> None:
     here = Path(__file__).resolve().parent
-    aggregated_path = here / "data" / "aggregated.nc"
-    out_path = here / "phenology_curve.png"
-
-    if not aggregated_path.exists():
-        raise FileNotFoundError(
-            f"Aggregated file not found: {aggregated_path}\n"
-            f"Run aggregate.py first."
-        )
-
-    plot(aggregated_path, out_path)
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--curves", default=str(here / "data" / "subarea_curves.csv"))
+    ap.add_argument("--control", default=str(
+        here.parent / "S8_no_transport_control" / "data" / "control_curves.csv"))
+    ap.add_argument("--out", default=str(here / "phenology_curve.pdf"))
+    args = ap.parse_args()
+    plot(Path(args.curves), Path(args.control), Path(args.out))
 
 
 if __name__ == "__main__":
