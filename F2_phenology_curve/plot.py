@@ -17,14 +17,16 @@ The curve without transport compares with the top of the stack (both
 classes): a held larva stays over the sea floor of its release cell, so
 its recruits are all on-shelf/slope by construction.
 
-The figure follows the AGU graphic requirements and is saved as PDF. The
-font is Arial with 8 points as the base size; every other setting keeps
-matplotlib's default. Panel (b) takes the default colours, C0 to C7;
-panel (a) is in greys and black, because the domain is none of the subareas.
+The figure follows the AGU graphic requirements. The font is Arial with
+8 points as the base size; every other setting keeps matplotlib's default.
+Panel (b) takes the default colours, C0 to C7; panel (a) is in greys and
+black, because the domain is none of the subareas.
 
 Inputs:  data/subarea_curves.csv                              (summary.py)
          ../S8_no_transport_control/data/control_curves.csv   (its summary.py)
-Output:  phenology_curve.pdf
+Outputs: phenology_curve.pdf    for the submission (AGU takes no PNG)
+         phenology_curve.png    the same figure at 300 dpi, for the
+                                manuscript draft and the repository
 
 Usage:
     python plot.py
@@ -80,6 +82,9 @@ LABELS = {
     "48.6N": dict(day=108, side="above"),
     "48.6S": dict(day=33, side="above"),
 }
+
+# Resolution of the PNG, in dots per inch: the lowest AGU takes for a raster.
+PNG_DPI = 300
 
 # Distance of a panel letter from the corner of its panel, in points.
 LETTER_MARGIN = 4
@@ -186,9 +191,11 @@ def plot(curves_path: Path, control_path: Path, out_path: Path) -> None:
                       [curve[where["day"]], y - 0.5 * line],
                       color="0.6", linewidth=0.5)
 
-    fig.savefig(out_path)
+    for path, options in ((out_path.with_suffix(".pdf"), {}),
+                          (out_path.with_suffix(".png"), {"dpi": PNG_DPI})):
+        fig.savefig(path, **options)
+        print(f"Wrote {path}")
     plt.close(fig)
-    print(f"Wrote {out_path}")
 
 
 def main() -> None:
@@ -197,7 +204,8 @@ def main() -> None:
     ap.add_argument("--curves", default=str(here / "data" / "subarea_curves.csv"))
     ap.add_argument("--control", default=str(
         here.parent / "S8_no_transport_control" / "data" / "control_curves.csv"))
-    ap.add_argument("--out", default=str(here / "phenology_curve.pdf"))
+    ap.add_argument("--out", default=str(here / "phenology_curve"),
+                    help="path of the figure, without .pdf or .png")
     args = ap.parse_args()
     plot(Path(args.curves), Path(args.control), Path(args.out))
 

@@ -6,7 +6,7 @@ The aggregation and the figure are rewritten for the revision.
 
 - `aggregate.py` reads the 3,848 cohort files of `$KRICO_POST/recruitment/data_v3.0_glorys12/` and writes `data/outcome_counts.nc`: particles by spawning year, spawning day, release subarea and outcome.
 - `summary.py` reads that file and writes `data/subarea_summary.csv` (season mean and raw peak of recruitment potential, for the on-shelf/slope class and for both classes, per release subarea and for the domain) and `data/subarea_curves.csv` (the curves by spawning date).
-- `plot.py` reads `data/subarea_curves.csv` and `../S8_no_transport_control/data/control_curves.csv`, and writes `phenology_curve.pdf`, Figure 2: (a) the domain, with the two classes of recruits stacked and the curve of the same classification without transport; (b) one curve per release subarea, both classes. It stops if the curve with transport differs between the two files.
+- `plot.py` reads `data/subarea_curves.csv` and `../S8_no_transport_control/data/control_curves.csv`, and writes Figure 2 twice, as `phenology_curve.pdf` for the submission and as `phenology_curve.png` (300 dpi) for the manuscript draft and this repository: (a) the domain, with the two classes of recruits stacked and the curve of the same classification without transport; (b) one curve per release subarea, both classes. It stops if the curve with transport differs between the two files.
 - `common.py` holds the conventions: the axis is the spawning date; a position takes its subarea from the 0.05° raster of the CCAMLR shapefile; the outcome is the stored one, checked against the package when each file is read. An identical copy sits in each folder that uses it.
 
 The peak dates of `summary.py` are raw: the bracket of the advance window (Text S2) has to be applied per subarea before an optimum date is quoted.
@@ -18,7 +18,7 @@ python summary.py
 python plot.py             # needs only the two committed tables
 ```
 
-`../FS1_phenology_per_year/plot.py` still reads `data/aggregated.nc`, the aggregate of the submitted version, which `aggregate.py` no longer produces, and `phenology_curve.png` is the submitted figure. The rest of this file describes that version, whose `plot.py` is replaced by the one above.
+`../FS1_phenology_per_year/plot.py` still reads `data/aggregated.nc`, the aggregate of the submitted version, which `aggregate.py` no longer produces. The rest of this file describes that version, whose `plot.py` and `phenology_curve.png` are replaced by the ones above.
 
 ## Submitted version (dataset v2.0.0)
 
