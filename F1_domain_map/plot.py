@@ -503,7 +503,7 @@ def plot(aggregated_path: Path, out_path: Path) -> None:
     )
     spawning_patch = mpatches.Patch(
         facecolor="C0", alpha=0.5, edgecolor="none",
-        label="Assumed spawning zone (1000–2000 m)",
+        label="Assumed spawning zone (1000-2000 m)",
     )
     shelf_patch = mpatches.Patch(
         facecolor="C1", alpha=0.5, edgecolor="none",

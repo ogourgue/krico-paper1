@@ -5,10 +5,10 @@ Method figure showing the computational domain, the bathymetry-defined spawning 
 ## Scope
 
 - **Computational domain:** 115°W to 40°E, 78°S to 40°S.
-- **Spawning zone:** bathymetry 1000–2000 m, masked to CCAMLR project subareas.
+- **Spawning zone:** bathymetry 1000-2000 m, masked to CCAMLR project subareas.
 - **Continental shelf:** bathymetry < 1000 m, masked to CCAMLR project subareas.
 - **CCAMLR Statistical Subareas shown:** 48.1, 48.2, 48.3, 48.4, 48.5, 48.6, 88.3. Subarea 48.6 spans a wide latitude range from the Antarctic shelf to the open Southern Ocean and is reported as two halves (48.6N, 48.6S) split at 60°S in the F4 / F5 spatial analyses; F1 visualizes this split.
-- **Sea-ice edges:** 15% contour of the multi-year mean monthly sea-ice concentration, for February and September, each for 1979–2015 and 2016–2025 (the recent period ending in 2025 to match the simulated spawning years).
+- **Sea-ice edges:** 15% contour of the multi-year mean monthly sea-ice concentration, for February and September, each for 1979-2015 and 2016-2025 (the recent period ending in 2025 to match the simulated spawning years).
 - Projection: South Polar Stereographic, central_longitude = −37.5°.
 
 The "continental shelf" naming (rather than "shelf recruitment zone") avoids conflation with the < 2000 m recruitment criterion used in M5b. The recruitment habitat is the combined shelf + slope (< 2000 m); F1 shows the shelf component alone for geographic context.
@@ -24,7 +24,7 @@ The sea-ice edges are illustrative context for the post-2016 low-extent regime r
   - CCAMLR subarea outlines: plain light-gray (`"0.7"`).
   - Model computational domain: dashed light-gray (`"0.7"`) — external boundary.
   - 48.6 split at 60°S: dotted light-gray (`"0.7"`) — internal subdivision. Densified to follow the curved parallel on the stereographic projection, then clipped to the 48.6 polygon.
-- **Sea-ice edges:** colour for the period (`C2` green 1979–2015, `C3` red 2016–2025), linestyle for the month (solid September, dashed February), at `axes.linewidth` and alpha 0.7, above the bathymetry fills but below the boundaries. Masked to the domain before contouring, so each edge terminates at the domain boundary rather than trailing off into the East Antarctic sector.
+- **Sea-ice edges:** colour for the period (`C2` green 1979-2015, `C3` red 2016-2025), linestyle for the month (solid September, dashed February), at `axes.linewidth` and alpha 0.7, above the bathymetry fills but below the boundaries. Masked to the domain before contouring, so each edge terminates at the domain boundary rather than trailing off into the East Antarctic sector.
 - **CCAMLR subarea labels:** centered on polygon centroids in framed semi-transparent boxes (style matching panel labels in F4 / F5), 48.6 getting one per half. `CCAMLR_LABEL_ANCHORS` overrides placement where a centroid would obscure data; 48.1 is anchored on its northern boundary.
 - **Three legends,** all left-aligned and opaque, one per free corner:
   - Upper right: zone / domain key (3 entries — domain, assumed spawning zone, continental shelf).
