@@ -3,7 +3,7 @@ F1 plot: domain map.
 
 Method figure showing:
   - the computational domain extent (dashed gray boundary),
-  - the bathymetry-defined spawning zone (1000-2000 m, blue fill),
+  - the assumed spawning zone (bathymetry 1000-2000 m, blue fill),
   - the continental shelf (<1000 m, orange fill),
   - CCAMLR Subareas 48.1-48.6 and 88.3 (light gray outlines + framed labels),
   - mean sea-ice edges for 1979-2015 and 2016-2025, in February and September
@@ -26,11 +26,14 @@ The edges are observed, independent of the GLORYS12 sea ice that forces the
 simulation; the caption states this too. Their purpose is illustrative context
 for the post-2016 low-extent regime, not analysis.
 
-Style aligned with F4 / F5: South Polar Stereographic projection,
-Arial 8 pt, light-gray boundaries (`"0.7"`), axis spines pushed above
-land/coastlines, panel margins via subplots_adjust.
+Style follows the AGU graphic requirements (see claude/agu-figure-guidelines.md):
+the figure is the full-page width of AGU (190 mm) and as high as the map
+needs; Arial with 8 points as the base size; matplotlib's default colours
+and rcParams otherwise. South Polar Stereographic projection, light-gray
+boundaries ("0.7"), axis spines pushed above land/coastlines.
 
-Reads data/aggregated.nc produced by aggregate.py.
+Writes domain_map.pdf for the submission and domain_map.png at 500 dpi for
+the manuscript draft, from data/aggregated.nc (produced by aggregate.py).
 """
 
 from __future__ import annotations
@@ -57,10 +60,19 @@ from shapely.ops import unary_union
 mpl.rcParams.update({
     "font.family": "Arial",
     "font.size": 8,
-    # PoC F1 used 6.5 × 3.3 for one panel of this domain extent — that's
-    # the natural projected aspect we keep for F1.
-    "figure.figsize": (6.5, 3.3),
 })
+
+# AGU full-page width, 190 mm, in inches. AGU's full page allows up to 230 mm
+# of height; the map needs less, and the figure is as high as the map.
+FIGSIZE_WIDTH = 190 / 25.4
+# Height over width of the map: the projected bounding box of the domain
+# (115°W to 40°E, 78°S to 40°S, South Polar Stereographic, central longitude
+# -37.5°), computed from the boundary of the domain: 5.66 / 11.63 × 10^6 m.
+MAP_ASPECT = 0.487
+FIGSIZE_HEIGHT = FIGSIZE_WIDTH * MAP_ASPECT
+
+# Resolution of the PNG, in dots per inch. AGU takes 300 to 600 for a raster.
+PNG_DPI = 500
 
 
 # ---------------------------------------------------------------------------
@@ -71,19 +83,18 @@ mpl.rcParams.update({
 LON_MIN, LON_MAX = -115.0, 40.0
 LAT_MIN, LAT_MAX = -78.0, -40.0
 
-# CCAMLR statistical areas covered, with full geographic names for the legend.
-# 48.6 is split at 60°S for spatial analyses (F4/F5); the legend uses the
-# compact "Bouvet Island (North)" / "(South)" form. The 60°S split rationale
-# lives in the F1 caption.
+# CCAMLR statistical areas covered, with full geographic names for the legend
+# (names approved 26 November 2026). 48.6 is split at 60°S for spatial analyses
+# (F4/F5); the split rationale lives in the F1 caption.
 CCAMLR_AREA_NAMES = {
     "48.1": "Antarctic Peninsula",
     "48.2": "South Orkney Islands",
     "48.3": "South Georgia",
     "48.4": "South Sandwich Islands",
     "48.5": "Weddell Sea",
-    "48.6N": "Northern Bouvet",
-    "48.6S": "Southern Bouvet",
-    "88.3": "Amundsen Sea",
+    "48.6N": "Bouvet",
+    "48.6S": "Dronning Maud Land",
+    "88.3": "Bellingshausen Sea",
 }
 # Underlying CCAMLR codes in the shapefile (48.6 unsplit).
 CCAMLR_AREAS = ["48.1", "48.2", "48.3", "48.4", "48.5", "48.6", "88.3"]
@@ -446,7 +457,7 @@ def plot(aggregated_path: Path, out_path: Path) -> None:
     # ------------------------------------------------------------------
     # Figure
     # ------------------------------------------------------------------
-    fig = plt.figure()
+    fig = plt.figure(figsize=(FIGSIZE_WIDTH, FIGSIZE_HEIGHT))
     fig.subplots_adjust(left=0.02, right=0.98, top=0.98, bottom=0.02)
     ax = fig.add_subplot(1, 1, 1, projection=PROJECTION)
     setup_polar_axes(ax)
@@ -492,7 +503,7 @@ def plot(aggregated_path: Path, out_path: Path) -> None:
     )
     spawning_patch = mpatches.Patch(
         facecolor="C0", alpha=0.5, edgecolor="none",
-        label="Spawning zone (1000-2000 m)",
+        label="Assumed spawning zone (1000–2000 m)",
     )
     shelf_patch = mpatches.Patch(
         facecolor="C1", alpha=0.5, edgecolor="none",
@@ -537,15 +548,20 @@ def plot(aggregated_path: Path, out_path: Path) -> None:
     ax.add_artist(legend_zones)
     ax.add_artist(legend_sic)
 
-    fig.savefig(out_path, dpi=500)
+    # No creation date in the PDF: two runs then write the same file, and
+    # git shows a change only when the figure changes.
+    for path, options in (
+            (out_path.with_suffix(".pdf"), {"metadata": {"CreationDate": None}}),
+            (out_path.with_suffix(".png"), {"dpi": PNG_DPI})):
+        fig.savefig(path, **options)
+        print(f"Wrote {display_path(path)}")
     plt.close(fig)
-    print(f"Wrote {display_path(out_path)}")
 
 
 def main():
     here = Path(__file__).resolve().parent
     aggregated_path = here / "data" / "aggregated.nc"
-    out_path = here / "domain_map.png"
+    out_path = here / "domain_map"
 
     if not aggregated_path.exists():
         raise FileNotFoundError(

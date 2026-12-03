@@ -27,9 +27,9 @@ The sea-ice edges are illustrative context for the post-2016 low-extent regime r
 - **Sea-ice edges:** colour for the period (`C2` green 1979–2015, `C3` red 2016–2025), linestyle for the month (solid September, dashed February), at `axes.linewidth` and alpha 0.7, above the bathymetry fills but below the boundaries. Masked to the domain before contouring, so each edge terminates at the domain boundary rather than trailing off into the East Antarctic sector.
 - **CCAMLR subarea labels:** centered on polygon centroids in framed semi-transparent boxes (style matching panel labels in F4 / F5), 48.6 getting one per half. `CCAMLR_LABEL_ANCHORS` overrides placement where a centroid would obscure data; 48.1 is anchored on its northern boundary.
 - **Three legends,** all left-aligned and opaque, one per free corner:
-  - Upper right: zone / domain key (3 entries — domain, spawning zone, continental shelf).
+  - Upper right: zone / domain key (3 entries — domain, assumed spawning zone, continental shelf).
   - Lower right, titled *Sea-ice edge:* — the four contours, ordered north to south as on the map.
-  - Lower left: CCAMLR subarea code → geographic name lookup (8 entries — 48.1 Antarctic Peninsula, 48.2 South Orkney Islands, 48.3 South Georgia, 48.4 South Sandwich Islands, 48.5 Weddell Sea, 48.6N Northern Bouvet, 48.6S Southern Bouvet, 88.3 Amundsen Sea).
+  - Lower left: CCAMLR subarea code → geographic name lookup (8 entries — 48.1 Antarctic Peninsula, 48.2 South Orkney Islands, 48.3 South Georgia, 48.4 South Sandwich Islands, 48.5 Weddell Sea, 48.6N Bouvet, 48.6S Dronning Maud Land, 88.3 Bellingshausen Sea).
 - Coastlines and gray land fill via cartopy NaturalEarth (50 m resolution).
 - Axis spines pushed above land/coastlines so the panel border is never covered.
 
@@ -47,7 +47,7 @@ Gray is reserved for geography, colour for data, solid black for the coastline.
 
 - `download_sic.sh` — fetches the 94 February and September G02202 v6 files into `data/sic/` (gitignored) and writes `sic_provenance.txt` (DOI, URL, access date, per-file sha256; committed). Only needed to re-run aggregation.
 - `aggregate.py` — reads the GLORYS12 bathymetry NetCDF and the CCAMLR shapefile, masks bathymetry pixels to the project subareas via point-in-polygon, computes the four sea-ice climatologies, writes `data/aggregated.nc`. Slow step (~1 minute).
-- `plot.py` — reads `data/aggregated.nc`, re-loads the CCAMLR shapefile for polygon outlines and centroids, splits 48.6 at 60°S for label placement, writes `domain_map.png`. Fast.
+- `plot.py` — reads `data/aggregated.nc`, re-loads the CCAMLR shapefile for polygon outlines and centroids, splits 48.6 at 60°S for label placement, writes `domain_map.pdf` (submission) and `domain_map.png` at 500 dpi (manuscript draft). Fast.
 
 ## Inputs (read by `aggregate.py`)
 
