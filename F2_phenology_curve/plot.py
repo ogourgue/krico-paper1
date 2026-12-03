@@ -55,8 +55,6 @@ mpl.rcParams.update({
 })
 
 # The width of an AGU quarter page (95 mm) and two panels of 4:3, in inches.
-# The size is still to decide: the AGU full page is (190 / 25.4, 230 / 25.4),
-# and the script draws it as well.
 FIGSIZE = (95 / 25.4, 2 * 95 * 0.75 / 25.4)
 
 # Panel (a): two greys for the two classes of recruits; both curves in
