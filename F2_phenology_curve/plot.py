@@ -25,7 +25,7 @@ black, because the domain is none of the subareas.
 Inputs:  data/subarea_curves.csv                              (summary.py)
          ../S8_no_transport_control/data/control_curves.csv   (its summary.py)
 Outputs: phenology_curve.pdf    for the submission (AGU takes no PNG)
-         phenology_curve.png    the same figure at 300 dpi, for the
+         phenology_curve.png    the same figure at 500 dpi, for the
                                 manuscript draft
 
 Usage:
@@ -83,8 +83,8 @@ LABELS = {
     "48.6S": dict(day=33, side="above"),
 }
 
-# Resolution of the PNG, in dots per inch: the lowest AGU takes for a raster.
-PNG_DPI = 300
+# Resolution of the PNG, in dots per inch. AGU takes 300 to 600 for a raster.
+PNG_DPI = 500
 
 # Distance of a panel letter from the corner of its panel, in points.
 LETTER_MARGIN = 4
