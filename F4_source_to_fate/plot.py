@@ -20,14 +20,21 @@ of (b) to (f), with M1, M3 and the particles that left the domain, sum to
 100. M1 and M3 have no matrix: the two rules act before the release, so
 their fate position is the release position.
 
-The subareas run from west to east, upwards and to the right, and the
-last column, "Outside", is inside the domain and outside every subarea.
-The rows start at the bottom, so that the upper left corner, where the
-letter of the panel is written, is empty.
+The subareas run from west to east, upwards and to the right. The rows
+start at the bottom, so that the upper left corner, where the letter of
+the panel is written, is empty. The last column, "Outside", is inside the
+domain and outside every subarea; a line sets it apart.
+
+The cell of the release subarea itself is framed: the frames run along
+the diagonal. A number in a frame is what is found in the release
+subarea; a number to the right of a frame is what was carried downstream,
+mostly to the east (48.3 lies north of 48.2, 48.5 south of 48.2 to 48.4,
+and 48.6S south of 48.6N).
 
 Each cell is shaded from white, at 0, to the colour of its outcome, at
-100%, and carries its value as a whole number. A cell under 0.5% carries
-no number.
+50% and above, on one scale for the six panels, and carries its value as
+a whole number, in white where the cell is dark. A cell under 0.5%
+carries no number.
 
 The matrices are not connectivity matrices: the fate position is taken on
 a different day for each outcome, and for each particle.
@@ -59,6 +66,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 from matplotlib.colors import LinearSegmentedColormap
+from matplotlib.patches import Rectangle
 
 # ---------------------------------------------------------------------------
 # Style
@@ -76,8 +84,8 @@ FIGSIZE = (190 / 25.4, 105 / 25.4)
 PANEL_ASPECT = 3 / 4        # height over width
 
 # The panels, in their order (two rows of three): outcome in the table,
-# label after the letter of the panel, colour of a cell at 100%. M4, M5 and
-# M6 take the colours of Figure 3; the recruits are in grey.
+# label after the letter of the panel, full colour of a cell. M4, M5 and M6
+# take the colours of Figure 3; the recruits are in grey.
 PANELS = [
     ("recruits", "Recruits", "0.25"),
     ("recruit_on_shelf_slope", "On-shelf/slope", "0.25"),
@@ -93,9 +101,20 @@ SUBAREAS = ["88.3", "48.1", "48.2", "48.3", "48.4", "48.5", "48.6N", "48.6S"]
 OUTSIDE = "outside"
 OUTSIDE_LABEL = "Outside"
 
-# The number written in a cell, and the colour of the lines between cells.
+# The shading, the same in the six panels: white at 0, the full colour of
+# the outcome at this value, in %, and above it. The largest value of the
+# recruits is 44%; one cell of M6 is above 50%.
+FULL_COLOUR = 50
+
+# The number written in a cell: in white from this value, in %, where the
+# cell is dark.
 NUMBER = "{:.0f}"
+WHITE_NUMBER_FROM = 30
+
+# The lines between cells; the frame of the cell of the release subarea
+# itself and the line before "Outside" have the width of the axes.
 CELL_EDGE = "0.85"
+FRAME_WIDTH = mpl.rcParams["axes.linewidth"]
 
 # Resolution of the PNG, in dots per inch. AGU takes 300 to 600 for a raster.
 PNG_DPI = 500
@@ -145,15 +164,24 @@ def plot(table_path: Path, out_path: Path) -> None:
     for ax, letter, (outcome, label, colour) in zip(axes.flat, "abcdef", PANELS):
         matrix = matrix_of(table, outcome)
         shades = LinearSegmentedColormap.from_list(outcome, ["white", colour])
-        ax.imshow(matrix, cmap=shades, vmin=0, vmax=100, origin="lower",
-                  aspect="auto")
+        ax.imshow(matrix, cmap=shades, vmin=0, vmax=FULL_COLOUR,
+                  origin="lower", aspect="auto")
         ax.set_box_aspect(PANEL_ASPECT)
         for row in range(n_rows):
             for column in range(n_columns):
                 text = NUMBER.format(matrix[row, column])
                 if float(text) > 0:
-                    numbers.append(ax.text(column, row, text, ha="center",
-                                           va="center"))
+                    dark = matrix[row, column] >= WHITE_NUMBER_FROM
+                    numbers.append(ax.text(
+                        column, row, text, ha="center", va="center",
+                        color="white" if dark else "black"))
+            # The frame of the release subarea itself: on the diagonal,
+            # drawn over the lines between the cells.
+            ax.add_patch(Rectangle((row - 0.5, row - 0.5), 1, 1, fill=False,
+                                   edgecolor="black", linewidth=FRAME_WIDTH,
+                                   zorder=3))
+        # "Outside" is none of the subareas: a line sets it apart.
+        ax.axvline(n_columns - 1.5, color="black", linewidth=FRAME_WIDTH)
         # Hairlines between the cells, and no tick mark.
         ax.set_xticks(np.arange(n_columns + 1) - 0.5, minor=True)
         ax.set_yticks(np.arange(n_rows + 1) - 0.5, minor=True)
