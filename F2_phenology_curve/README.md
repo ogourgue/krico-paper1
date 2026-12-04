@@ -88,4 +88,4 @@ python summary.py
 python plot.py
 ```
 
-`python aggregate.py --limit 3` reads the first three cohorts only, as a test; give it another `--out`, or it replaces `data/recruit_counts.nc`.
+`aggregate.py` takes under two hours with four processes on a laptop. `python aggregate.py --limit 3` reads the first three cohorts only, as a test; give it another `--out`, or it replaces `data/recruit_counts.nc`.
