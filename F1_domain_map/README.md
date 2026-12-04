@@ -49,7 +49,7 @@ Gray is kept for geography, colour for data, black for the coastline.
 | `domain_map.pdf` | Figure 1 for the submission (AGU takes no PNG) |
 | `domain_map.png` | The same figure at 500 dpi, for the manuscript draft |
 
-All of these are committed, except `data/sic/` (about 22 MB, ignored by git).
+All of these are committed, except `data/sic/` (about 32 MB, ignored by git).
 
 ## What the folder reads
 

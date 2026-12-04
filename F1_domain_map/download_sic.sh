@@ -6,7 +6,7 @@
 #
 # February is the southern-hemisphere ice minimum, September the maximum.
 #
-# The downloaded files are gitignored (~22 MB). They are not needed to reproduce
+# The downloaded files are gitignored (~32 MB). They are not needed to reproduce
 # the figure -- data/aggregated.nc carries the four climatologies -- only to
 # re-run aggregate.py from scratch.
 #
