@@ -88,4 +88,4 @@ python summary.py
 python plot.py
 ```
 
-`aggregate.py` takes under two hours with four processes on a laptop. `python aggregate.py --limit 3` reads the first three cohorts only, as a test; give it another `--out`, or it replaces `data/recruit_counts.nc`.
+`aggregate.py` took 78 minutes with eight processes (`--jobs 8`) on a MacBook Pro with an M2 Max and 32 GB. `python aggregate.py --limit 3` reads the first three cohorts only, as a test; give it another `--out`, or it replaces `data/recruit_counts.nc`.
