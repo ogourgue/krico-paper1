@@ -1,27 +1,52 @@
 """
-F3 plot: outcome composition.
+Figure 3: the outcome of the releases, by spawning date and per release
+subarea.
 
-Reads data/aggregated.nc and produces outcome_composition.png:
-  - Stacked-area showing the climatological fractional breakdown of all
-    outcomes vs. release date.
-  - 32-year mean across spawning years.
-  - Censored particles are folded into killed_M6_no_advance (they share the
-    same "alive at end of tracking, no advance detected" condition; censored
-    is the subset where SIC was rising at the cutoff, classification
-    provisional). The killed_M6 vs censored breakdown lives in the SI.
-  - Domain-exit particles are kept as a thin noise-floor band at the bottom
-    so the stack sums to 100% — this is a modeling-domain limitation, not
-    a biological outcome.
+    (a)       the domain by spawning date: the share of each outcome,
+              stacked
+    (b)       one stacked bar per release subarea: the season mean of the
+              same shares
+    (c)-(f)   as (a), for the four subareas that hold most of the recruits
+              (88.3, 48.1, 48.2, 48.4), as shares of the releases of the
+              subarea
+
+Every stack has the same order. From the bottom: the two classes of
+recruits (on-shelf/slope, then off-shelf/slope), whose top is recruitment
+potential; then the outcomes without recruitment in the reverse order of
+the rules (M6, M5, M4, M3, M1); and the particles that left the domain at
+the top. The censored particles are drawn with M6.
+
+A share is the mean over the 32 spawning years of the rate of each cohort,
+over the 120 spawning dates that exist in every year (22 October to
+18 February). No date is marked.
+
+The figure follows the AGU graphic requirements. The font is Arial with
+8 points as the base size; every other setting keeps matplotlib's default.
+The two classes of recruits take the greys they have in Figure 2a; the
+other outcomes take the default colours, C0 to C5, in the order of the
+rules.
+
+Inputs:  data/outcome_curves.csv, data/outcome_composition.csv   (summary.py)
+Outputs: outcome_composition.pdf    for the submission (AGU takes no PNG)
+         outcome_composition.png    the same figure at 500 dpi, for the
+                                    manuscript draft
+
+Usage:
+    python plot.py
 """
 
 from __future__ import annotations
 
+import argparse
 from pathlib import Path
 
 import matplotlib as mpl
+
+mpl.use("Agg")
+
 import matplotlib.pyplot as plt
 import numpy as np
-import xarray as xr
+import pandas as pd
 
 # ---------------------------------------------------------------------------
 # Style
@@ -29,180 +54,146 @@ import xarray as xr
 
 mpl.rcParams.update({
     "font.family": "Arial",
-    "font.size": 9,
-    "figure.figsize": (6.5, 4.875),
+    "font.size": 8,
 })
 
-# ---------------------------------------------------------------------------
-# Configuration
-# ---------------------------------------------------------------------------
+# The width of an AGU full page (190 mm), in inches. The height holds two
+# rows of panels and the legend under them.
+FIGSIZE = (190 / 25.4, 112 / 25.4)
 
-# X-axis ticks: first of month only.
-TICK_DAYS = [16, 47, 78, 106]
-TICK_LABELS = ["Dec 1", "Jan 1", "Feb 1", "Mar 1"]
-
-# Layer order, bottom to top of the stack.
-# exited_domain at the bottom: it is a modeling-domain limitation rather
-# than a biological outcome, so it sits as a "noise floor" below the
-# biological layers. Then killed_M* in chronological order, with success
-# at the very top.
-LAYER_ORDER = [
-    "exited_domain",
-    "killed_M1",
-    "killed_M4",
-    "killed_M5_no_FIV",
-    "killed_M5_not_on_shelf",
-    "killed_M6_no_advance",
-    "success",
+# The layers of a stack, from the bottom: column of the tables, label of
+# the legend, colour. The recruits take the two greys of Figure 2a; the
+# other outcomes take C0 to C5 in the order of the rules, M1 first.
+LAYERS = [
+    ("recruit_on_shelf_slope", "On-shelf/slope", "0.55"),
+    ("recruit_off_shelf_slope", "Off-shelf/slope", "0.85"),
+    ("M6_and_censored", "M6", "C4"),
+    ("M5_overwintering_stage", "M5", "C3"),
+    ("M4_calyptopis_starvation", "M4", "C2"),
+    ("M3_cold_sensitivity", "M3", "C1"),
+    ("M1_spawning_under_ice", "M1", "C0"),
+    ("exited_domain", "Left the domain", "C5"),
 ]
 
-# Manuscript labels for the legend (per METHODOLOGY.md §2.7).
-# Plain-English name first; M-code in parentheses where applicable.
-# `success` becomes "Recruitment success" (no M-code); `exited_domain`
-# becomes "Domain exit" (no M-code).
-LAYER_LABELS = {
-    "exited_domain":          "Domain exit",
-    "killed_M1":              "Ice at spawning (M1)",
-    "killed_M4":              "Calyptopis starvation (M4)",
-    "killed_M5_no_FIV":       "Under-developed (M5a)",
-    "killed_M5_not_on_shelf": "Off-shelf (M5b)",
-    "killed_M6_no_advance":   "No winter ice (M6)",
-    "success":                "Recruitment success",
-}
+# Panel (b): the release subareas, west to east.
+SUBAREAS = ["88.3", "48.1", "48.2", "48.3", "48.4", "48.5", "48.6N", "48.6S"]
+
+# Panels (c) to (f): the subareas of the 2 x 2 block, west to east.
+BLOCK = ["88.3", "48.1", "48.2", "48.4"]
+
+# Resolution of the PNG, in dots per inch. AGU takes 300 to 600 for a raster.
+PNG_DPI = 500
+
+# Distance of a panel letter from the corner of its panel, in points.
+LETTER_MARGIN = 4
+
+N_COMMON_DAYS = 120     # 22 October (day 0) to 18 February (day 119)
+TICK_DAYS = [10, 40, 71, 102]
+TICK_LABELS = ["1 Nov", "1 Dec", "1 Jan", "1 Feb"]
 
 
-def layer_colors(killed_layers: list[str]) -> dict[str, tuple]:
+# ---------------------------------------------------------------------------
+# Helpers
+# ---------------------------------------------------------------------------
+
+def panel_letter(ax, letter: str) -> None:
     """
-    Build a color mapping for all layers.
-
-    - success         -> matplotlib C2 (green).
-    - killed_M*       -> n-step gradient sampled from YlOrRd (truncated to
-                         avoid the very-light end).
-    - exited_domain   -> gray.
-    - others          -> default color cycle as fallback (should not occur
-                         given current LAYER_ORDER).
+    The letter of a panel, as plain text in its upper left corner, on a
+    white patch: the corner of every panel is filled with colour.
     """
-    colors: dict[str, tuple] = {}
-    colors["success"] = mpl.colors.to_rgba("C2")
-    colors["exited_domain"] = mpl.colors.to_rgba("0.7")
+    ax.annotate(letter, xy=(0, 1), xycoords="axes fraction",
+                xytext=(LETTER_MARGIN, -LETTER_MARGIN),
+                textcoords="offset points", ha="left", va="top",
+                bbox=dict(boxstyle="square,pad=0.2", facecolor="white",
+                          edgecolor="none"))
 
-    cmap = mpl.colormaps["YlOrRd"]
-    n = len(killed_layers)
-    if n == 0:
-        return colors
-    # Sample from 0.35 to 0.85 so the lightest tone is visible against white
-    # and the darkest is not fully saturated red.
-    sample_points = np.linspace(0.35, 0.85, n)
-    for layer, t in zip(killed_layers, sample_points):
-        colors[layer] = cmap(t)
-    return colors
+
+def stack_by_date(ax, curves, name: str) -> None:
+    """The shares of the outcomes of one subarea (or the domain), stacked."""
+    ax.stackplot(curves["spawning_day"].to_numpy(),
+                 *[curves[f"{name}_{column}"].to_numpy()
+                   for column, _, _ in LAYERS],
+                 colors=[colour for _, _, colour in LAYERS],
+                 labels=[label for _, label, _ in LAYERS])
+    ax.set_xlim(0, N_COMMON_DAYS - 1)
+    ax.set_xticks(TICK_DAYS)
+    ax.set_xticklabels(TICK_LABELS)
 
 
 # ---------------------------------------------------------------------------
 # Plot
 # ---------------------------------------------------------------------------
 
-def plot(aggregated_path: Path, out_path: Path) -> None:
-    ds = xr.open_dataset(aggregated_path)
-    counts = ds["counts"].values                           # (year, season_day, outcome)
-    total = ds["total"].values                              # (year, season_day)
-    has_data = ds["has_data"].values
-    season_day = ds["season_day"].values
-    outcome_names = list(ds["outcome"].values.astype(str))
+def plot(curves_path: Path, composition_path: Path, out_path: Path) -> None:
+    curves = pd.read_csv(curves_path)
+    if not np.array_equal(curves["spawning_day"].to_numpy(),
+                          np.arange(N_COMMON_DAYS)):
+        raise ValueError(f"{curves_path}: unexpected spawning days")
+    composition = pd.read_csv(composition_path, dtype={"subarea": str})
+    composition = composition.set_index("subarea")
 
-    n_years, n_days, n_outcomes = counts.shape
+    fig, axes = plt.subplots(2, 3, figsize=FIGSIZE, sharey=True,
+                             constrained_layout=True)
+    ax_a, ax_b = axes[0, 0], axes[1, 0]
+    block = [axes[0, 1], axes[0, 2], axes[1, 1], axes[1, 2]]
 
-    # Fold censored into killed_M6_no_advance per the methodology decision.
-    # Censored particles share the same situation as killed_M6 (alive at end
-    # of tracking, no detected sea-ice advance event); the only distinction
-    # is that censored marks the subset whose classification is provisional
-    # because SIC was rising at the cutoff. We treat them as a subcategory
-    # of killed_M6 in the figure; the breakdown lives in the SI.
-    censored_idx = outcome_names.index("censored")
-    m6_idx = outcome_names.index("killed_M6_no_advance")
-    counts[:, :, m6_idx] += counts[:, :, censored_idx]
-    counts[:, :, censored_idx] = 0
+    # ------------------------------------------------------------------
+    # (a) the domain by spawning date
+    # ------------------------------------------------------------------
+    stack_by_date(ax_a, curves, "domain")
+    ax_a.set_ylim(0, 100)
+    ax_a.set_xlabel("Spawning date")
+    ax_a.set_ylabel("Share of releases (%)")
+    panel_letter(ax_a, "(a)")
 
-    # --- Climatological mean fractions ------------------------------------
-    # For each (year, season_day) cell, fraction = count / total.
-    # Then average across years (only over cells with data).
-    with np.errstate(invalid="ignore", divide="ignore"):
-        fractions = np.where(
-            has_data[:, :, None],
-            counts / np.maximum(total[:, :, None], 1),
-            np.nan,
-        )
-    import warnings
-    with warnings.catch_warnings():
-        warnings.simplefilter("ignore", category=RuntimeWarning)
-        mean_fraction = np.nanmean(fractions, axis=0)       # (season_day, outcome)
+    # ------------------------------------------------------------------
+    # (b) season means, one bar per release subarea
+    # ------------------------------------------------------------------
+    bottom = np.zeros(len(SUBAREAS))
+    for column, _, colour in LAYERS:
+        share = composition.loc[SUBAREAS, f"{column}_pct"].to_numpy()
+        ax_b.bar(np.arange(len(SUBAREAS)), share, bottom=bottom, color=colour)
+        bottom += share
+    ax_b.set_xticks(np.arange(len(SUBAREAS)))
+    ax_b.set_xticklabels(SUBAREAS, rotation=90)
+    ax_b.set_xlabel("Release subarea")
+    ax_b.set_ylabel("Share of releases (%)")
+    panel_letter(ax_b, "(b)")
 
-    # --- All layers in the stack ------------------------------------------
-    grand_total = counts.sum()
-    overall_fraction_pct = 100.0 * counts.sum(axis=(0, 1)) / max(grand_total, 1)
-    overall_by_name = dict(zip(outcome_names, overall_fraction_pct))
+    # ------------------------------------------------------------------
+    # (c) to (f) the four subareas of the block, by spawning date
+    # ------------------------------------------------------------------
+    for ax, name, letter in zip(block, BLOCK, "cdef"):
+        stack_by_date(ax, curves, name)
+        ax.set_xlabel("Spawning date")
+        panel_letter(ax, f"({letter}) {name}")
 
-    print("Overall fractions (dataset-wide):")
-    for name, pct in overall_by_name.items():
-        print(f"  {name:28s} {pct:6.3f}%")
-    print()
+    # One legend for the six panels, under them, from the top of a stack
+    # to its bottom.
+    handles, labels = ax_a.get_legend_handles_labels()
+    fig.legend(handles[::-1], labels[::-1], loc="outside lower center",
+               ncols=len(LAYERS))
 
-    layers = list(LAYER_ORDER)
-
-    # Killed_M* layers (chronologically ordered slice of `layers`).
-    killed_layers = [n for n in layers if n.startswith("killed_M")]
-    colors = layer_colors(killed_layers)
-
-    # --- Build stack arrays ----------------------------------------------
-    # In percentages (0..100) for readability.
-    layer_data = {
-        name: 100.0 * mean_fraction[:, outcome_names.index(name)]
-        for name in layers
-    }
-
-    # --- Figure -----------------------------------------------------------
-    fig, ax = plt.subplots(constrained_layout=True)
-
-    ax.stackplot(
-        season_day,
-        *[layer_data[name] for name in layers],
-        labels=[LAYER_LABELS[name] for name in layers],
-        colors=[colors[name] for name in layers],
-        edgecolor="none",
-    )
-
-    ax.set_xlim(season_day[0], 119)
-    ax.set_ylim(0, 100)
-    ax.set_xticks(TICK_DAYS)
-    ax.set_xticklabels(TICK_LABELS)
-    ax.set_xlabel("Release date")
-    ax.set_ylabel("Cumulative fraction (%)")
-    # Reverse the legend order so it reads top-to-bottom matching the stack
-    # (success on top in the figure -> success first in the legend).
-    handles, labels = ax.get_legend_handles_labels()
-    ax.legend(
-        handles[::-1], labels[::-1],
-        loc="lower left",
-        framealpha=1.0,
-    )
-
-    fig.savefig(out_path, dpi=500)
+    # No creation date in the PDF: two runs then write the same file, and
+    # git shows a change only when the figure changes.
+    for path, options in (
+            (out_path.with_suffix(".pdf"), {"metadata": {"CreationDate": None}}),
+            (out_path.with_suffix(".png"), {"dpi": PNG_DPI})):
+        fig.savefig(path, **options)
+        print(f"Wrote {path}")
     plt.close(fig)
-    print(f"Wrote {out_path}")
 
 
-def main():
+def main() -> None:
     here = Path(__file__).resolve().parent
-    aggregated_path = here / "data" / "aggregated.nc"
-    out_path = here / "outcome_composition.png"
-
-    if not aggregated_path.exists():
-        raise FileNotFoundError(
-            f"Aggregated file not found: {aggregated_path}\n"
-            f"Run aggregate.py first."
-        )
-
-    plot(aggregated_path, out_path)
+    ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
+    ap.add_argument("--curves", default=str(here / "data" / "outcome_curves.csv"))
+    ap.add_argument("--composition",
+                    default=str(here / "data" / "outcome_composition.csv"))
+    ap.add_argument("--out", default=str(here / "outcome_composition"),
+                    help="path of the figure, without .pdf or .png")
+    args = ap.parse_args()
+    plot(Path(args.curves), Path(args.composition), Path(args.out))
 
 
 if __name__ == "__main__":
