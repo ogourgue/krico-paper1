@@ -63,7 +63,7 @@ Python packages: `numpy`, `pandas`, `xarray`, `netCDF4`, `matplotlib`; `aggregat
 
 ## Design of the figure
 
-- **Size and type:** the quarter-page width of AGU, 95 mm, with two panels of 4:3. Arial with 8 points as the base size; every other setting keeps matplotlib's default.
+- **Size and type:** the quarter-page width of AGU, 95 mm, with two panels, one above the other. Every panel is 4:3, which makes the figure 141 mm high. Arial with 8 points as the base size; every other setting keeps matplotlib's default.
 - **Panel (a)** is in greys and black, because the domain is none of the subareas: dark grey for the on-shelf/slope class, light grey for the off-shelf/slope class, a solid black curve with transport and a dashed one without.
 - **Panel (b)** takes matplotlib's default colours, `C0` to `C7`, for the subareas from west to east. The code of each subarea is written beside its curve, in its colour.
 - **No peak date is marked.**

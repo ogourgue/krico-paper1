@@ -54,8 +54,10 @@ mpl.rcParams.update({
     "font.size": 8,
 })
 
-# The width of an AGU quarter page (95 mm) and two panels of 4:3, in inches.
-FIGSIZE = (95 / 25.4, 2 * 95 * 0.75 / 25.4)
+# The width of an AGU quarter page (95 mm), in inches. Every panel is 4:3;
+# the height is the one that two such panels need, one above the other.
+FIGSIZE = (95 / 25.4, 141 / 25.4)
+PANEL_ASPECT = 3 / 4        # height over width
 
 # Panel (a): two greys for the two classes of recruits; both curves in
 # black, dashed without transport.
@@ -119,6 +121,8 @@ def plot(curves_path: Path, out_path: Path) -> None:
 
     fig, (ax_a, ax_b) = plt.subplots(2, 1, figsize=FIGSIZE, sharex=True,
                                      constrained_layout=True)
+    for ax in (ax_a, ax_b):
+        ax.set_box_aspect(PANEL_ASPECT)
     size = mpl.rcParams["font.size"]
 
     # ------------------------------------------------------------------
