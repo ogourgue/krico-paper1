@@ -1,11 +1,11 @@
-subarea,name,releases_per_cohort,on_shelf_slope_mean_pct,on_shelf_slope_peak_pct,on_shelf_slope_peak_date,on_shelf_slope_domain_points,both_classes_mean_pct,both_classes_peak_pct,both_classes_peak_date,both_classes_domain_points,off_shelf_slope_share_pct
-88.3,Bellingshausen Sea,32151.0062,10.1571,19.3919,6 January,0.5983,16.9520,31.8292,6 January,0.9986,40.0828
-48.1,Antarctic Peninsula,49286.7723,15.9901,18.8529,16 December,1.4439,46.1581,56.7597,8 January,4.1681,65.3581
-48.2,South Orkney Islands,81410.7199,16.5770,22.9368,1 January,2.4726,55.1776,77.9500,9 January,8.2301,69.9570
-48.3,South Georgia,93043.1507,0.0010,0.0021,19 January,0.0002,0.7615,1.6169,18 February,0.1298,99.8693
-48.4,South Sandwich Islands,34736.7687,8.0974,14.3625,3 February,0.5153,59.8132,87.8956,19 January,3.8067,86.4622
-48.5,Weddell Sea,98907.4023,0.1485,0.4626,14 December,0.0269,0.2474,0.5906,15 December,0.0448,39.9822
-48.6N,Bouvet,86190.3022,0.1664,0.7508,18 February,0.0263,2.2347,8.9380,18 February,0.3529,92.5542
-48.6S,Dronning Maud Land,69364.4361,1.3218,3.3881,3 December,0.1680,7.4094,14.3040,3 December,0.9416,82.1609
-outside,Outside the subareas,716.4415,1.2334,3.1571,27 November,0.0016,1.4445,3.2714,28 November,0.0019,14.6120
-domain,Domain,545807.0000,5.2531,7.1223,5 January,5.2531,18.6745,25.5566,6 January,18.6745,71.8703
+subarea,name,releases_per_cohort,on_shelf_slope_mean_pct,on_shelf_slope_peak_pct,on_shelf_slope_peak_date,on_shelf_slope_window_first_date,on_shelf_slope_window_last_date,on_shelf_slope_window_days,on_shelf_slope_domain_points,both_classes_mean_pct,both_classes_peak_pct,both_classes_peak_date,both_classes_window_first_date,both_classes_window_last_date,both_classes_window_days,both_classes_domain_points,off_shelf_slope_share_pct
+88.3,Bellingshausen Sea,32151.0062,10.1571,19.3919,6 January,31 December,18 January,19,0.5983,16.9520,31.8292,6 January,2 January,22 January,21,0.9986,40.0828
+48.1,Antarctic Peninsula,49286.7723,15.9901,18.8529,16 December,2 December,30 January,60,1.4439,46.1581,56.7597,8 January,10 December,30 January,52,4.1681,65.3581
+48.2,South Orkney Islands,81410.7199,16.5770,22.9368,1 January,11 December,25 January,46,2.4726,55.1776,77.9500,9 January,16 December,31 January,47,8.2301,69.9570
+48.3,South Georgia,93043.1507,0.0010,0.0021,19 January,19 January,19 January,1,0.0002,0.7615,1.6169,18 February,27 January,18 February,23,0.1298,99.8693
+48.4,South Sandwich Islands,34736.7687,8.0974,14.3625,3 February,9 January,14 February,37,0.5153,59.8132,87.8956,19 January,23 December,17 February,57,3.8067,86.4622
+48.5,Weddell Sea,98907.4023,0.1485,0.4626,14 December,14 December,19 December,6,0.0269,0.2474,0.5906,15 December,14 December,22 December,9,0.0448,39.9822
+48.6N,Bouvet,86190.3022,0.1664,0.7508,18 February,13 February,18 February,6,0.0263,2.2347,8.9380,18 February,15 February,18 February,4,0.3529,92.5542
+48.6S,Dronning Maud Land,69364.4361,1.3218,3.3881,3 December,1 December,6 December,6,0.1680,7.4094,14.3040,3 December,25 November,18 December,24,0.9416,82.1609
+outside,Outside the subareas,716.4415,1.2334,3.1571,27 November,27 November,29 November,3,0.0016,1.4445,3.2714,28 November,27 November,28 November,2,0.0019,14.6120
+domain,Domain,545807.0000,5.2531,7.1223,5 January,13 December,27 January,46,5.2531,18.6745,25.5566,6 January,15 December,4 February,52,18.6745,71.8703

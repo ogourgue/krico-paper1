@@ -4,14 +4,15 @@ Figure 2: recruitment potential by spawning date.
     (a)  the domain: the two classes of recruits stacked (on-shelf/slope
          below, off-shelf/slope above), and above them the curve of the
          same classification without transport, in which every larva is
-         held in its release cell (S8_no_transport_control)
+         held in its release cell
     (b)  one curve per release subarea, both classes, as a share of the
          releases of the subarea
 
 A curve is the mean over the 32 spawning years of the rate of each cohort,
 over the 120 spawning dates that exist in every year (22 October to
-18 February). No peak date is marked: a raw peak date is not an optimum
-(S2_m6_window_sensitivity).
+18 February). No peak date is marked: a raw peak date is not an optimum,
+because it depends on the closing date of the detection of the sea-ice
+advance.
 
 The curve without transport compares with the top of the stack (both
 classes): a held larva stays over the sea floor of its release cell, so
@@ -22,8 +23,7 @@ The figure follows the AGU graphic requirements. The font is Arial with
 Panel (b) takes the default colours, C0 to C7; panel (a) is in greys and
 black, because the domain is none of the subareas.
 
-Inputs:  data/subarea_curves.csv                              (summary.py)
-         ../S8_no_transport_control/data/control_curves.csv   (its summary.py)
+Input:   data/subarea_curves.csv    (summary.py)
 Outputs: phenology_curve.pdf    for the submission (AGU takes no PNG)
          phenology_curve.png    the same figure at 500 dpi, for the
                                 manuscript draft
@@ -107,23 +107,15 @@ def panel_letter(ax, letter: str) -> None:
 # Plot
 # ---------------------------------------------------------------------------
 
-def plot(curves_path: Path, control_path: Path, out_path: Path) -> None:
-    curves = pd.read_csv(curves_path).iloc[:N_COMMON_DAYS]
-    control = pd.read_csv(control_path).iloc[:N_COMMON_DAYS]
+def plot(curves_path: Path, out_path: Path) -> None:
+    curves = pd.read_csv(curves_path)
     days = curves["spawning_day"].to_numpy()
     if not np.array_equal(days, np.arange(N_COMMON_DAYS)):
         raise ValueError(f"{curves_path}: unexpected spawning days")
-    if not np.array_equal(control["spawning_day"].to_numpy(), days):
-        raise ValueError(f"{control_path}: unexpected spawning days")
 
     on = curves["domain_on_shelf_slope"].to_numpy()
     both = curves["domain_both_classes"].to_numpy()
-    held = control["domain_held"].to_numpy()
-    # The control must describe the same classification with transport.
-    gap = float(np.abs(control["domain_transported"].to_numpy() - both).max())
-    if gap > 2e-4:
-        raise ValueError("the transported curve of the control differs from "
-                         f"the curve of F2 by up to {gap:.4f} points")
+    held = curves["domain_without_transport"].to_numpy()
 
     fig, (ax_a, ax_b) = plt.subplots(2, 1, figsize=FIGSIZE, sharex=True,
                                      constrained_layout=True)
@@ -203,12 +195,10 @@ def main() -> None:
     here = Path(__file__).resolve().parent
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--curves", default=str(here / "data" / "subarea_curves.csv"))
-    ap.add_argument("--control", default=str(
-        here.parent / "S8_no_transport_control" / "data" / "control_curves.csv"))
     ap.add_argument("--out", default=str(here / "phenology_curve"),
                     help="path of the figure, without .pdf or .png")
     args = ap.parse_args()
-    plot(Path(args.curves), Path(args.control), Path(args.out))
+    plot(Path(args.curves), Path(args.out))
 
 
 if __name__ == "__main__":

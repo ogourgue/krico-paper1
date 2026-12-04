@@ -1,53 +1,91 @@
 # F2 — Phenology curve
 
-## Revision (dataset v3.0.0)
+Figure 2: recruitment potential by spawning date.
 
-The aggregation and the figure are rewritten for the revision.
+- **(a) The domain.** The two classes of recruits, stacked: on-shelf/slope below, off-shelf/slope above. The top of the stack is recruitment potential with transport. The dashed curve is the same classification without transport.
+- **(b) The release subareas.** One curve per subarea, both classes, as a share of the releases of the subarea.
 
-- `aggregate.py` reads the 3,848 cohort files of `$KRICO_POST/recruitment/data_v3.0_glorys12/` and writes `data/outcome_counts.nc`: particles by spawning year, spawning day, release subarea and outcome.
-- `summary.py` reads that file and writes `data/subarea_summary.csv` (season mean and raw peak of recruitment potential, for the on-shelf/slope class and for both classes, per release subarea and for the domain) and `data/subarea_curves.csv` (the curves by spawning date).
-- `plot.py` reads `data/subarea_curves.csv` and `../S8_no_transport_control/data/control_curves.csv`, and writes Figure 2 twice, as `phenology_curve.pdf` for the submission and as `phenology_curve.png` (500 dpi) for the manuscript draft, both committed: (a) the domain, with the two classes of recruits stacked and the curve of the same classification without transport; (b) one curve per release subarea, both classes. It stops if the curve with transport differs between the two files.
-- `common.py` holds the conventions: the axis is the spawning date; a position takes its subarea from the 0.05° raster of the CCAMLR shapefile; the outcome is the stored one, checked against the package when each file is read. An identical copy sits in each folder that uses it.
+The folder makes the figure and the numbers the text quotes with it: season means, peaks and windows per subarea, with and without transport, and the exchange of recruits between the two runs.
 
-The peak dates of `summary.py` are raw: the bracket of the advance window (Text S2) has to be applied per subarea before an optimum date is quoted.
+## What is computed
 
-```bash
-export KRICO_POST=/path/to/krico-post-production
-python aggregate.py        # about 20 minutes
-python summary.py
-python plot.py             # needs only the two committed tables
-```
+- **Recruitment potential.** A recruit passes the rules of the classification and has reached furcilia IV when sea ice advances over it. The two classes say where it is at that moment: over the shelf or slope (sea floor shallower than 2000 m), or beyond.
+- **With transport.** The outcome stored for each particle in dataset v3.0.0 (GLORYS12 sea ice).
+- **Without transport.** Every particle is classified a second time as a larva held where it was released. It stays in its release cell for the 201 days of a trajectory, with the daily sea ice of that cell and the daily temperature of the model level that holds its release depth. The rules before release (M1, M3) are evaluated at the release cell and are the same in both runs. A held larva stays over the sea floor of its release cell, so its recruits are not split in classes: the run compares with both classes.
+- **Spawning date.** The axis of every curve. A cohort is released 24 days after spawning: the spawning dates run from 22 October to 18 February (19 February in a leap year).
+- **Release subarea.** The subarea of the release position, on a 0.05° raster of the CCAMLR shapefile, with 48.6 split at 60°S. The domain is the sum over the subareas, with the particles released outside every subarea (0.13%).
 
-`../FS1_phenology_per_year/plot.py` still reads `data/aggregated.nc`, the aggregate of the submitted version, which `aggregate.py` no longer produces. The rest of this file describes that version, whose `plot.py` and `phenology_curve.png` are replaced by the ones above.
+| Quantity | Definition |
+|---|---|
+| Curve | Recruits as a share of the subarea's own releases, per spawning date: the mean over the 32 spawning years of the rate of each cohort |
+| Season mean | Mean of the curve over the 120 spawning dates that exist in every year (22 October to 18 February) |
+| Peak | Largest value of the curve over those dates, and its date |
+| Window | The run of consecutive dates around the peak on which the curve is at or above 90% of the peak |
+| Effect of transport | The curve with transport (both classes) minus the curve without, in points |
+| Exchange | Particles that recruit in both runs, only without transport, only with transport, as season means in % of the releases |
 
-## Submitted version (dataset v2.0.0)
+The peak dates are raw, and the 90% of the window is a convention. Both depend on the closing date of the detection of the sea-ice advance, which is later for the late cohorts: a peak date is not an optimum date.
 
-Headline figure for KRICO Paper 1: 32-year climatological mean recruitment success rate as a function of release date, with 5th–95th percentile ribbon across years.
-
-## Scope
-
-- Aggregates over all source regions (no spatial decomposition).
-- Aggregates over all 32 spawning years (1994–2025).
-- Y-axis: recruitment success rate (%).
-- X-axis: release date, Nov 15 → Mar 14.
-- Annotations: climatological peak day, and 90% of that peak — the threshold defining the interval quoted in the Results.
-
-Recruitment success is defined as the fraction of released particles reaching the furcilia IV (FIV) larval stage on shelf-slope (bathymetry < 2000 m) at the moment of sea-ice advance. See Gourgue et al. (2026) Methods section for the full classification.
-
-Feb 29 cohorts are excluded from the climatology to keep the season-day grid uniformly 120 days across leap and non-leap years. The release season runs Nov 15 → Mar 14: 30 + 31 + 31 + 28 days. The season-day axis is allocated 121 slots, of which the last (Mar 15) is never populated; reporting derives the last populated day from `has_data` rather than assuming it.
+No rule of the classification is written in this folder. The outcome of the held larva is computed by the `krico_recruitment` package of [krico-post-production](https://github.com/ogourgue/krico-post-production), the package that produced the stored outcome.
 
 ## Files
 
-- `aggregate.py` — reads recruitment cohort NetCDFs from `$KRICO_POST/recruitment/data/`, aggregates to `(year, season_day)` grid, writes `data/aggregated.nc`.
-- `plot.py` — reads `data/aggregated.nc`, writes `phenology_curve.png`.
+| File | Role |
+|---|---|
+| `aggregate.py` | Counts the recruits of every cohort, with and without transport, by spawning date and release subarea; writes `data/recruit_counts.nc` |
+| `data/recruit_counts.nc` | Per spawning year, spawning day and release subarea: releases, recruits of each class with transport, recruits without transport, recruits in both runs |
+| `summary.py` | Computes the curves and the numbers from `data/recruit_counts.nc`; writes the three tables |
+| `data/subarea_curves.csv` | The curves, one row per spawning date: on-shelf/slope class and both classes with transport, and without transport, for each subarea and the domain |
+| `data/subarea_summary.csv` | With transport, per subarea and for the domain: season mean, peak and window of the on-shelf/slope class and of both classes; off-shelf/slope share of the recruits; contribution of the subarea to the domain season mean |
+| `data/transport_effect.csv` | Per subarea and for the domain: season mean, peak and window with and without transport; the effect of transport on the season mean, and its smallest and largest value over the spawning dates; the exchange |
+| `plot.py` | Draws the figure from `data/subarea_curves.csv` |
+| `phenology_curve.pdf` | Figure 2 for the submission (AGU takes no PNG) |
+| `phenology_curve.png` | The same figure at 500 dpi, for the manuscript draft |
 
-`data/aggregated.nc` is also read by `../FS1_phenology_per_year/plot.py`, which resolves the per-year curves and the distribution of per-year peak dates for Figure S1 rather than re-aggregating them.
+All of these are committed.
+
+## What the folder reads
+
+No script reads a file of another figure or analysis folder, and none imports code from the repository.
+
+| Input | Read by | Where it comes from |
+|---|---|---|
+| `$KRICO_POST/recruitment/data_v3.0_glorys12/YYYY_MM_DD.nc` | `aggregate.py` | The 3,848 cohort files of dataset v3.0.0 (pass 1), in a clone of krico-post-production |
+| `$KRICO_GLORYS12_RELEASE_CELLS/glorys12_release_cells_YYYY.nc` | `aggregate.py` | The release-cell files (pass 0) of krico-post-production: daily sea ice and temperature of every release cell |
+| The `krico_recruitment` package | `aggregate.py` | `$KRICO_POST/recruitment` |
+| `../ccamlr-data/CCAMLR_ASD_EPSG4326.shp` | `aggregate.py` | Bundled in the repository |
+| `data/recruit_counts.nc` | `summary.py` | `aggregate.py` |
+| `data/subarea_curves.csv` | `plot.py` | `summary.py` |
+
+`aggregate.py` checks every cohort file when it reads it: the dataset version and the sea-ice source, the release and spawning dates, and that the package gives back the stored outcome of every particle. It also checks that the two sets of files go together: the release cell of every particle is the cell found again from its release position, and the sea ice at spawning of the cohort file is that of the release-cell file.
+
+Python packages: `numpy`, `pandas`, `xarray`, `netCDF4`, `matplotlib`; `aggregate.py` also needs `geopandas` and `shapely`. The Arial font must be installed, or matplotlib falls back to its default font.
+
+## Design of the figure
+
+- **Size and type:** the quarter-page width of AGU, 95 mm, with two panels of 4:3. Arial with 8 points as the base size; every other setting keeps matplotlib's default.
+- **Panel (a)** is in greys and black, because the domain is none of the subareas: dark grey for the on-shelf/slope class, light grey for the off-shelf/slope class, a solid black curve with transport and a dashed one without.
+- **Panel (b)** takes matplotlib's default colours, `C0` to `C7`, for the subareas from west to east. The code of each subarea is written beside its curve, in its colour.
+- **No peak date is marked.**
 
 ## Run
 
+The figure needs only what is committed:
+
 ```bash
-python aggregate.py    # ~3800 cohort NetCDFs → small aggregated.nc
-python plot.py         # aggregated.nc → phenology_curve.png
+python plot.py
 ```
 
-Running `aggregate.py` requires `$KRICO_POST` to be set; see the repo README.
+The PDF carries no creation date, so a second run writes the same file.
+
+To compute everything again:
+
+```bash
+export KRICO_POST=/path/to/krico-post-production
+export KRICO_GLORYS12_RELEASE_CELLS=/path/to/Pre/GLORYS12_RELEASE_CELLS
+python aggregate.py --jobs 4     # one spawning year per process, about 3 GB each
+python summary.py
+python plot.py
+```
+
+`python aggregate.py --limit 3` reads the first three cohorts only, as a test; give it another `--out`, or it replaces `data/recruit_counts.nc`.
