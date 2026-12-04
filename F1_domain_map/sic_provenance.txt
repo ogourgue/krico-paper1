@@ -1,4 +1,4 @@
-# Sea-ice concentration inputs for F1 (February sea-ice edge)
+# Sea-ice concentration inputs for F1 (February and September sea-ice edges)
 #
 # dataset    : NOAA/NSIDC Climate Data Record of Passive Microwave
 #              Sea Ice Concentration, G02202 Version 6

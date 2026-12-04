@@ -1,64 +1,87 @@
 # F1 — Domain map
 
-Method figure showing the computational domain, the bathymetry-defined spawning and continental-shelf zones, the CCAMLR Statistical Subareas covered by the simulation, and mean sea-ice edges for two months and two periods.
+Figure 1: the computational domain, the assumed spawning zone and the continental shelf, the CCAMLR subareas the results are reported for, and the mean sea-ice edge in February and September for two periods.
 
-## Scope
+## Content of the figure
 
 - **Computational domain:** 115°W to 40°E, 78°S to 40°S.
-- **Spawning zone:** bathymetry 1000-2000 m, masked to CCAMLR project subareas.
-- **Continental shelf:** bathymetry < 1000 m, masked to CCAMLR project subareas.
-- **CCAMLR Statistical Subareas shown:** 48.1, 48.2, 48.3, 48.4, 48.5, 48.6, 88.3. Subarea 48.6 spans a wide latitude range from the Antarctic shelf to the open Southern Ocean and is reported as two halves (48.6N, 48.6S) split at 60°S in the F4 / F5 spatial analyses; F1 visualizes this split.
-- **Sea-ice edges:** 15% contour of the multi-year mean monthly sea-ice concentration, for February and September, each for 1979-2015 and 2016-2025 (the recent period ending in 2025 to match the simulated spawning years).
-- Projection: South Polar Stereographic, central_longitude = −37.5°.
+- **Assumed spawning zone:** sea floor between 1000 and 2000 m, inside the subareas.
+- **Continental shelf:** sea floor shallower than 1000 m, inside the subareas.
+- **CCAMLR subareas:** 48.1 to 48.6 and 88.3. Subarea 48.6 runs from the Antarctic shelf to the open Southern Ocean, and the results are reported for its two halves, split at 60°S: 48.6N and 48.6S.
+- **Sea-ice edges:** the 15% contour of the mean monthly sea-ice concentration, for February and September, each for 1979-2015 and 2016-2025. The recent period ends in 2025, the last simulated spawning year.
+- **Projection:** South Polar Stereographic, central longitude 37.5°W.
 
-The "continental shelf" naming (rather than "shelf recruitment zone") avoids conflation with the < 2000 m recruitment criterion used in M5b. The recruitment habitat is the combined shelf + slope (< 2000 m); F1 shows the shelf component alone for geographic context.
+The continental shelf is shown for geographic context. It is not the on-shelf/slope class of recruits: that class takes a sea floor shallower than 2000 m, which inside the subareas is the shelf and the spawning zone of this figure together.
 
-The sea-ice edges are illustrative context for the post-2016 low-extent regime referred to in the introduction; no quantity derived from them enters the results. They are observations, from NOAA/NSIDC G02202 Version 6 (Meier et al., 2026; [doi:10.7265/b18j-z797](https://doi.org/10.7265/b18j-z797)) — chosen as a single continuous 1978-present record under one DOI, with the SSMIS → AMSR2 transition of January 2025 handled inside the product. The simulation's own sea-ice criteria are applied to GLORYS12 concentration, not to this product, and the caption states so. February is the ice minimum, September the maximum — and also the northernmost the ice reaches all year, so it determines whether winter ice arrives at all in 48.3 and 48.6N, the M6 outcome the Discussion turns on. Each mean concentration field is computed on the native NSIDC grid and the 15% contour taken from that mean (not as the median of annual contours); the threshold matches per-particle sea-ice advance detection.
+The sea-ice edges are context for the low sea-ice extent since 2016, not analysis: nothing in this folder derives a number from them.
+
+- They are observations, from the NOAA/NSIDC Climate Data Record of Passive Microwave Sea Ice Concentration, G02202 Version 6 (Meier et al., 2026; [doi:10.7265/b18j-z797](https://doi.org/10.7265/b18j-z797)): one continuous record from 1978 under one DOI, with the change of sensor from SSMIS to AMSR2 in January 2025 handled inside the product. The classification uses the sea ice of GLORYS12, not this product.
+- February is the ice minimum and September the maximum. September is also the northernmost the ice reaches all year, so it shows whether winter ice arrives at all in 48.3 and 48.6N, which is what the overwintering-habitat rule (M6) depends on.
+- Each mean concentration field is computed on the native NSIDC grid, and the 15% contour is taken from that mean (it is not the median of yearly contours). The threshold is the one that detects the sea-ice advance of each particle.
 
 ## Design
 
-- **Bathymetry zones:**
-  - Spawning zone: matplotlib `C0` (blue) at 50% opacity.
-  - Continental shelf: matplotlib `C1` (orange) at 50% opacity.
-- **Boundaries (consistent with F4 / F5):**
-  - CCAMLR subarea outlines: plain light-gray (`"0.7"`).
-  - Model computational domain: dashed light-gray (`"0.7"`) — external boundary.
-  - 48.6 split at 60°S: dotted light-gray (`"0.7"`) — internal subdivision. Densified to follow the curved parallel on the stereographic projection, then clipped to the 48.6 polygon.
-- **Sea-ice edges:** colour for the period (`C2` green 1979-2015, `C3` red 2016-2025), linestyle for the month (solid September, dashed February), at `axes.linewidth` and alpha 0.7, above the bathymetry fills but below the boundaries. Masked to the domain before contouring, so each edge terminates at the domain boundary rather than trailing off into the East Antarctic sector.
-- **CCAMLR subarea labels:** centered on polygon centroids in framed semi-transparent boxes (style matching panel labels in F4 / F5), 48.6 getting one per half. `CCAMLR_LABEL_ANCHORS` overrides placement where a centroid would obscure data; 48.1 is anchored on its northern boundary.
-- **Three legends,** all left-aligned and opaque, one per free corner:
-  - Upper right: zone / domain key (3 entries — domain, assumed spawning zone, continental shelf).
-  - Lower right, titled *Sea-ice edge:* — the four contours, ordered north to south as on the map.
-  - Lower left: CCAMLR subarea code → geographic name lookup (8 entries — 48.1 Antarctic Peninsula, 48.2 South Orkney Islands, 48.3 South Georgia, 48.4 South Sandwich Islands, 48.5 Weddell Sea, 48.6N Bouvet, 48.6S Dronning Maud Land, 88.3 Bellingshausen Sea).
-- Coastlines and gray land fill via cartopy NaturalEarth (50 m resolution).
-- Axis spines pushed above land/coastlines so the panel border is never covered.
+- **Size and type:** the full-page width of AGU, 190 mm, and as high as the map needs (92.5 mm). Arial with 8 points as the base size; every other setting keeps matplotlib's default.
+- **Bathymetry zones:** assumed spawning zone in `C0` (blue), continental shelf in `C1` (orange), both at 50% opacity.
+- **Boundaries,** all in light gray (`"0.7"`), told apart by their line style:
+  - solid: outlines of the CCAMLR subareas;
+  - dashed: the computational domain, an external boundary;
+  - dotted: the split of 48.6 at 60°S, an internal subdivision. The line follows the parallel and stops at the edges of 48.6.
+- **Sea-ice edges:** colour for the period (`C2` green for 1979-2015, `C3` red for 2016-2025) and line style for the month (solid for September, dashed for February), at 70% opacity, above the bathymetry zones and below the boundaries. The concentration is masked to the domain before contouring, so each edge stops at the domain boundary.
+- **Subarea labels:** the code of each subarea in a framed, semi-transparent box at the centroid of its polygon; one label for each half of 48.6. The label of 48.1 sits on the northern boundary of the subarea, because its centroid falls on the narrow shelf of the western Peninsula, where it would hide the zones and the sea-ice edges (`CCAMLR_LABEL_ANCHORS`).
+- **Three legends,** left-aligned and opaque, one per free corner:
+  - upper right: the computational domain, the assumed spawning zone, the continental shelf;
+  - lower right, titled "Sea-ice edge:": the four contours, ordered north to south as on the map;
+  - lower left: the name of each subarea (48.1 Antarctic Peninsula, 48.2 South Orkney Islands, 48.3 South Georgia, 48.4 South Sandwich Islands, 48.5 Weddell Sea, 48.6N Bouvet, 48.6S Dronning Maud Land, 88.3 Bellingshausen Sea).
+- **Land and coastline:** Natural Earth at 50 m, land in gray and coastline in black. The frame of the map is drawn above them.
 
-## Linestyle convention
-
-In F1 (and consistent with the rest of the manuscript figures), gray lines distinguish boundary types:
-
-- **Dashed gray:** external boundary (computational domain).
-- **Dotted gray:** internal subdivision (60°S split within 48.6).
-- **Solid gray:** CCAMLR subarea outlines.
-
-Gray is reserved for geography, colour for data, solid black for the coastline.
+Gray is kept for geography, colour for data, black for the coastline.
 
 ## Files
 
-- `download_sic.sh` — fetches the 94 February and September G02202 v6 files into `data/sic/` (gitignored) and writes `sic_provenance.txt` (DOI, URL, access date, per-file sha256; committed). Only needed to re-run aggregation.
-- `aggregate.py` — reads the GLORYS12 bathymetry NetCDF and the CCAMLR shapefile, masks bathymetry pixels to the project subareas via point-in-polygon, computes the four sea-ice climatologies, writes `data/aggregated.nc`. Slow step (~1 minute).
-- `plot.py` — reads `data/aggregated.nc`, re-loads the CCAMLR shapefile for polygon outlines and centroids, splits 48.6 at 60°S for label placement, writes `domain_map.pdf` (submission) and `domain_map.png` at 500 dpi (manuscript draft). Fast.
+| File | Role |
+|---|---|
+| `download_sic.sh` | Fetches the 94 monthly files of G02202 Version 6 (February and September, 1979 to 2025, southern hemisphere) into `data/sic/`, and writes `sic_provenance.txt` |
+| `sic_provenance.txt` | DOI, source URL, access date and the sha256 of each downloaded file |
+| `aggregate.py` | Masks the GLORYS12 bathymetry to the subareas and computes the four mean sea-ice concentration fields; writes `data/aggregated.nc` (about one minute) |
+| `data/aggregated.nc` | The masked bathymetry and the four mean fields, each on its own grid |
+| `plot.py` | Draws the figure from `data/aggregated.nc` and the CCAMLR shapefile |
+| `domain_map.pdf` | Figure 1 for the submission (AGU takes no PNG) |
+| `domain_map.png` | The same figure at 500 dpi, for the manuscript draft |
 
-## Inputs (read by `aggregate.py`)
+All of these are committed, except `data/sic/` (about 22 MB, ignored by git).
 
-- `$KRICO_GLORYS12/glorys12_bathymetry.nc`
-- `ccamlr-data/CCAMLR_ASD_EPSG4326.shp` (bundled in repo)
-- `data/sic/*.nc` (downloaded by `download_sic.sh`; gitignored)
+## What the folder reads
+
+No script reads a file of another figure or analysis folder.
+
+| Input | Read by | Where it comes from |
+|---|---|---|
+| `data/aggregated.nc` | `plot.py` | Committed; written by `aggregate.py` |
+| `../ccamlr-data/CCAMLR_ASD_EPSG4326.shp` | `plot.py`, `aggregate.py` | Bundled in the repository |
+| Natural Earth land and coastline, 50 m | `plot.py` | Fetched by cartopy on first use, then kept in its cache |
+| `$KRICO_GLORYS12/glorys12_bathymetry.nc` | `aggregate.py` | Preprocessing step of [krico-templates](https://github.com/ogourgue/krico-templates) |
+| `data/sic/*.nc` | `aggregate.py` | `download_sic.sh` (anonymous HTTPS, no account) |
+
+Python packages: `numpy`, `xarray`, `netCDF4`, `matplotlib`, `cartopy`, `geopandas`, `shapely`; `aggregate.py` also needs `dask`. The Arial font must be installed, or matplotlib falls back to its default font.
 
 ## Run
 
+The figure needs only what is committed:
+
+```bash
+python plot.py
+```
+
+The PDF carries no creation date, so a second run writes the same file.
+
+To compute `data/aggregated.nc` again:
+
 ```bash
 ./download_sic.sh
+export KRICO_GLORYS12=/path/to/Pre/GLORYS12
 python aggregate.py
 python plot.py
 ```
+
+`download_sic.sh` writes `sic_provenance.txt` again, with a new access date. The checksums must be those of the committed file: `git diff sic_provenance.txt` then shows the access date alone.

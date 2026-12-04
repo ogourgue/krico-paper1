@@ -13,11 +13,15 @@ contour that defines the ice edge is applied at plot time, not here.
 
 Inputs:
   $KRICO_GLORYS12/glorys12_bathymetry.nc
-  ccamlr-data/CCAMLR_ASD_EPSG4326.shp   (bundled in repo)
-  data/sic/*.nc                          (downloaded by download_sic.sh; gitignored)
+  ../ccamlr-data/CCAMLR_ASD_EPSG4326.shp   (bundled in the repository)
+  data/sic/*.nc                            (downloaded by download_sic.sh; gitignored)
 
 Output:
   data/aggregated.nc
+
+Usage:
+    export KRICO_GLORYS12=/path/to/Pre/GLORYS12
+    python aggregate.py
 """
 
 from __future__ import annotations
@@ -44,8 +48,8 @@ CCAMLR_AREAS = ["48.1", "48.2", "48.3", "48.4", "48.5", "48.6", "88.3"]
 # ends in 2025 to match the span of simulated spawning years (1994-2025).
 #
 # September is not merely a generic winter month: it is the northernmost the
-# ice reaches all year, and so determines whether winter ice arrives at all in
-# 48.3 and 48.6N -- the M6 outcome the Discussion turns on.
+# ice reaches all year, and so shows whether winter ice arrives at all in
+# 48.3 and 48.6N, which is what the overwintering-habitat rule (M6) depends on.
 SIC_MONTHS = {"February": 2, "September": 9}
 SIC_PERIODS = {
     "1979-2015": (1979, 2015),
@@ -285,7 +289,8 @@ def aggregate_sea_ice(sic_dir: Path) -> xr.Dataset:
 
     # data_vars="minimal" concatenates only variables carrying the time
     # dimension; grid metadata is taken from the first file rather than
-    # stacked 47 times. Set explicitly because the xarray default is changing.
+    # stacked once per file. Set explicitly because the xarray default is
+    # changing.
     ds = xr.open_mfdataset(
         files,
         combine="by_coords",

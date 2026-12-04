@@ -7,7 +7,7 @@
 # February is the southern-hemisphere ice minimum, September the maximum.
 #
 # The downloaded files are gitignored (~22 MB). They are not needed to reproduce
-# the figure -- data/aggregated.nc carries the two climatologies -- only to
+# the figure -- data/aggregated.nc carries the four climatologies -- only to
 # re-run aggregate.py from scratch.
 #
 # sic_provenance.txt IS tracked: it records the DOI, source URL, access date and
@@ -83,7 +83,7 @@ done < "$LIST"
 
 echo "[3/3] Writing ${PROVENANCE}"
 {
-    echo "# Sea-ice concentration inputs for F1 (February sea-ice edge)"
+    echo "# Sea-ice concentration inputs for F1 (February and September sea-ice edges)"
     echo "#"
     echo "# dataset    : NOAA/NSIDC Climate Data Record of Passive Microwave"
     echo "#              Sea Ice Concentration, G02202 Version 6"

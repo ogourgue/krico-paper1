@@ -10,10 +10,10 @@ Method figure showing:
     (coloured contours),
   - cartopy land + coastlines.
 
-Subarea 48.6 is split at 60°S for the spatial analyses in F4/F5
-(48.6N north of 60°S, 48.6S south of 60°S). The split is visualized
-here with a dotted gray line within the 48.6 polygon and two separate
-centroid labels. The rationale for the split lives in the F1 caption.
+Subarea 48.6 runs from the Antarctic shelf to the open Southern Ocean, and
+the results are reported for its two halves, split at 60°S: 48.6N to the
+north and 48.6S to the south. The split is drawn as a dotted gray line
+inside the 48.6 polygon, and each half has its own label.
 
 Each sea-ice edge is the 15% contour of a multi-year mean monthly concentration
 field (NOAA/NSIDC G02202 v6), contoured on its native grid with the same
@@ -22,18 +22,26 @@ two months (February, the ice minimum; September, the maximum) by two periods.
 The period is encoded by colour and the month by linestyle, both in the legend --
 the panel reads as two nested envelopes, inner summer and outer winter.
 
-The edges are observed, independent of the GLORYS12 sea ice that forces the
-simulation; the caption states this too. Their purpose is illustrative context
-for the post-2016 low-extent regime, not analysis.
+The edges are observed, independent of the GLORYS12 sea ice that the
+classification uses. They are context for the low sea-ice extent since 2016,
+not analysis.
 
-Style follows the AGU graphic requirements (see claude/agu-figure-guidelines.md):
-the figure is the full-page width of AGU (190 mm) and as high as the map
-needs; Arial with 8 points as the base size; matplotlib's default colours
-and rcParams otherwise. South Polar Stereographic projection, light-gray
-boundaries ("0.7"), axis spines pushed above land/coastlines.
+The figure follows the AGU graphic requirements: it is the full-page width of
+AGU (190 mm) and as high as the map needs; Arial with 8 points as the base
+size; matplotlib's default colours and rcParams otherwise. South Polar
+Stereographic projection, light-gray boundaries ("0.7"), axis spines pushed
+above land and coastlines.
 
-Writes domain_map.pdf for the submission and domain_map.png at 500 dpi for
-the manuscript draft, from data/aggregated.nc (produced by aggregate.py).
+Inputs:  data/aggregated.nc                       (aggregate.py)
+         ../ccamlr-data/CCAMLR_ASD_EPSG4326.shp   (bundled in the repository)
+         Natural Earth land and coastline, 50 m   (fetched by cartopy on
+                                                   first use)
+Outputs: domain_map.pdf    for the submission (AGU takes no PNG)
+         domain_map.png    the same figure at 500 dpi, for the manuscript
+                           draft
+
+Usage:
+    python plot.py
 """
 
 from __future__ import annotations
@@ -79,13 +87,12 @@ PNG_DPI = 500
 # Configuration
 # ---------------------------------------------------------------------------
 
-# Domain extent (matches F4 / F5).
+# Extent of the computational domain.
 LON_MIN, LON_MAX = -115.0, 40.0
 LAT_MIN, LAT_MAX = -78.0, -40.0
 
-# CCAMLR statistical areas covered, with full geographic names for the legend
-# (names approved 26 November 2026). 48.6 is split at 60°S for spatial analyses
-# (F4/F5); the split rationale lives in the F1 caption.
+# CCAMLR subareas covered, with the geographic names given in the legend.
+# 48.6 appears as its two halves, split at 60°S.
 CCAMLR_AREA_NAMES = {
     "48.1": "Antarctic Peninsula",
     "48.2": "South Orkney Islands",
@@ -113,7 +120,7 @@ CCAMLR_LABEL_ANCHORS = {
     "48.1": "north",
 }
 
-# Latitude split for 48.6 (consistent with F4/F5 ccamlr_summary.py).
+# Latitude at which 48.6 is split into 48.6N and 48.6S.
 SPLIT_LAT_486 = -60.0
 
 # Number of points used to densify the 60°S divider line so it follows the
@@ -126,12 +133,10 @@ N_DIVIDER_POINTS = 200
 # lightly behind the geographic scaffolding.
 #
 # Both dimensions are encoded, and both appear in the legend: colour for the
-# period, linestyle for the month. Inline contour labels were tried instead, to
-# keep the legend shorter, but matplotlib's automatic placement put them badly.
-# Four explicit entries cost legend height and buy unambiguity -- without the
-# month marked, four unlabelled lines invite reading the band between contours
-# as ice-free, when it is seasonally ice-covered, and the M6 argument in the
-# Discussion depends on the reader knowing which line is the winter edge.
+# period, linestyle for the month. With the month unmarked, the band between
+# the contours would read as ice-free, when it is seasonally ice-covered; the
+# reader has to know which line is the winter edge, because the
+# overwintering-habitat rule (M6) depends on whether winter ice arrives.
 #
 # September is solid, February dashed. The sea-ice entries live in their own
 # titled legend, ordered north to south as the contours appear on the map: the
@@ -164,7 +169,7 @@ SIC_LEGEND_LOC = "lower right"
 SIC_ZORDER = 1.5
 
 
-# Cartopy projection (matches F4 / F5).
+# Map projection, and the coordinate system of the data drawn on it.
 PROJECTION = ccrs.SouthPolarStereo(central_longitude=-37.5)
 DATA_TRANSFORM = ccrs.PlateCarree()
 
@@ -197,10 +202,10 @@ def make_label_bbox(alpha: float = 1.0):
     """
     Bbox style matching the legend frame.
 
-    `alpha` controls the box facecolor opacity. Defaults to fully opaque
-    (matching F4 / F5 panel labels). Pass a lower value for the in-map
-    CCAMLR area labels, where the underlying polygon and bathymetry
-    should remain visible through the label frame.
+    `alpha` controls the box facecolor opacity. Defaults to fully opaque.
+    Pass a lower value for the in-map CCAMLR area labels, where the
+    underlying polygon and bathymetry should remain visible through the
+    label frame.
     """
     facecolor = resolve_legend_color("legend.facecolor", "axes.facecolor")
     return dict(
@@ -270,7 +275,7 @@ def add_ccamlr_outlines(ax, ccamlr: gpd.GeoDataFrame) -> None:
 def add_486_split_line(ax, ccamlr: gpd.GeoDataFrame) -> None:
     """
     Draw a dotted gray line at 60°S inside the 48.6 polygon, marking the
-    split between 48.6N and 48.6S used in F4/F5 spatial analyses.
+    split between 48.6N and 48.6S.
 
     The line is densified (N_DIVIDER_POINTS along the lon span) so that
     when rendered on the South Polar Stereographic projection it follows
@@ -348,8 +353,8 @@ def add_sea_ice_edges(ax, ds: xr.Dataset) -> list[Line2D]:
 
     The G02202 grid is circumpolar, but the map extent is a rectangle in
     projected space that reaches beyond the 115W-40E domain -- so contouring the
-    full grid also draws the East Antarctic and Ross Sea ice edges, which appear
-    as spurious lines between the February and September contours. The field is
+    full grid would also draw the East Antarctic and Ross Sea ice edges, as
+    spurious lines between the February and September contours. The field is
     therefore masked to the domain before contouring, and each edge terminates
     at the domain boundary.
 
@@ -487,7 +492,7 @@ def plot(aggregated_path: Path, out_path: Path) -> None:
     add_486_split_line(ax, ccamlr)
     add_domain_boundary(ax)
 
-    # Sea-ice edges (above land, below CCAMLR labels).
+    # Sea-ice edges (above the bathymetry fills, below the boundaries).
     sic_handles = add_sea_ice_edges(ax, ds)
 
     # CCAMLR labels (above land, above coastlines).
@@ -496,7 +501,7 @@ def plot(aggregated_path: Path, out_path: Path) -> None:
     # ------------------------------------------------------------------
     # Legends
     # ------------------------------------------------------------------
-    # Legend 1 (upper right): zone / domain / sea-ice key.
+    # Legend 1 (upper right): the domain and the two bathymetry zones.
     domain_patch = mpatches.Patch(
         facecolor="none", edgecolor="0.7", linestyle="--",
         label="Computational domain",
@@ -529,8 +534,8 @@ def plot(aggregated_path: Path, out_path: Path) -> None:
     )
 
     # Legend 3 (lower left): CCAMLR subarea code -> geographic name.
-    # Code-only labels with no handle, so the legend is a clean two-column
-    # mapping table rather than a list of duplicate "none" patches.
+    # The entries have no handle, so the legend reads as a plain list of
+    # "code: name" lines.
     area_handles = [
         mpatches.Patch(facecolor="none", edgecolor="none",
                        label=f"{code}: {name}")
