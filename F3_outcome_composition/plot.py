@@ -3,7 +3,8 @@ Figure 3: the outcome of the releases by spawning date, one panel per
 release subarea.
 
 Each panel stacks the share of each outcome among the releases of its
-subarea. The eight subareas are in three groups, each under a heading:
+subarea. The eight subareas are in three groups, each under a heading that starts with the
+letters of its panels:
 
     (a)-(d)   the four subareas with the highest recruitment potential,
               west to east (88.3, 48.1, 48.2, 48.4): a window opens
@@ -61,9 +62,11 @@ mpl.rcParams.update({
     "font.size": 8,
 })
 
-# The width of an AGU full page (190 mm), in inches. The height holds two
-# rows of panels, their headings and the legend under them.
-FIGSIZE = (190 / 25.4, 104 / 25.4)
+# The width of an AGU full page (190 mm), in inches. Every panel is 4:3;
+# the height is the one that two rows of such panels need, with their
+# headings and the legend under them.
+FIGSIZE = (190 / 25.4, 94 / 25.4)
+PANEL_ASPECT = 3 / 4        # height over width
 
 # The layers of a stack, from the bottom: column of the tables, label of
 # the legend, colour. The recruits take the two greys of Figure 2a; the
@@ -80,8 +83,8 @@ LAYERS = [
 ]
 
 # The groups of panels, in the order of the panels (two rows of four): the
-# heading written over the first panel of the group, and its release
-# subareas, west to east. The first group is the first four subareas by
+# heading written over the first panel of the group, after the letters of
+# its panels, and its release subareas, west to east. The first group is the first four subareas by
 # recruitment potential; the two others are split by the outcome that comes
 # first, M1 or M6.
 GROUPS = [
@@ -142,16 +145,17 @@ def plot(curves_path: Path, out_path: Path) -> None:
 
     fig, axes = plt.subplots(2, 4, figsize=FIGSIZE, sharex=True, sharey=True,
                              constrained_layout=True)
-    panels = iter(zip(axes.flat, "abcdefgh"))
+    panels = list(zip(axes.flat, "abcdefgh"))
     for heading, subareas in GROUPS:
-        for k, name in enumerate(subareas):
-            ax, letter = next(panels)
+        group, panels = panels[:len(subareas)], panels[len(subareas):]
+        for (ax, letter), name in zip(group, subareas):
             stack_by_date(ax, curves, name)
+            ax.set_box_aspect(PANEL_ASPECT)
             panel_letter(ax, f"({letter}) {name}")
-            if k == 0:
-                # The heading of the group starts at the left edge of its
-                # first panel and runs over the next ones.
-                ax.set_title(heading, loc="left")
+        # The heading of the group starts at the left edge of its first
+        # panel and runs over the next ones: "(a-d) ...".
+        group[0][0].set_title(f"({group[0][1]}-{group[-1][1]}) {heading}",
+                              loc="left")
     axes[0, 0].set_ylim(0, 100)
     for ax in axes[-1, :]:
         ax.set_xlabel("Spawning date")
