@@ -1,14 +1,17 @@
 """
-Figure 3: the outcome of the releases, by spawning date and per release
-subarea.
+Figure 3: the outcome of the releases by spawning date, one panel per
+release subarea.
 
-    (a)       the domain by spawning date: the share of each outcome,
-              stacked
-    (b)       one stacked bar per release subarea: the season mean of the
-              same shares
-    (c)-(f)   as (a), for the four subareas that hold most of the recruits
-              (88.3, 48.1, 48.2, 48.4), as shares of the releases of the
-              subarea
+Each panel stacks the share of each outcome among the releases of its
+subarea. The eight subareas are in three groups, each under a heading:
+
+    (a)-(d)   the four subareas with the highest recruitment potential,
+              west to east (88.3, 48.1, 48.2, 48.4): a window opens
+              between the retreat of the sea ice and its advance
+    (e), (f)  48.5 and 48.6S, where sea ice at spawning (M1) comes first
+              among the outcomes: too much sea ice
+    (g), (h)  48.3 and 48.6N, where almost every release meets no sea-ice
+              advance (M6): too little sea ice
 
 Every stack has the same order. From the bottom: the two classes of
 recruits (on-shelf/slope, then off-shelf/slope), whose top is recruitment
@@ -18,7 +21,8 @@ the top. The censored particles are drawn with M6.
 
 A share is the mean over the 32 spawning years of the rate of each cohort,
 over the 120 spawning dates that exist in every year (22 October to
-18 February). No date is marked.
+18 February). No date is marked. The share of M6 by spawning date depends
+on the closing date of the detection of the sea-ice advance (summary.py).
 
 The figure follows the AGU graphic requirements. The font is Arial with
 8 points as the base size; every other setting keeps matplotlib's default.
@@ -26,7 +30,7 @@ The two classes of recruits take the greys they have in Figure 2a; the
 other outcomes take the default colours, C0 to C5, in the order of the
 rules.
 
-Inputs:  data/outcome_curves.csv, data/outcome_composition.csv   (summary.py)
+Input:   data/outcome_curves.csv    (summary.py)
 Outputs: outcome_composition.pdf    for the submission (AGU takes no PNG)
          outcome_composition.png    the same figure at 500 dpi, for the
                                     manuscript draft
@@ -58,8 +62,8 @@ mpl.rcParams.update({
 })
 
 # The width of an AGU full page (190 mm), in inches. The height holds two
-# rows of panels and the legend under them.
-FIGSIZE = (190 / 25.4, 112 / 25.4)
+# rows of panels, their headings and the legend under them.
+FIGSIZE = (190 / 25.4, 104 / 25.4)
 
 # The layers of a stack, from the bottom: column of the tables, label of
 # the legend, colour. The recruits take the two greys of Figure 2a; the
@@ -75,11 +79,17 @@ LAYERS = [
     ("exited_domain", "Left the domain", "C5"),
 ]
 
-# Panel (b): the release subareas, west to east.
-SUBAREAS = ["88.3", "48.1", "48.2", "48.3", "48.4", "48.5", "48.6N", "48.6S"]
-
-# Panels (c) to (f): the subareas of the 2 x 2 block, west to east.
-BLOCK = ["88.3", "48.1", "48.2", "48.4"]
+# The groups of panels, in the order of the panels (two rows of four): the
+# heading written over the first panel of the group, and its release
+# subareas, west to east. The first group is the first four subareas by
+# recruitment potential; the two others are split by the outcome that comes
+# first, M1 or M6.
+GROUPS = [
+    ("A window between sea-ice retreat and advance",
+     ["88.3", "48.1", "48.2", "48.4"]),
+    ("Too much sea ice: late retreat, early advance", ["48.5", "48.6S"]),
+    ("Too little sea ice: no advance", ["48.3", "48.6N"]),
+]
 
 # Resolution of the PNG, in dots per inch. AGU takes 300 to 600 for a raster.
 PNG_DPI = 500
@@ -124,53 +134,33 @@ def stack_by_date(ax, curves, name: str) -> None:
 # Plot
 # ---------------------------------------------------------------------------
 
-def plot(curves_path: Path, composition_path: Path, out_path: Path) -> None:
+def plot(curves_path: Path, out_path: Path) -> None:
     curves = pd.read_csv(curves_path)
     if not np.array_equal(curves["spawning_day"].to_numpy(),
                           np.arange(N_COMMON_DAYS)):
         raise ValueError(f"{curves_path}: unexpected spawning days")
-    composition = pd.read_csv(composition_path, dtype={"subarea": str})
-    composition = composition.set_index("subarea")
 
-    fig, axes = plt.subplots(2, 3, figsize=FIGSIZE, sharey=True,
+    fig, axes = plt.subplots(2, 4, figsize=FIGSIZE, sharex=True, sharey=True,
                              constrained_layout=True)
-    ax_a, ax_b = axes[0, 0], axes[1, 0]
-    block = [axes[0, 1], axes[0, 2], axes[1, 1], axes[1, 2]]
-
-    # ------------------------------------------------------------------
-    # (a) the domain by spawning date
-    # ------------------------------------------------------------------
-    stack_by_date(ax_a, curves, "domain")
-    ax_a.set_ylim(0, 100)
-    ax_a.set_xlabel("Spawning date")
-    ax_a.set_ylabel("Share of releases (%)")
-    panel_letter(ax_a, "(a)")
-
-    # ------------------------------------------------------------------
-    # (b) season means, one bar per release subarea
-    # ------------------------------------------------------------------
-    bottom = np.zeros(len(SUBAREAS))
-    for column, _, colour in LAYERS:
-        share = composition.loc[SUBAREAS, f"{column}_pct"].to_numpy()
-        ax_b.bar(np.arange(len(SUBAREAS)), share, bottom=bottom, color=colour)
-        bottom += share
-    ax_b.set_xticks(np.arange(len(SUBAREAS)))
-    ax_b.set_xticklabels(SUBAREAS, rotation=90)
-    ax_b.set_xlabel("Release subarea")
-    ax_b.set_ylabel("Share of releases (%)")
-    panel_letter(ax_b, "(b)")
-
-    # ------------------------------------------------------------------
-    # (c) to (f) the four subareas of the block, by spawning date
-    # ------------------------------------------------------------------
-    for ax, name, letter in zip(block, BLOCK, "cdef"):
-        stack_by_date(ax, curves, name)
+    panels = iter(zip(axes.flat, "abcdefgh"))
+    for heading, subareas in GROUPS:
+        for k, name in enumerate(subareas):
+            ax, letter = next(panels)
+            stack_by_date(ax, curves, name)
+            panel_letter(ax, f"({letter}) {name}")
+            if k == 0:
+                # The heading of the group starts at the left edge of its
+                # first panel and runs over the next ones.
+                ax.set_title(heading, loc="left")
+    axes[0, 0].set_ylim(0, 100)
+    for ax in axes[-1, :]:
         ax.set_xlabel("Spawning date")
-        panel_letter(ax, f"({letter}) {name}")
+    for ax in axes[:, 0]:
+        ax.set_ylabel("Share of releases (%)")
 
-    # One legend for the six panels, under them, from the top of a stack
+    # One legend for the eight panels, under them, from the top of a stack
     # to its bottom.
-    handles, labels = ax_a.get_legend_handles_labels()
+    handles, labels = axes[0, 0].get_legend_handles_labels()
     fig.legend(handles[::-1], labels[::-1], loc="outside lower center",
                ncols=len(LAYERS))
 
@@ -188,12 +178,10 @@ def main() -> None:
     here = Path(__file__).resolve().parent
     ap = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     ap.add_argument("--curves", default=str(here / "data" / "outcome_curves.csv"))
-    ap.add_argument("--composition",
-                    default=str(here / "data" / "outcome_composition.csv"))
     ap.add_argument("--out", default=str(here / "outcome_composition"),
                     help="path of the figure, without .pdf or .png")
     args = ap.parse_args()
-    plot(Path(args.curves), Path(args.composition), Path(args.out))
+    plot(Path(args.curves), Path(args.out))
 
 
 if __name__ == "__main__":

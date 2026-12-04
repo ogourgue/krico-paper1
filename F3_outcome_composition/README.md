@@ -1,12 +1,12 @@
 # F3 — Outcome composition
 
-Figure 3: the outcome of the releases, by spawning date and per release subarea.
+Figure 3: the outcome of the releases by spawning date, one panel per release subarea. Each panel stacks the share of each outcome among the releases of its subarea. The eight subareas are in three groups, each under a heading:
 
-- **(a) The domain by spawning date.** The share of each outcome, stacked.
-- **(b) The release subareas.** One stacked bar per subarea: the season mean of the same shares.
-- **(c) to (f) Four subareas by spawning date.** As (a), for the subareas that hold most of the recruits: 88.3, 48.1, 48.2 and 48.4, as shares of the releases of the subarea.
+- **(a) to (d) A window between sea-ice retreat and advance.** 88.3, 48.1, 48.2 and 48.4, west to east: the four subareas with the highest recruitment potential.
+- **(e) and (f) Too much sea ice: late retreat, early advance.** 48.5 and 48.6S, where sea ice at spawning (M1) comes first among the outcomes.
+- **(g) and (h) Too little sea ice: no advance.** 48.3 and 48.6N, where almost every release meets no sea-ice advance (M6).
 
-The folder makes the figure and the numbers the text quotes with it: the share of each outcome by spawning date, its season mean per subarea, and the shares before, inside and after the window of each subarea.
+The folder makes the figure and the numbers the text quotes with it: the share of each outcome by spawning date, its season mean per subarea and for the domain, and the shares before, inside and after the window of each subarea.
 
 ## What is computed
 
@@ -32,6 +32,7 @@ The folder makes the figure and the numbers the text quotes with it: the share o
 | Season mean | Mean of the curve over the 120 spawning dates that exist in every year (22 October to 18 February) |
 | Recruits | The two classes of recruits together: recruitment potential |
 | M6 and censored | The two outcomes with no sea-ice advance, together. The figure draws them as one |
+| Domain | Every release: the sum over the subareas. It is in the tables, not in the figure |
 | Window | The run of consecutive dates around the peak of the curve of the recruits on which that curve is at or above 90% of the peak |
 | Before, inside, after | The spawning dates before the window, of the window and after it. The share of an outcome over one of them is the mean of its curve over those dates |
 
@@ -49,7 +50,7 @@ The order of the rules does not change who recruits: a recruit meets none of the
 | `data/outcome_curves.csv` | The curves, one row per spawning date: the nine outcomes, the recruits, and M6 with the censored, for each subarea and the domain |
 | `data/outcome_composition.csv` | The season means of the same, one row per subarea and for the domain |
 | `data/window_composition.csv` | Per subarea and for the domain, one row per period (before, inside, after the window): its dates and the share of each outcome over them |
-| `plot.py` | Draws the figure from `data/outcome_curves.csv` and `data/outcome_composition.csv` |
+| `plot.py` | Draws the figure from `data/outcome_curves.csv` |
 | `outcome_composition.pdf` | Figure 3 for the submission (AGU takes no PNG) |
 | `outcome_composition.png` | The same figure at 500 dpi, for the manuscript draft |
 
@@ -64,7 +65,7 @@ No script reads a file of another figure or analysis folder, and none imports co
 | `$KRICO_POST/recruitment/data_v3.0_glorys12/YYYY_MM_DD.nc` | `aggregate.py` | The 3,848 cohort files of dataset v3.0.0 (pass 1), in a clone of krico-post-production |
 | `../ccamlr-data/CCAMLR_ASD_EPSG4326.shp` | `aggregate.py` | Bundled in the repository |
 | `data/outcome_counts.nc` | `summary.py` | `aggregate.py` |
-| `data/outcome_curves.csv`, `data/outcome_composition.csv` | `plot.py` | `summary.py` |
+| `data/outcome_curves.csv` | `plot.py` | `summary.py` |
 
 `aggregate.py` reads three variables of each cohort file (`outcome`, `release_lon`, `release_lat`) and checks the file when it reads it: the dataset version and the sea-ice source, the release and spawning dates, and that the outcome codes are the nine above, in this order.
 
@@ -72,11 +73,14 @@ Python packages: `numpy`, `pandas`, `xarray`, `netCDF4`, `matplotlib`; `aggregat
 
 ## Design of the figure
 
-- **Size and type:** the full-page width of AGU, 190 mm, with two rows of three panels and one legend under them. Arial with 8 points as the base size; every other setting keeps matplotlib's default.
+- **Size and type:** the full-page width of AGU, 190 mm, with two rows of four panels and one legend under them. Arial with 8 points as the base size; every other setting keeps matplotlib's default.
+- **No panel for the domain.** The share of each outcome in the domain depends on how the releases are spread between the subareas: 48.3 and 48.6N hold a third of the releases and most of the M6 of the domain, whatever the spawning date. The domain is in the tables.
+- **Three groups.** The first is the first four subareas of the ranking by recruitment potential. The four others are split by the outcome that comes first in their season mean: M1 in 48.5 and 48.6S, M6 in 48.3 and 48.6N. Inside a group the subareas run from west to east.
+- **A heading over each group,** from the left edge of its first panel. The figures of the paper carry no title; these headings are the exception, because the grouping is what the figure says.
 - **One order for every stack.** From the bottom: the two classes of recruits, on-shelf/slope then off-shelf/slope, whose top is recruitment potential; then M6, M5, M4, M3 and M1; and the particles that left the domain at the top. Read from the top, the rules come in the order in which they are applied.
 - **Colours.** The two classes of recruits take the greys they have in Figure 2a. The other outcomes take matplotlib's default colours in the order of the rules: `C0` for M1 to `C4` for M6, and `C5` for the particles that left the domain.
 - **The censored particles are drawn with M6.**
-- **The letter of each panel stands on a white patch,** because the corner of every panel is filled with colour. Panels (c) to (f) carry the code of their subarea after the letter.
+- **The letter of each panel stands on a white patch,** because the corner of every panel is filled with colour, and is followed by the code of the subarea.
 - **No date is marked.**
 
 ## Run
@@ -98,4 +102,4 @@ python summary.py
 python plot.py
 ```
 
-`python aggregate.py --limit 3` reads the first three cohorts only, as a test; give it another `--out`, or it replaces `data/outcome_counts.nc`.
+`aggregate.py` took about one minute with eight processes (`--jobs 8`) on a MacBook Pro with an M2 Max and 32 GB. `python aggregate.py --limit 3` reads the first three cohorts only, as a test; give it another `--out`, or it replaces `data/outcome_counts.nc`.
