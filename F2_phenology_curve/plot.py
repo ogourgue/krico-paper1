@@ -71,7 +71,8 @@ SUBAREAS = ["88.3", "48.1", "48.2", "48.3", "48.4", "48.5", "48.6N", "48.6S"]
 # under the middle of the label, and the side of the curve it sits on. They
 # are chosen by eye, where the curve is flat and no other curve is near.
 # 48.3 lies on the axis under 48.6N and 48.6S: its label is lifted by two
-# lines of text and a grey hairline leads to the curve.
+# lines of text and a hairline in its colour leads to the curve, drawn under
+# the curves.
 LABELS = {
     "88.3": dict(day=80, side="above"),
     "48.1": dict(day=75, side="below"),
@@ -183,7 +184,7 @@ def plot(curves_path: Path, out_path: Path) -> None:
         if lift:
             ax_b.plot([where["day"]] * 2,
                       [curve[where["day"]], y - 0.5 * line],
-                      color="0.6", linewidth=0.5)
+                      color=f"C{k}", linewidth=0.5, zorder=1.5)
 
     # No creation date in the PDF: two runs then write the same file, and
     # git shows a change only when the figure changes.
