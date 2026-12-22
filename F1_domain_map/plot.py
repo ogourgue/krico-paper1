@@ -48,9 +48,10 @@ to the sea floor at the bottom. Neither is to scale.
     the sea floor before it hatches) is in gray, on the sea floor: no release
     can meet it, because the sea floor of the assumed spawning zone is deeper
     than the hatching depth.
-  - The recruits, furcilia IV to VI under sea ice, in the two places that
-    make the two classes: where the sea floor is deeper than 2000 m
-    (off-shelf/slope) and where it is shallower (on-shelf/slope).
+  - The larvae that no rule removes, furcilia IV to VI under sea ice: they
+    are ready for winter, which is not simulated. They are drawn in the two
+    places that make the two classes: where the sea floor is deeper than
+    2000 m (off-shelf/slope) and where it is shallower (on-shelf/slope).
 
 The figure follows the AGU graphic requirements: it is the full-page width of
 AGU (190 mm) and as high as the two panels need; Arial with 8 points as the
@@ -177,7 +178,7 @@ SPLIT_LAT_486 = -60.0
 N_DIVIDER_POINTS = 200
 
 # Sea-ice edges: 15% concentration, matching the threshold used for per-particle
-# sea-ice advance detection in the recruitment classification. Drawn at the
+# sea-ice advance detection in the classification. Drawn at the
 # shared line weight (axes.linewidth) and at alpha 0.7, so four contours sit
 # lightly behind the geographic scaffolding.
 #
@@ -235,7 +236,8 @@ DATA_TRANSFORM = ccrs.PlateCarree()
 # back up.
 DESCENT_ASCENT_DAYS = 24
 
-# Depth of the sea floor that separates the two classes of recruits, in
+# Depth of the sea floor that separates the two classes of larvae ready for
+# winter, in
 # meters.
 SHELF_SLOPE_MAX = 2000
 
@@ -271,11 +273,11 @@ RULE_NAMES = {
 PATH_WIDTH = 1.5
 
 # Depth of the sea surface, of the names of the stages, of the drifting
-# larvae and of the two rows of labels below them.
+# larvae and of the row of labels below them.
 SURFACE = 30
 NAMES = 57
 LANE = 80
-ROWS = (101, 113.5)
+ROW = 101
 
 # Sea ice: x-range of the summer slab (left) and of the winter slab (right),
 # and how far a slab reaches above and below the sea surface.
@@ -296,8 +298,8 @@ ADULT = ({"w": 110}, (164, 64))
 NAUPLIUS = ({"h": 24}, (246, 172))
 CALYPTOPIS = ({"w": 40}, (300, LANE))
 FURCILIA_EARLY = ({"w": 48}, (412, LANE))
-RECRUIT_OFF = ({"w": 62}, (566, LANE))
-RECRUIT_ON = ({"w": 62}, (672, LANE))
+READY_OFF = ({"w": 62}, (566, LANE))
+READY_ON = ({"w": 62}, (672, LANE))
 EMBRYO_WIDTH = 7
 EMBRYOS = ((140, 104), (140, 158), (186, 214))
 
@@ -758,7 +760,7 @@ def draw_life_cycle(ax) -> None:
             linewidth=frame_width, zorder=0.5)
 
     # The sea floor at 2000 m, and the line that separates the two classes
-    # of recruits above it.
+    # of larvae ready for winter above it.
     edge_x, edge_y = SHELF_SLOPE_EDGE
     ax.plot([edge_x, edge_x], [NAMES + 10, edge_y], color="0.7",
             linestyle=":", linewidth=frame_width)
@@ -779,8 +781,8 @@ def draw_life_cycle(ax) -> None:
     # The simulation: the larvae and their drift.
     draw(place(pictograms.calyptopis(), CALYPTOPIS), SIMULATED)
     draw(place(pictograms.furcilia(pleopods=2), FURCILIA_EARLY), SIMULATED)
-    for recruit in (RECRUIT_OFF, RECRUIT_ON):
-        draw(place(pictograms.furcilia(pleopods=5), recruit), SIMULATED)
+    for ready in (READY_OFF, READY_ON):
+        draw(place(pictograms.furcilia(pleopods=5), ready), SIMULATED)
     for x_start, x_end in DRIFT:
         draw(drift_arrow(x_start, x_end, LANE), SIMULATED)
 
@@ -801,11 +803,9 @@ def draw_life_cycle(ax) -> None:
     text(193, 154, f"{DESCENT_ASCENT_DAYS} days", NOT_SIMULATED)
     text(CALYPTOPIS[1][0], NAMES, "Calyptopis I-III")
     text(FURCILIA_EARLY[1][0], NAMES, "Furcilia I-III")
-    text(edge_x, NAMES, "Furcilia IV-VI")
-    for (_, (x, _)), name in ((RECRUIT_OFF, "off-shelf/slope"),
-                              (RECRUIT_ON, "on-shelf/slope")):
-        text(x, ROWS[0], "Recruit")
-        text(x, ROWS[1], name)
+    text(edge_x, NAMES, "Furcilia IV-VI, ready for winter")
+    text(READY_OFF[1][0], ROW, "off-shelf/slope")
+    text(READY_ON[1][0], ROW, "on-shelf/slope")
     text(8, 254, "Assumed spawning zone", ha="left")
     text(8, 266.5, "(1000-2000 m)", ha="left")
     text(width - 8, 254, "Shelf and slope", ha="right")

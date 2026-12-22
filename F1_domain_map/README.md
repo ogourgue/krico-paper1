@@ -14,7 +14,7 @@ Figure 1, in two panels:
 - **Sea-ice edges:** the 15% contour of the mean monthly sea-ice concentration, for February and September, each for 1979-2015 and 2016-2025. The recent period ends in 2025, the last simulated spawning year.
 - **Projection:** South Polar Stereographic, central longitude 37.5°W.
 
-The continental shelf is shown for geographic context. It is not the on-shelf/slope class of recruits: that class takes a sea floor shallower than 2000 m, which inside the subareas is the shelf and the spawning zone of this figure together.
+The continental shelf is shown for geographic context. It is not the on-shelf/slope class of the larvae ready for winter: that class takes a sea floor shallower than 2000 m, which inside the subareas is the shelf and the spawning zone of this figure together.
 
 The sea-ice edges are context for the low sea-ice extent since 2016, not analysis: nothing in this folder derives a number from them.
 
@@ -41,7 +41,7 @@ A diagram, not a data figure: it is drawn from shapes and reads no data. Time ru
 | M5 | On the drift, under the edge of the winter sea ice | Sea ice before furcilia IV | Sea ice advances over a larva younger than furcilia IV |
 | M6 | On the drift, short of the winter sea ice | No sea-ice advance | Sea ice never advances over the larva |
 
-- **The recruits** are the furcilia IV to VI under the winter sea ice. They are drawn in two places, which are the two classes: where the sea floor is deeper than 2000 m (off-shelf/slope) and where it is shallower (on-shelf/slope). A dotted line rises from the sea floor at 2000 m between the two.
+- **The larvae that no rule removes** are the furcilia IV to VI under the winter sea ice, labelled "ready for winter": the winter under sea ice is not simulated. They are drawn in two places, which are the two classes: where the sea floor is deeper than 2000 m (off-shelf/slope) and where it is shallower (on-shelf/slope). A dotted line rises from the sea floor at 2000 m between the two.
 
 The diagram gives no threshold of a rule: they are in the text.
 
