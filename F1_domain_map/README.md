@@ -1,8 +1,11 @@
 # F1 — Domain map
 
-Figure 1: the computational domain, the assumed spawning zone and the continental shelf, the CCAMLR subareas the results are reported for, and the mean sea-ice edge in February and September for two periods.
+Figure 1, in two panels:
 
-## Content of the figure
+- **(a) the map:** the computational domain, the assumed spawning zone and the continental shelf, the CCAMLR subareas the results are reported for, and the mean sea-ice edge in February and September for two periods.
+- **(b) the diagram:** the first months of a krill larva, from spawning to the advance of sea ice, and where each rule of the classification acts.
+
+## Content of the map, panel (a)
 
 - **Computational domain:** 115°W to 40°E, 78°S to 40°S.
 - **Assumed spawning zone:** sea floor between 1000 and 2000 m, inside the subareas.
@@ -19,9 +22,33 @@ The sea-ice edges are context for the low sea-ice extent since 2016, not analysi
 - February is the ice minimum and September the maximum. September is also the northernmost the ice reaches all year, so it shows whether winter ice arrives at all in 48.3 and 48.6N, which is what the overwintering-habitat rule (M6) depends on.
 - Each mean concentration field is computed on the native NSIDC grid, and the 15% contour is taken from that mean (it is not the median of yearly contours). The threshold is the one that detects the sea-ice advance of each particle.
 
+## Content of the diagram, panel (b)
+
+A diagram, not a data figure: it is drawn from shapes and reads no data. Time runs from left to right, from spawning in summer to the advance of sea ice, and depth from the sea surface at the top to the sea floor at the bottom. Neither is to scale.
+
+- **Sea ice,** at both ends of the surface: it retreats before spawning (left) and advances at the end (right).
+- **Sea floor:** the assumed spawning zone (1000-2000 m) under the spawning adult, the shelf and slope (shallower than 2000 m) under the winter sea ice. Between the two the water is too deep for the sea floor to show.
+- **In gray and dashed, what is not simulated:** the adult spawns near the surface, the embryo sinks and hatches at depth, and the nauplius swims back up. This takes 24 days.
+- **In black, what is simulated:** the larva drifts with the currents from its first feeding stage (calyptopis I), through the calyptopis and furcilia stages, until sea ice advances over it.
+- **A cross marks where a rule of the classification acts,** with the code of the rule and a few words beside it:
+
+| Rule | On the diagram | Where it acts |
+|---|---|---|
+| M1 | sea ice | At spawning |
+| M2 | sea floor, in gray and in brackets | Where the embryo hatches. No release can meet it: the sea floor of the assumed spawning zone is deeper than the hatching depth |
+| M3 | cold water | During the descent of the embryo and the ascent of the nauplius |
+| M4 | starvation | During the calyptopis stages |
+| M6 | no sea-ice advance | Short of the winter sea ice: it never advances over the larva |
+| M5 | before furcilia IV | Under the edge of the winter sea ice: it advances over a larva younger than furcilia IV |
+
+- **The recruits** are the furcilia IV to VI under the winter sea ice. They are drawn in two places, which are the two classes: where the sea floor is deeper than 2000 m (off-shelf/slope) and where it is shallower (on-shelf/slope). A dotted line rises from the sea floor at 2000 m between the two.
+
+The diagram gives no threshold of a rule: they are in the text.
+
 ## Design
 
-- **Size and type:** the full-page width of AGU, 190 mm, and as high as the map needs (92.5 mm). Arial with 8 points as the base size; every other setting keeps matplotlib's default.
+- **Size and type:** the full-page width of AGU, 190 mm, and as high as the two panels need (169 mm): the map keeps the size it has alone on a figure (92.5 mm with its margins), and the diagram below it is as wide as the map and 0.4 times as high as wide. Arial with 8 points as the base size; every other setting keeps matplotlib's default.
+- **Panel letters:** "(a)" and "(b)" as plain text in the upper left corner of each panel.
 - **Bathymetry zones:** assumed spawning zone in `C0` (blue), continental shelf in `C1` (orange), both at 50% opacity.
 - **Boundaries,** all in light gray (`"0.7"`), told apart by their line style:
   - solid: outlines of the CCAMLR subareas;
@@ -37,6 +64,14 @@ The sea-ice edges are context for the low sea-ice extent since 2016, not analysi
 
 Gray is kept for geography, colour for data, black for the coastline.
 
+In the diagram:
+
+- **Black and gray:** black for the simulated drift, the larvae on it and their names; gray (`"0.6"`) and a dashed path for what is not simulated. The sea floor takes the gray of the land of the map, and the sea ice a lighter gray with a black outline.
+- **The rules:** each cross and its label take the colour of the outcome in Figures 3 and 4 (M1 `C0`, M3 `C1`, M4 `C2`, M5 `C3`, M6 `C4`). These are also colours of the map, where they stand for other things: the two panels do not share a colour code.
+- **Lines:** 1.5 points for the paths and the crosses, the width of the frame for the sea surface, the outline of the sea ice and the dotted line.
+- **Legend:** the two kinds of path and the cross, at the bottom of the panel, where the water is empty.
+- **Pictograms:** the adult, the embryo, the nauplius, the calyptopis and the furcilia are stylised shapes built in `pictograms.py`, not anatomical drawings, and not to scale with each other. They are not taken from another source.
+
 ## Files
 
 | File | Role |
@@ -45,7 +80,8 @@ Gray is kept for geography, colour for data, black for the coastline.
 | `sic_provenance.txt` | DOI, source URL, access date and the sha256 of each downloaded file |
 | `aggregate.py` | Masks the GLORYS12 bathymetry to the subareas and computes the four mean sea-ice concentration fields; writes `data/aggregated.nc` (about one minute) |
 | `data/aggregated.nc` | The masked bathymetry and the four mean fields, each on its own grid |
-| `plot.py` | Draws the figure from `data/aggregated.nc` and the CCAMLR shapefile |
+| `plot.py` | Draws the figure: the map from `data/aggregated.nc` and the CCAMLR shapefile, the diagram from the shapes of `pictograms.py` |
+| `pictograms.py` | The shapes of the diagram: adult krill, embryo, nauplius, calyptopis and furcilia |
 | `domain_map.pdf` | Figure 1 for the submission (AGU takes no PNG) |
 | `domain_map.png` | The same figure at 500 dpi, for the manuscript draft |
 

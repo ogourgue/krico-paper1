@@ -1,7 +1,9 @@
 """
-F1 plot: domain map.
+F1 plot: the domain map and the first months of a krill larva.
 
-Method figure showing:
+Method figure in two panels, the map above the diagram.
+
+Panel (a), the map:
   - the computational domain extent (dashed gray boundary),
   - the assumed spawning zone (bathymetry 1000-2000 m, blue fill),
   - the continental shelf (<1000 m, orange fill),
@@ -26,9 +28,31 @@ The edges are observed, independent of the GLORYS12 sea ice that the
 classification uses. They are context for the low sea-ice extent since 2016,
 not analysis.
 
+Panel (b), the diagram: what happens to a krill larva between spawning and
+its first winter, and where each rule of the classification acts. It is drawn
+from shapes and reads no data. Time runs from left to right, from spawning in
+summer to the advance of sea ice, and depth from the sea surface at the top
+to the sea floor at the bottom. Neither is to scale.
+
+  - Gray and dashed: the 24 days between spawning and the first feeding
+    stage (calyptopis I), which are not simulated. The embryo sinks and
+    hatches at depth, and the nauplius swims back up.
+  - Black: the simulated drift with the currents, from calyptopis I to the
+    advance of sea ice.
+  - A cross in the colour of its outcome in Figures 3 and 4: where a rule
+    acts. M1 at spawning, M3 during the descent and the ascent, M4 during the
+    calyptopis stages, M6 when sea ice never advances over the larva, M5 when
+    it advances over a larva younger than furcilia IV. M2 (the embryo reaches
+    the sea floor before it hatches) is in gray and in brackets: no release
+    can meet it, because the sea floor of the assumed spawning zone is deeper
+    than the hatching depth.
+  - The recruits, furcilia IV to VI under sea ice, in the two places that
+    make the two classes: where the sea floor is deeper than 2000 m
+    (off-shelf/slope) and where it is shallower (on-shelf/slope).
+
 The figure follows the AGU graphic requirements: it is the full-page width of
-AGU (190 mm) and as high as the map needs; Arial with 8 points as the base
-size; matplotlib's default colours and rcParams otherwise. South Polar
+AGU (190 mm) and as high as the two panels need; Arial with 8 points as the
+base size; matplotlib's default colours and rcParams otherwise. South Polar
 Stereographic projection, light-gray boundaries ("0.7"), axis spines pushed
 above land and coastlines.
 
@@ -36,6 +60,7 @@ Inputs:  data/aggregated.nc                       (aggregate.py)
          ../ccamlr-data/CCAMLR_ASD_EPSG4326.shp   (bundled in the repository)
          Natural Earth land and coastline, 50 m   (fetched by cartopy on
                                                    first use)
+         pictograms.py                            (the shapes of panel (b))
 Outputs: domain_map.pdf    for the submission (AGU takes no PNG)
          domain_map.png    the same figure at 500 dpi, for the manuscript
                            draft
@@ -57,8 +82,14 @@ import matplotlib.pyplot as plt
 import numpy as np
 import xarray as xr
 from matplotlib.lines import Line2D
-from shapely.geometry import LineString, box
+from matplotlib.patches import PathPatch
+from matplotlib.path import Path as MplPath
+from shapely import affinity
+from shapely.geometry import LineString, Polygon, box
+from shapely.geometry.polygon import orient
 from shapely.ops import unary_union
+
+import pictograms
 
 
 # ---------------------------------------------------------------------------
@@ -71,13 +102,27 @@ mpl.rcParams.update({
 })
 
 # AGU full-page width, 190 mm, in inches. AGU's full page allows up to 230 mm
-# of height; the map needs less, and the figure is as high as the map.
+# of height; the two panels need less, and the figure is as high as they need.
 FIGSIZE_WIDTH = 190 / 25.4
 # Height over width of the map: the projected bounding box of the domain
 # (115°W to 40°E, 78°S to 40°S, South Polar Stereographic, central longitude
 # -37.5°), computed from the boundary of the domain: 5.66 / 11.63 × 10^6 m.
 MAP_ASPECT = 0.487
-FIGSIZE_HEIGHT = FIGSIZE_WIDTH * MAP_ASPECT
+# Margin around the panels, as a share of the width of the figure on the
+# sides and of the height of the map with its margins above and below. Twice
+# the margin separates the two panels.
+MARGIN = 0.02
+MAP_HEIGHT = FIGSIZE_WIDTH * MAP_ASPECT
+MARGIN_X = MARGIN * FIGSIZE_WIDTH
+MARGIN_Y = MARGIN * MAP_HEIGHT
+PANEL_WIDTH = FIGSIZE_WIDTH - 2 * MARGIN_X
+# Height over width of the diagram.
+DIAGRAM_ASPECT = 0.4
+DIAGRAM_HEIGHT = PANEL_WIDTH * DIAGRAM_ASPECT
+FIGSIZE_HEIGHT = MAP_HEIGHT + 2 * MARGIN_Y + DIAGRAM_HEIGHT
+
+# Distance of a panel letter from the corner of its panel, in points.
+LETTER_MARGIN = 4
 
 # Resolution of the PNG, in dots per inch. AGU takes 300 to 600 for a raster.
 PNG_DPI = 500
@@ -172,6 +217,105 @@ SIC_ZORDER = 1.5
 # Map projection, and the coordinate system of the data drawn on it.
 PROJECTION = ccrs.SouthPolarStereo(central_longitude=-37.5)
 DATA_TRANSFORM = ccrs.PlateCarree()
+
+
+# ---------------------------------------------------------------------------
+# Configuration of the diagram, panel (b)
+# ---------------------------------------------------------------------------
+#
+# Lengths are in hundredths of an inch, with the origin at the top left of
+# the panel and y pointing down. The panel is 718 wide and 287 high.
+
+# Time between spawning and the first calyptopis stage, in days, which is not
+# simulated: the embryo sinks and hatches at depth, and the nauplius swims
+# back up.
+DESCENT_ASCENT_DAYS = 24
+
+# Depth of the sea floor that separates the two classes of recruits, in
+# meters.
+SHELF_SLOPE_MAX = 2000
+
+# Black for what is simulated, gray for what is not. The sea floor takes the
+# gray of the land of the map.
+SIMULATED = "black"
+NOT_SIMULATED = "0.6"
+SEA_ICE_COLOR = "0.93"
+SEA_FLOOR_COLOR = "0.85"
+
+# The rules, each in the colour of its outcome in Figures 3 and 4. No release
+# can meet M2: it is in the gray of what is not simulated.
+RULE_COLORS = {
+    "M1": "C0",
+    "M2": NOT_SIMULATED,
+    "M3": "C1",
+    "M4": "C2",
+    "M5": "C3",
+    "M6": "C4",
+}
+
+# Width of the paths and of the crosses, in points. The sea surface, the
+# outline of the sea ice and the dotted line take axes.linewidth.
+PATH_WIDTH = 1.5
+# Size of the cross that marks where a rule acts, in points.
+CROSS_SIZE = 5
+
+# Depth of the sea surface, of the names of the stages, of the drifting
+# larvae and of the two rows of labels below them.
+SURFACE = 30
+NAMES = 57
+LANE = 80
+ROWS = (101, 113.5)
+
+# Sea ice: x-range of the summer slab (left) and of the winter slab (right),
+# and how far a slab reaches above and below the sea surface.
+ICE_SUMMER = (-12, 100)
+ICE_WINTER = (492, 730)
+ICE_ABOVE, ICE_BELOW = 12, 13
+
+# Sea floor: under the spawning adult, the assumed spawning zone; under the
+# winter sea ice, the shelf and slope. Both run off the bottom of the panel.
+# Between the two the water is too deep for the sea floor to show.
+SPAWNING_ZONE = [(-5, 198), (60, 216), (140, 240), (215, 260), (275, 278), (320, 294)]
+SHELF_SLOPE = [(540, 300), (582, 256), (618, 220), (654, 190), (690, 172), (726, 164)]
+# The point of the sea floor at SHELF_SLOPE_MAX: a point of SHELF_SLOPE.
+SHELF_SLOPE_EDGE = (618, 220)
+
+# Stages: width (or height) and centre.
+ADULT = ({"w": 110}, (164, 64))
+NAUPLIUS = ({"h": 24}, (246, 172))
+CALYPTOPIS = ({"w": 40}, (300, LANE))
+FURCILIA_EARLY = ({"w": 48}, (412, LANE))
+RECRUIT_OFF = ({"w": 62}, (566, LANE))
+RECRUIT_ON = ({"w": 62}, (672, LANE))
+EMBRYO_WIDTH = 7
+EMBRYOS = ((140, 104), (140, 158), (186, 214))
+
+# Path of the embryo and of the nauplius, in four pieces that leave room for
+# the pictograms, and the arrowheads on it (x, y, direction in degrees).
+PATH = (
+    [(140, 111), (140, 151)],
+    [(140, 165), (142, 188), (158, 208), (178, 214)],
+    [(194, 214), (222, 210), (241, 197), (246, 188)],
+    [(246, 156), (247, 122), (258, 100), (274, 88)],
+)
+PATH_HEADS = ((140, 142, 90), (246.3, 150, -90))
+
+# Drift: x-range of the two arrows, between the larvae.
+DRIFT = ((328, 384), (444, 520))
+HEAD_WIDTH = 7
+HEAD_LENGTH = 9
+
+# Where the rules act (x, y): M1 at spawning, M3 on the descent and on the
+# ascent, M2 on the sea floor, M4 during the calyptopis stages, M6 short of
+# the winter sea ice and M5 under its edge.
+CROSSES = {
+    "M1": [(140, 124)],
+    "M2": [],
+    "M3": [(140.6, 177), (246.6, 133)],
+    "M4": [(352, LANE)],
+    "M6": [(474, LANE)],
+    "M5": [(498, LANE)],
+}
 
 
 REPO_ROOT = Path(__file__).resolve().parent.parent
@@ -443,6 +587,216 @@ def add_ccamlr_labels(ax, ccamlr: gpd.GeoDataFrame) -> None:
             place(row.geometry, code)
 
 
+def panel_letter(ax, letter: str) -> None:
+    """
+    The letter of a panel, as plain text in its upper left corner. The
+    corner of both panels is empty, so the letter needs no patch behind it.
+    """
+    ax.annotate(letter, xy=(0, 1), xycoords="axes fraction",
+                xytext=(LETTER_MARGIN, -LETTER_MARGIN),
+                textcoords="offset points", ha="left", va="top", zorder=10)
+
+
+# ---------------------------------------------------------------------------
+# Helpers of the diagram, panel (b)
+# ---------------------------------------------------------------------------
+
+def fit(geom, w=None, h=None):
+    """Scale geom to width w or height h (to the smaller scale if both)."""
+    x0, y0, x1, y1 = geom.bounds
+    s = min(
+        w / (x1 - x0) if w else np.inf,
+        h / (y1 - y0) if h else np.inf,
+    )
+    return affinity.scale(geom, s, s, origin=(x0, y0))
+
+
+def put(geom, cx, cy):
+    """Move geom so that its centre is at (cx, cy)."""
+    x0, y0, x1, y1 = geom.bounds
+    return affinity.translate(geom, cx - (x0 + x1) / 2, cy - (y0 + y1) / 2)
+
+
+def place(pictogram, spec):
+    """Scale and move a pictogram: spec is (size, centre)."""
+    size, centre = spec
+    return put(fit(pictogram, **size), *centre)
+
+
+def drift_arrow(x_start, x_end, y):
+    """Horizontal arrow at depth y, pointing right, as wide as the paths."""
+    half = PATH_WIDTH / 72 * 100 / 2
+    x_base = x_end - HEAD_LENGTH
+    shaft = Polygon([
+        (x_start, y - half),
+        (x_base + 1, y - half),
+        (x_base + 1, y + half),
+        (x_start, y + half),
+    ])
+    head = Polygon([
+        (x_end, y),
+        (x_base, y - HEAD_WIDTH / 2),
+        (x_base, y + HEAD_WIDTH / 2),
+    ])
+    return unary_union([shaft, head])
+
+
+def arrowhead(x, y, angle, size=5):
+    """Small arrowhead at (x, y), pointing in the direction `angle`."""
+    tri = Polygon([(size, 0), (-0.5 * size, -0.6 * size), (-0.5 * size, 0.6 * size)])
+    return affinity.translate(affinity.rotate(tri, angle, origin=(0, 0)), x, y)
+
+
+def sea_ice(x0, x1, seed):
+    """Slab of sea ice between x0 and x1, floating at the surface, with a
+    slightly uneven outline."""
+    rng = np.random.default_rng(seed)
+    xs = np.linspace(x0, x1, 9)
+    top = [(x, SURFACE - ICE_ABOVE + rng.uniform(-1.5, 1.5)) for x in xs]
+    bottom = [(x, SURFACE + ICE_BELOW + rng.uniform(-2, 2)) for x in xs[::-1]]
+    return pictograms.blob(top + bottom)
+
+
+def sea_floor(profile, height):
+    """Sea floor below a profile, down to well under the panel."""
+    curve = [tuple(p) for p in pictograms.open_curve(profile)]
+    floor = height + 40
+    return Polygon([(curve[0][0], floor), *curve, (curve[-1][0], floor)])
+
+
+def to_patch(geom, **kwargs):
+    """Patch of a polygon or multipolygon, holes included."""
+    polygons = [geom] if geom.geom_type == "Polygon" else list(geom.geoms)
+    vertices, codes = [], []
+    for polygon in polygons:
+        # Exterior and holes wound in opposite directions, so that the holes
+        # are left empty.
+        polygon = orient(polygon, 1.0)
+        for ring in [polygon.exterior, *polygon.interiors]:
+            xy = np.asarray(ring.coords)
+            vertices.append(xy)
+            codes.append(
+                [MplPath.MOVETO]
+                + [MplPath.LINETO] * (len(xy) - 2)
+                + [MplPath.CLOSEPOLY]
+            )
+    return PathPatch(
+        MplPath(np.vstack(vertices), np.concatenate(codes)), **kwargs
+    )
+
+
+# ---------------------------------------------------------------------------
+# Panel (b): the diagram
+# ---------------------------------------------------------------------------
+
+def draw_life_cycle(ax) -> None:
+    """Draw the first months of a krill larva and the rules where they act."""
+    width, height = 100 * PANEL_WIDTH, 100 * DIAGRAM_HEIGHT
+    ax.set_xlim(0, width)
+    ax.set_ylim(height, 0)
+    ax.set_xticks([])
+    ax.set_yticks([])
+    for spine in ax.spines.values():
+        spine.set_zorder(5)
+    frame_width = mpl.rcParams["axes.linewidth"]
+
+    def draw(geom, color, **kwargs):
+        ax.add_patch(to_patch(geom, facecolor=color,
+                              **{"edgecolor": "none", **kwargs}))
+
+    def text(x, y, s, color=SIMULATED, ha="center"):
+        ax.text(x, y, s, color=color, ha=ha, va="center")
+
+    # Sea floor, sea ice and the sea surface between the two slabs.
+    for profile in (SPAWNING_ZONE, SHELF_SLOPE):
+        draw(sea_floor(profile, height), SEA_FLOOR_COLOR)
+    for x_range, seed in ((ICE_SUMMER, 3), (ICE_WINTER, 5)):
+        draw(sea_ice(*x_range, seed=seed), SEA_ICE_COLOR,
+             edgecolor=SIMULATED, linewidth=frame_width)
+    xs = np.linspace(ICE_SUMMER[1], ICE_WINTER[0], 200)
+    waves = 2 * np.pi * 7 * (xs - xs[0]) / (xs[-1] - xs[0])
+    ax.plot(xs, SURFACE + 1.6 * np.sin(waves), color=SIMULATED,
+            linewidth=frame_width, zorder=0.5)
+
+    # The sea floor at 2000 m, and the line that separates the two classes
+    # of recruits above it.
+    edge_x, edge_y = SHELF_SLOPE_EDGE
+    ax.plot([edge_x, edge_x], [NAMES + 10, edge_y], color="0.7",
+            linestyle=":", linewidth=frame_width)
+
+    # Before the simulation: adult, embryos, nauplius and their path.
+    draw(place(pictograms.krill(), ADULT), NOT_SIMULATED)
+    draw(place(pictograms.nauplius(), NAUPLIUS), NOT_SIMULATED)
+    for centre in EMBRYOS:
+        draw(place(pictograms.embryo(), ({"w": EMBRYO_WIDTH}, centre)),
+             NOT_SIMULATED)
+    for piece in PATH:
+        curve = pictograms.open_curve(piece)
+        ax.plot(curve[:, 0], curve[:, 1], color=NOT_SIMULATED,
+                linewidth=PATH_WIDTH, dashes=(3, 2.5), solid_capstyle="butt")
+    for x, y, angle in PATH_HEADS:
+        draw(arrowhead(x, y, angle), NOT_SIMULATED)
+
+    # The simulation: the larvae and their drift.
+    draw(place(pictograms.calyptopis(), CALYPTOPIS), SIMULATED)
+    draw(place(pictograms.furcilia(pleopods=2), FURCILIA_EARLY), SIMULATED)
+    for recruit in (RECRUIT_OFF, RECRUIT_ON):
+        draw(place(pictograms.furcilia(pleopods=5), recruit), SIMULATED)
+    for x_start, x_end in DRIFT:
+        draw(drift_arrow(x_start, x_end, LANE), SIMULATED)
+
+    # The rules, where they act.
+    for rule, points in CROSSES.items():
+        for x, y in points:
+            ax.plot(x, y, marker="x", markersize=CROSS_SIZE,
+                    markeredgewidth=PATH_WIDTH, color=RULE_COLORS[rule],
+                    zorder=3)
+
+    # Labels.
+    text(44, SURFACE, "Sea ice retreats")
+    text(611, SURFACE, "Sea ice advances")
+    text(131, 104, "Spawning", NOT_SIMULATED, ha="right")
+    text(131, 124, "M1 sea ice", RULE_COLORS["M1"], ha="right")
+    text(131, 158, "Embryo", NOT_SIMULATED, ha="right")
+    text(264, 172, "Nauplius", NOT_SIMULATED, ha="left")
+    text(193, 128, f"{DESCENT_ASCENT_DAYS} days", NOT_SIMULATED)
+    text(193, 155, "M3 cold water", RULE_COLORS["M3"])
+    text(186, 230, "(M2 sea floor)", RULE_COLORS["M2"])
+    text(CALYPTOPIS[1][0], NAMES, "Calyptopis I-III")
+    text(FURCILIA_EARLY[1][0], NAMES, "Furcilia I-III")
+    text(edge_x, NAMES, "Furcilia IV-VI")
+    text(CROSSES["M4"][0][0], ROWS[0], "M4 starvation", RULE_COLORS["M4"])
+    text(DRIFT[1][1], ROWS[0], "M6 no sea-ice advance", RULE_COLORS["M6"],
+         ha="right")
+    text(DRIFT[1][1], ROWS[1], "M5 before furcilia IV", RULE_COLORS["M5"],
+         ha="right")
+    for (_, (x, _)), name in ((RECRUIT_OFF, "off-shelf/slope"),
+                              (RECRUIT_ON, "on-shelf/slope")):
+        text(x, ROWS[0], "Recruit")
+        text(x, ROWS[1], name)
+    text(8, 256, "Assumed spawning zone", ha="left")
+    text(8, 268.5, "(1000-2000 m)", ha="left")
+    text(width - 8, 256, "Shelf and slope", ha="right")
+    text(width - 8, 268.5, f"(<{SHELF_SLOPE_MAX} m)", ha="right")
+    text(edge_x - 5, edge_y - 8, f"{SHELF_SLOPE_MAX} m", ha="right")
+
+    # Legend: the two parts of the path, and the cross of the rules.
+    ax.legend(
+        handles=[
+            Line2D([], [], color=NOT_SIMULATED, linewidth=PATH_WIDTH,
+                   dashes=(3, 2.5), label="Not simulated"),
+            Line2D([], [], color=SIMULATED, linewidth=PATH_WIDTH,
+                   label="Simulated drift with the currents"),
+            Line2D([], [], color=SIMULATED, linestyle="none", marker="x",
+                   markersize=CROSS_SIZE, markeredgewidth=PATH_WIDTH,
+                   label="Where a rule of the classification acts"),
+        ],
+        loc="lower center",
+        alignment="left",
+        framealpha=1.0,
+    )
+
+
 # ---------------------------------------------------------------------------
 # Plot
 # ---------------------------------------------------------------------------
@@ -462,9 +816,27 @@ def plot(aggregated_path: Path, out_path: Path) -> None:
     # ------------------------------------------------------------------
     # Figure
     # ------------------------------------------------------------------
+    # The map keeps the size and the margins it has alone on a figure; the
+    # diagram takes the same width below it.
     fig = plt.figure(figsize=(FIGSIZE_WIDTH, FIGSIZE_HEIGHT))
-    fig.subplots_adjust(left=0.02, right=0.98, top=0.98, bottom=0.02)
-    ax = fig.add_subplot(1, 1, 1, projection=PROJECTION)
+    map_height = MAP_HEIGHT - 2 * MARGIN_Y
+    ax = fig.add_axes(
+        [
+            MARGIN_X / FIGSIZE_WIDTH,
+            1 - (MARGIN_Y + map_height) / FIGSIZE_HEIGHT,
+            PANEL_WIDTH / FIGSIZE_WIDTH,
+            map_height / FIGSIZE_HEIGHT,
+        ],
+        projection=PROJECTION,
+    )
+    ax_diagram = fig.add_axes(
+        [
+            MARGIN_X / FIGSIZE_WIDTH,
+            MARGIN_Y / FIGSIZE_HEIGHT,
+            PANEL_WIDTH / FIGSIZE_WIDTH,
+            DIAGRAM_HEIGHT / FIGSIZE_HEIGHT,
+        ]
+    )
     setup_polar_axes(ax)
 
     # Bathymetry zones at zorder=1 (below boundaries and land).
@@ -552,6 +924,13 @@ def plot(aggregated_path: Path, out_path: Path) -> None:
     # Re-add the earlier legends (matplotlib keeps only the most recent).
     ax.add_artist(legend_zones)
     ax.add_artist(legend_sic)
+    panel_letter(ax, "(a)")
+
+    # ------------------------------------------------------------------
+    # Panel (b)
+    # ------------------------------------------------------------------
+    draw_life_cycle(ax_diagram)
+    panel_letter(ax_diagram, "(b)")
 
     # No creation date in the PDF: two runs then write the same file, and
     # git shows a change only when the figure changes.
