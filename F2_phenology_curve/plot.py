@@ -1,10 +1,13 @@
 """
-Figure 2: recruitment potential by spawning date.
+Figure 2: winter readiness by spawning date.
 
-    (a)  the domain: the two classes of recruits stacked (on-shelf/slope
-         below, off-shelf/slope above), and above them the curve of the
-         same classification without transport, in which every larva is
-         held in its release cell
+Winter readiness is the share of the simulated larvae that are ready for
+winter: those that no rule of the classification removes.
+
+    (a)  the domain: the two classes of larvae ready for winter stacked
+         (on-shelf/slope below, off-shelf/slope above), and above them the
+         curve of the same classification without transport, in which
+         every larva is held in its release cell
     (b)  one curve per release subarea, both classes, as a share of the
          releases of the subarea
 
@@ -16,7 +19,7 @@ advance.
 
 The curve without transport compares with the top of the stack (both
 classes): a held larva stays over the sea floor of its release cell, so
-its recruits are all on-shelf/slope by construction.
+the held larvae ready for winter are all on-shelf/slope by construction.
 
 The figure follows the AGU graphic requirements. The font is Arial with
 8 points as the base size; every other setting keeps matplotlib's default.
@@ -59,8 +62,8 @@ mpl.rcParams.update({
 FIGSIZE = (95 / 25.4, 141 / 25.4)
 PANEL_ASPECT = 3 / 4        # height over width
 
-# Panel (a): two greys for the two classes of recruits; both curves in
-# black, dashed without transport.
+# Panel (a): two greys for the two classes of larvae ready for winter; both
+# curves in black, dashed without transport.
 COLOR_ON = "0.55"
 COLOR_OFF = "0.85"
 

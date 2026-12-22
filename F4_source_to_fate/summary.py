@@ -7,16 +7,17 @@ Definitions:
     fate position   the position of a particle on the day its outcome is
                     decided, and fate subarea the subarea of that position.
                     The day differs between the outcomes: the sea-ice
-                    advance for the recruits and M5; the day the run of
-                    days under sea ice becomes too long for M4; the last
-                    day with a position for M6, the censored particles and
-                    those that left the domain; the release for M1 and M3
+                    advance for the larvae ready for winter and M5; the
+                    day the run of days under sea ice becomes too long for
+                    M4; the last day with a position for M6, the censored
+                    particles and those that left the domain; the release
+                    for M1 and M3
     season mean     of a number of particles over a number of releases:
                     the mean over the 32 spawning years of the rate of
                     each cohort, then the mean over the 120 spawning dates
                     that exist in every year (22 October to 18 February)
-    recruits        the two classes of recruits together (recruitment
-                    potential)
+    recruits        the two classes of larvae ready for winter together:
+                    their share of the releases is winter readiness
 
 For each outcome and each pair of a release subarea and a fate subarea,
 two season means:
@@ -33,8 +34,8 @@ The first does not depend on how the releases are spread between the
 subareas; the second does, and it can be summed along both dimensions.
 
 The nine outcomes of the dataset are kept apart. Two sums are added: the
-recruits, and M6 with the censored particles, which the figures draw as
-one outcome.
+larvae ready for winter (`recruits`), and M6 with the censored particles,
+which the figures draw as one outcome.
 
 Three tables are written:
 

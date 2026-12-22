@@ -14,7 +14,7 @@ and the fate position is the one stored with it (final_lon, final_lat):
 the position of the particle on the day its outcome is decided. That day
 differs between the outcomes:
 
-    recruits (both classes), M5    the day of the sea-ice advance
+    ready for winter, M5           the day of the sea-ice advance
     M4                             the day the run of days under sea ice
                                    becomes too long
     M6, censored, exited_domain    the last day with a position
@@ -24,12 +24,16 @@ Nothing is classified here: the script reads five variables of each file
 (outcome, release_lon, release_lat, final_lon, final_lat) and counts. A
 fate position outside every subarea is counted in "outside".
 
+A particle of the first two outcomes is a larva ready for winter: no rule
+removes it. The winter under sea ice is not simulated, so it is not a
+recruit; the two names keep the word of the dataset.
+
 The nine outcomes, in the order of their codes:
 
-    recruit_on_shelf_slope      recruit, found over the shelf or slope (sea
-                                floor shallower than 2000 m) at its sea-ice
-                                advance
-    recruit_off_shelf_slope     recruit, found beyond it
+    recruit_on_shelf_slope      ready for winter, found over the shelf or
+                                slope (sea floor shallower than 2000 m) at
+                                its sea-ice advance
+    recruit_off_shelf_slope     ready for winter, found beyond it
     M1_spawning_under_ice       compact sea ice at spawning
     M3_cold_sensitivity         water too cold for the embryo
     M4_calyptopis_starvation    calyptopis too long under sea ice

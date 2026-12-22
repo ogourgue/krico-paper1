@@ -1,13 +1,18 @@
 """
-Figure 2, summary: recruitment potential by spawning date, with and without
+Figure 2, summary: winter readiness by spawning date, with and without
 transport, for the domain and per release subarea, from
 data/recruit_counts.nc.
 
+Winter readiness is the share of the simulated larvae that are ready for
+winter: those that no rule of the classification removes. The winter under
+sea ice is not simulated, so it is not recruitment. The names of files,
+variables and columns keep the word `recruit` of the dataset.
+
 Definitions:
 
-    curve        recruits as a share of the subarea's own releases, per
-                 spawning date: the mean over the 32 spawning years of the
-                 rate of each cohort
+    curve        winter readiness: the larvae ready for winter as a share
+                 of the subarea's own releases, per spawning date: the mean
+                 over the 32 spawning years of the rate of each cohort
     season mean  mean of the curve over the 120 spawning dates that exist
                  in every year (22 October to 18 February)
     peak         largest value of the curve over those dates, and its date
@@ -17,11 +22,11 @@ Definitions:
 The domain is the sum over the release subareas, with the particles
 released outside every subarea.
 
-With transport there are two readings of recruitment: the on-shelf/slope
-class alone, and both classes. Without transport (every larva held in its
-release cell) the recruits are not split in classes: a held larva stays
-over the sea floor of its release cell. The run without transport compares
-with both classes.
+With transport there are two readings of winter readiness: the
+on-shelf/slope class alone, and both classes. Without transport (every
+larva held in its release cell) the larvae ready for winter are not split
+in classes: a held larva stays over the sea floor of its release cell. The
+run without transport compares with both classes.
 
 Three tables are written, in % unless the name of the column says
 otherwise:
@@ -32,11 +37,12 @@ otherwise:
     data/subarea_summary.csv    with transport, one row per subarea and for
                                 the domain: season mean, peak and window of
                                 the two readings; the off-shelf/slope share
-                                of the recruits (from the two season means);
-                                the contribution of the subarea to the
-                                domain season mean (its recruits over the
-                                releases of the whole domain), which sums
-                                to the domain value
+                                of the larvae ready for winter (from the
+                                two season means); the contribution of the
+                                subarea to the domain season mean (its
+                                larvae ready for winter over the releases
+                                of the whole domain), which sums to the
+                                domain value
     data/transport_effect.csv   one row per subarea and for the domain:
                                 season mean, peak and window with transport
                                 (both classes) and without; the effect of
@@ -44,9 +50,9 @@ otherwise:
                                 on the season mean, and its smallest and
                                 largest value over the spawning dates; and
                                 the exchange behind it, as season means in
-                                % of the releases: particles that recruit
-                                in both runs, only without transport, only
-                                with transport
+                                % of the releases: particles ready for
+                                winter in both runs, only without
+                                transport, only with transport
 
 The peak dates are raw and the 90% of the window is a convention. Both
 depend on the closing date of the detection of the sea-ice advance, which

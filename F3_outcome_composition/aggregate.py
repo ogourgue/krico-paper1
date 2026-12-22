@@ -11,12 +11,16 @@ The outcome is the one stored in the cohort file (pass 1, with transport).
 Nothing is classified here: the script reads three variables of each file
 (outcome, release_lon, release_lat) and counts.
 
+A particle of the first two outcomes is a larva ready for winter: no rule
+removes it. The winter under sea ice is not simulated, so it is not a
+recruit; the two names keep the word of the dataset.
+
 The nine outcomes, in the order of their codes:
 
-    recruit_on_shelf_slope      recruit, found over the shelf or slope (sea
-                                floor shallower than 2000 m) at its sea-ice
-                                advance
-    recruit_off_shelf_slope     recruit, found beyond it
+    recruit_on_shelf_slope      ready for winter, found over the shelf or
+                                slope (sea floor shallower than 2000 m) at
+                                its sea-ice advance
+    recruit_off_shelf_slope     ready for winter, found beyond it
     M1_spawning_under_ice       compact sea ice at spawning
     M3_cold_sensitivity         water too cold for the embryo
     M4_calyptopis_starvation    calyptopis too long under sea ice

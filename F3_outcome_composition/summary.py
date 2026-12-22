@@ -9,11 +9,11 @@ Definitions:
                   spawning years of the rate of each cohort
     season mean   mean of the curve over the 120 spawning dates that exist
                   in every year (22 October to 18 February)
-    recruits      the two classes of recruits together (recruitment
-                  potential)
+    recruits      the two classes of larvae ready for winter together:
+                  their share of the releases is winter readiness
     window        the run of consecutive dates around the peak of the curve
-                  of the recruits on which that curve is at or above 90% of
-                  the peak
+                  of winter readiness on which that curve is at or above
+                  90% of the peak
     before,       the spawning dates before the window, of the window and
     inside,       after it; the share of an outcome over one of them is the
     after         mean of its curve over those dates
@@ -22,9 +22,10 @@ The domain is the sum over the release subareas, with the particles
 released outside every subarea.
 
 The nine outcomes of the dataset are kept apart in the tables. Two sums
-are added: the recruits, and M6 with the censored particles, which the
-figure draws as one outcome (a censored particle met no sea-ice advance
-while it was tracked either; its sea ice was rising at the end).
+are added: the larvae ready for winter (`recruits`), and M6 with the
+censored particles, which the figure draws as one outcome (a censored
+particle met no sea-ice advance while it was tracked either; its sea ice
+was rising at the end).
 
 Three tables are written, in % of the releases:
 
@@ -169,7 +170,7 @@ def main() -> None:
             row[f"{column}_pct"] = float(np.nanmean(curve[column]))
         composition.append(row)
 
-        # Before, inside and after the window of the recruits.
+        # Before, inside and after the window of winter readiness.
         found = window(curve["recruits"])
         if found is None:
             continue

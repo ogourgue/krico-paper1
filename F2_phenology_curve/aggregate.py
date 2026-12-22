@@ -1,24 +1,30 @@
 """
-Figure 2, aggregation: the recruits by spawning date and release subarea,
-with and without transport, from dataset v3.0.0.
+Figure 2, aggregation: the larvae ready for winter by spawning date and
+release subarea, with and without transport, from dataset v3.0.0.
+
+A larva is ready for winter when no rule of the classification removes it.
+The winter under sea ice is not simulated, so it is not a recruit. The names
+of the variables keep the word `recruit` of the dataset.
 
 Every particle of every cohort is counted once, on its spawning date and
 in the subarea of its release position:
 
     releases                     particles released
-    recruits_on_shelf_slope      recruits with transport, found over the
-                                 shelf or slope at their sea-ice advance
-    recruits_off_shelf_slope     recruits with transport, found beyond it
-    recruits_without_transport   recruits among the same particles held in
-                                 their release cell
-    recruits_in_both             particles that recruit with transport and
-                                 without
+    recruits_on_shelf_slope      ready for winter with transport, found
+                                 over the shelf or slope at their sea-ice
+                                 advance
+    recruits_off_shelf_slope     ready for winter with transport, found
+                                 beyond it
+    recruits_without_transport   ready for winter among the same particles
+                                 held in their release cell
+    recruits_in_both             particles ready for winter with transport
+                                 and without
 
     all on (year, spawning_day, release_subarea)
 
 With transport, the outcome is the one stored in the cohort file (pass 1).
-A recruit has one of the first two outcome codes; the two codes are the
-two classes of recruits.
+A larva ready for winter has one of the first two outcome codes; the two
+codes are its two classes.
 
 Without transport, every particle is classified a second time as a larva
 held where it was released. It stays in its release cell for the 201 days
@@ -27,7 +33,8 @@ temperature of the model level that holds its release depth, both read
 from the release-cell files (pass 0). The diagnostics of the 24 days
 before release (M1, M3) are those of the cohort file: they are read at the
 release cell and do not depend on transport. A held larva stays over the
-sea floor of its release cell, so its recruits are not split in classes.
+sea floor of its release cell, so the held larvae ready for winter are not
+split in classes.
 
 No rule of the classification is written here. The outcome of the held
 larva is computed by the krico_recruitment package of krico-post-production

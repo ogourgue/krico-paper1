@@ -6,7 +6,7 @@ Each panel stacks the share of each outcome among the releases of its
 subarea. The eight subareas are in three groups, each under a heading that starts with the
 letters of its panels:
 
-    (a)-(d)   the four subareas with the highest recruitment potential,
+    (a)-(d)   the four subareas with the highest winter readiness,
               west to east (88.3, 48.1, 48.2, 48.4): a window opens
               between the retreat of the sea ice and its advance
     (e), (f)  48.5 and 48.6S, where sea ice at spawning (M1) comes first
@@ -15,10 +15,11 @@ letters of its panels:
               advance (M6): too little sea ice
 
 Every stack has the same order. From the bottom: the two classes of
-recruits (on-shelf/slope, then off-shelf/slope), whose top is recruitment
-potential; then the outcomes without recruitment in the reverse order of
-the rules (M6, M5, M4, M3, M1); and the particles that left the domain at
-the top. The censored particles are drawn with M6.
+larvae ready for winter (on-shelf/slope, then off-shelf/slope), whose top
+is winter readiness, the share of the simulated larvae that no rule
+removes; then the other outcomes in the reverse order of the rules (M6,
+M5, M4, M3, M1); and the particles that left the domain at the top. The
+censored particles are drawn with M6.
 
 A share is the mean over the 32 spawning years of the rate of each cohort,
 over the 120 spawning dates that exist in every year (22 October to
@@ -27,9 +28,9 @@ on the closing date of the detection of the sea-ice advance (summary.py).
 
 The figure follows the AGU graphic requirements. The font is Arial with
 8 points as the base size; every other setting keeps matplotlib's default.
-The two classes of recruits take the greys they have in Figure 2a; the
-other outcomes take the default colours, C0 to C5, in the order of the
-rules.
+The two classes of larvae ready for winter take the greys they have in
+Figure 2a; the other outcomes take the default colours, C0 to C5, in the
+order of the rules.
 
 Input:   data/outcome_curves.csv    (summary.py)
 Outputs: outcome_composition.pdf    for the submission (AGU takes no PNG)
@@ -69,8 +70,9 @@ FIGSIZE = (190 / 25.4, 94 / 25.4)
 PANEL_ASPECT = 3 / 4        # height over width
 
 # The layers of a stack, from the bottom: column of the tables, label of
-# the legend, colour. The recruits take the two greys of Figure 2a; the
-# other outcomes take C0 to C5 in the order of the rules, M1 first.
+# the legend, colour. The larvae ready for winter take the two greys of
+# Figure 2a; the other outcomes take C0 to C5 in the order of the rules, M1
+# first.
 LAYERS = [
     ("recruit_on_shelf_slope", "On-shelf/slope", "0.55"),
     ("recruit_off_shelf_slope", "Off-shelf/slope", "0.85"),
@@ -85,7 +87,7 @@ LAYERS = [
 # The groups of panels, in the order of the panels (two rows of four): the
 # heading written over the first panel of the group, after the letters of
 # its panels, and its release subareas, west to east. The first group is the first four subareas by
-# recruitment potential; the two others are split by the outcome that comes
+# winter readiness; the two others are split by the outcome that comes
 # first, M1 or M6.
 GROUPS = [
     ("A window between sea-ice retreat and advance",

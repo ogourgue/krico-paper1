@@ -6,9 +6,9 @@ Six matrices, one per outcome. A row is a release subarea and a column the
 fate subarea: the subarea of the fate position, the position of a particle
 on the day its outcome is decided.
 
-    (a)  the recruits, both classes together         day of the sea-ice
-    (b)  the on-shelf/slope recruits                  advance
-    (c)  the off-shelf/slope recruits
+    (a)  the larvae ready for winter, both classes   day of the sea-ice
+    (b)  those of the on-shelf/slope class            advance
+    (c)  those of the off-shelf/slope class
     (d)  M4    day the run of days under sea ice becomes too long
     (e)  M5    day of the sea-ice advance
     (f)  M6    last day with a position, with the censored particles
@@ -41,8 +41,8 @@ a different day for each outcome, and for each particle.
 
 The figure follows the AGU graphic requirements. The font is Arial with
 8 points as the base size; every other setting keeps matplotlib's default.
-The recruits are in grey; M4, M5 and M6 take the colours they have in
-Figure 3.
+The larvae ready for winter are in grey; M4, M5 and M6 take the colours
+they have in Figure 3.
 
 Input:   data/fate_matrix.csv    (summary.py)
 Outputs: source_to_fate.pdf    for the submission (AGU takes no PNG)
@@ -85,7 +85,7 @@ PANEL_ASPECT = 3 / 4        # height over width
 
 # The panels, in their order (two rows of three): outcome in the table,
 # label after the letter of the panel, full colour of a cell. M4, M5 and M6
-# take the colours of Figure 3; the recruits are in grey.
+# take the colours of Figure 3; the larvae ready for winter are in grey.
 PANELS = [
     ("recruits", "Ready for winter", "0.25"),
     ("recruit_on_shelf_slope", "On-shelf/slope", "0.25"),
@@ -103,7 +103,7 @@ OUTSIDE_LABEL = "Outside"
 
 # The shading, the same in the six panels: white at 0, the full colour of
 # the outcome at this value, in %, and above it. The largest value of the
-# recruits is 44%; one cell of M6 is above 50%.
+# larvae ready for winter is 44%; one cell of M6 is above 50%.
 FULL_COLOUR = 50
 
 # The number written in a cell: in white from this value, in %, where the
