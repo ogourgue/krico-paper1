@@ -138,7 +138,7 @@ def plot(curves_path: Path, out_path: Path) -> None:
 
     ax_a.set_ylim(0, 30)
     ax_a.set_yticks([0, 10, 20, 30])
-    ax_a.set_ylabel("Ready for winter (%)")
+    ax_a.set_ylabel("Winter readiness (%)")
     panel_letter(ax_a, "(a)")
     # Legend from top to bottom, as the curves are.
     handles, labels = ax_a.get_legend_handles_labels()
@@ -155,7 +155,7 @@ def plot(curves_path: Path, out_path: Path) -> None:
     ax_b.set_xticklabels(TICK_LABELS)
     ax_b.set_ylim(0, 90)
     ax_b.set_yticks([0, 20, 40, 60, 80])
-    ax_b.set_ylabel("Ready for winter (%)")
+    ax_b.set_ylabel("Winter readiness (%)")
     ax_b.set_xlabel("Spawning date")
     panel_letter(ax_b, "(b)")
 
