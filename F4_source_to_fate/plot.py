@@ -87,7 +87,7 @@ PANEL_ASPECT = 3 / 4        # height over width
 # label after the letter of the panel, full colour of a cell. M4, M5 and M6
 # take the colours of Figure 3; the recruits are in grey.
 PANELS = [
-    ("recruits", "Recruits", "0.25"),
+    ("recruits", "Ready for winter", "0.25"),
     ("recruit_on_shelf_slope", "On-shelf/slope", "0.25"),
     ("recruit_off_shelf_slope", "Off-shelf/slope", "0.25"),
     ("M4_calyptopis_starvation", "M4", "C2"),
