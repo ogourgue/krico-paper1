@@ -30,13 +30,13 @@ A diagram, not a data figure: it is drawn from shapes and reads no data. Time ru
 - **Sea floor:** the assumed spawning zone (1000-2000 m) under the spawning adult, the shelf and slope (shallower than 2000 m) under the winter sea ice. Between the two the water is too deep for the sea floor to show.
 - **In gray and dashed, what is not simulated:** the adult spawns near the surface, the embryo sinks and hatches at depth, and the nauplius swims back up. This takes 24 days.
 - **In black, what is simulated:** the larva drifts with the currents from its first feeding stage (calyptopis I), through the calyptopis and furcilia stages, until sea ice advances over it.
-- **The code of each rule of the classification is written where the rule acts,** in a box like those of the subareas of the map. The legend says in a few words what each rule removes:
+- **The code of each rule of the classification is written where the rule acts,** in a box like those of the subareas of the map, once per rule. The legend says in a few words what each rule removes:
 
 | Rule | Where its code is | In the legend | What it stands for |
 |---|---|---|---|
 | M1 | On the path, at spawning | Sea ice at spawning | Spawning under sea ice |
 | M2 | On the sea floor, in gray | Embryo on the sea floor | The embryo reaches the sea floor before it hatches. No release can meet it: the sea floor of the assumed spawning zone is deeper than the hatching depth |
-| M3 | On the descent of the embryo and on the ascent of the nauplius | Cold water | Cold water during either |
+| M3 | On the ascent of the nauplius | Cold water | Cold water during the descent of the embryo or the ascent of the nauplius |
 | M4 | On the drift, between calyptopis and furcilia | Starvation under sea ice | Starvation during the calyptopis stages |
 | M5 | On the drift, under the edge of the winter sea ice | Sea ice before furcilia IV | Sea ice advances over a larva younger than furcilia IV |
 | M6 | On the drift, short of the winter sea ice | No sea-ice advance | Sea ice never advances over the larva |

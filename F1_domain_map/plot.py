@@ -42,8 +42,8 @@ to the sea floor at the bottom. Neither is to scale.
   - The code of each rule in a box like those of the subareas of the map,
     where the rule acts, in the colour of its outcome in Figures 3 and 4. The
     legend says in a few words what each rule removes. M1
-    at spawning, M3 during the descent and the ascent, M4 during the
-    calyptopis stages, M6 when sea ice never advances over the larva, M5 when
+    at spawning, M3 on the ascent (it acts during the descent too), M4 during
+    the calyptopis stages, M6 when sea ice never advances over the larva, M5 when
     it advances over a larva younger than furcilia IV. M2 (the embryo reaches
     the sea floor before it hatches) is in gray, on the sea floor: no release
     can meet it, because the sea floor of the assumed spawning zone is deeper
@@ -320,14 +320,14 @@ DRIFT = ((328, 384), (444, 524))
 HEAD_WIDTH = 7
 HEAD_LENGTH = 9
 
-# Where the rules act (x, y), which is where their codes are written: M1 at
-# spawning, M3 on the descent and on the ascent, M2 on the sea floor, M4
-# during the calyptopis stages, M6 short of the winter sea ice and M5 under
-# its edge.
+# Where the code of each rule is written (x, y), once per rule: M1 at
+# spawning, M2 on the sea floor, M3 on the ascent (it acts on the descent
+# too), M4 during the calyptopis stages, M6 short of the winter sea ice and
+# M5 under its edge.
 RULES = {
     "M1": [(140, 125)],
     "M2": [(186, 242)],
-    "M3": [(140, 180), (246.5, 128)],
+    "M3": [(246.5, 128)],
     "M4": [(351, LANE)],
     "M6": [(468, LANE)],
     "M5": [(497, LANE)],
