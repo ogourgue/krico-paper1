@@ -40,7 +40,8 @@ to the sea floor at the bottom. Neither is to scale.
   - Black: the simulated drift with the currents, from calyptopis I to the
     advance of sea ice.
   - The code of each rule in a box like those of the subareas of the map,
-    where the rule acts, in the colour of its outcome in Figures 3 and 4. M1
+    where the rule acts, in the colour of its outcome in Figures 3 and 4. The
+    legend says in a few words what each rule removes. M1
     at spawning, M3 during the descent and the ascent, M4 during the
     calyptopis stages, M6 when sea ice never advances over the larva, M5 when
     it advances over a larva younger than furcilia IV. M2 (the embryo reaches
@@ -255,6 +256,15 @@ RULE_COLORS = {
     "M5": "C3",
     "M6": "C4",
 }
+# What each rule removes, in a few words, for the legend.
+RULE_NAMES = {
+    "M1": "Sea ice at spawning",
+    "M2": "Embryo on the sea floor",
+    "M3": "Cold water",
+    "M4": "Starvation under sea ice",
+    "M5": "Sea ice before furcilia IV",
+    "M6": "No sea-ice advance",
+}
 
 # Width of the paths, in points. The sea surface, the outlines of the sea ice
 # and of the sea floor and the dotted line take axes.linewidth.
@@ -276,8 +286,8 @@ ICE_ABOVE, ICE_BELOW = 12, 13
 # Sea floor: under the spawning adult, the assumed spawning zone; under the
 # winter sea ice, the shelf and slope. Both run off the bottom of the panel.
 # Between the two the water is too deep for the sea floor to show.
-SPAWNING_ZONE = [(-5, 190), (60, 207), (140, 229), (215, 250), (270, 270), (310, 292)]
-SHELF_SLOPE = [(540, 300), (582, 256), (618, 220), (654, 190), (690, 172), (726, 164)]
+SPAWNING_ZONE = [(-5, 190), (60, 207), (140, 229), (190, 246), (222, 266), (240, 292)]
+SHELF_SLOPE = [(562, 300), (592, 258), (618, 220), (654, 190), (690, 172), (726, 164)]
 # The point of the sea floor at SHELF_SLOPE_MAX: a point of SHELF_SLOPE.
 SHELF_SLOPE_EDGE = (618, 220)
 
@@ -303,7 +313,7 @@ PATH_HEADS = ((140, 144, 90), (246.3, 150, -90))
 
 # Centre of the legend, at the bottom of the panel, where the water is too
 # deep for the sea floor to show.
-LEGEND_X = 428
+LEGEND_X = 403
 
 # Drift: x-range of the two arrows, between the larvae.
 DRIFT = ((328, 384), (444, 524))
@@ -691,13 +701,21 @@ def to_patch(geom, **kwargs):
     )
 
 
-class RuleBoxHandler(HandlerBase):
-    """Legend handle of the rules: the letter M in the box of a rule, with
+class RuleKey:
+    """Legend entry of a rule."""
+
+    def __init__(self, rule: str):
+        self.rule = rule
+
+
+class RuleKeyHandler(HandlerBase):
+    """Legend handle of a rule: its code in its box, as on the diagram, with
     less padding, so that the box fits in a line of the legend."""
 
     def create_artists(self, legend, orig_handle, xdescent, ydescent, width,
                        height, fontsize, trans):
-        return [Text(width / 2 - xdescent, height / 2 - ydescent, "M",
+        return [Text(width / 2 - xdescent, height / 2 - ydescent,
+                     orig_handle.rule, color=RULE_COLORS[orig_handle.rule],
                      ha="center", va="center_baseline", fontsize=fontsize,
                      bbox={**make_label_bbox(), "boxstyle": "round,pad=0.15"},
                      transform=trans)]
@@ -794,17 +812,20 @@ def draw_life_cycle(ax) -> None:
     text(width - 8, 266.5, f"(<{SHELF_SLOPE_MAX} m)", ha="right")
     text(edge_x - 5, edge_y - 8, f"{SHELF_SLOPE_MAX} m", ha="right")
 
-    # Legend: the two parts of the path, and the box of a rule.
-    rule_box = mpatches.Patch(label="Rule of the classification, where it acts")
+    # Legend, in two columns: the two parts of the path, then the rules. The
+    # lines are a little further apart than by default, to keep the boxes of
+    # the rules apart.
     ax.legend(
-        handles=[
+        [
             Line2D([], [], color=NOT_SIMULATED, linewidth=PATH_WIDTH,
-                   dashes=(3, 2.5), label="Not simulated"),
-            Line2D([], [], color=SIMULATED, linewidth=PATH_WIDTH,
-                   label="Simulated drift with the currents"),
-            rule_box,
+                   dashes=(3, 2.5)),
+            Line2D([], [], color=SIMULATED, linewidth=PATH_WIDTH),
+            *[RuleKey(rule) for rule in RULE_NAMES],
         ],
-        handler_map={rule_box: RuleBoxHandler()},
+        ["Not simulated", "Simulated drift", *RULE_NAMES.values()],
+        handler_map={RuleKey: RuleKeyHandler()},
+        ncols=2,
+        labelspacing=0.65,
         loc="lower center",
         bbox_to_anchor=(LEGEND_X / width, 0),
         alignment="left",
