@@ -30,20 +30,20 @@ A diagram, not a data figure: it is drawn from shapes and reads no data. Time ru
 - **Sea floor:** the assumed spawning zone (1000-2000 m) under the spawning adult, the shelf and slope (shallower than 2000 m) under the winter sea ice. Between the two the water is too deep for the sea floor to show.
 - **In gray and dashed, what is not simulated:** the adult spawns near the surface, the embryo sinks and hatches at depth, and the nauplius swims back up. This takes 24 days.
 - **In black, what is simulated:** the larva drifts with the currents from its first feeding stage (calyptopis I), through the calyptopis and furcilia stages, until sea ice advances over it.
-- **A cross marks where a rule of the classification acts,** with the code of the rule and a few words beside it:
+- **The code of each rule of the classification is written where the rule acts,** in a box like those of the subareas of the map:
 
-| Rule | On the diagram | Where it acts |
+| Rule | Where its code is | What it stands for |
 |---|---|---|
-| M1 | sea ice | At spawning |
-| M2 | sea floor, in gray and in brackets | Where the embryo hatches. No release can meet it: the sea floor of the assumed spawning zone is deeper than the hatching depth |
-| M3 | cold water | During the descent of the embryo and the ascent of the nauplius |
-| M4 | starvation | During the calyptopis stages |
-| M6 | no sea-ice advance | Short of the winter sea ice: it never advances over the larva |
-| M5 | before furcilia IV | Under the edge of the winter sea ice: it advances over a larva younger than furcilia IV |
+| M1 | On the path, at spawning | Sea ice at spawning |
+| M3 | On the descent of the embryo and on the ascent of the nauplius | Cold water during either |
+| M2 | On the sea floor, in gray | The embryo reaches the sea floor before it hatches. No release can meet it: the sea floor of the assumed spawning zone is deeper than the hatching depth |
+| M4 | On the drift, between calyptopis and furcilia | Starvation during the calyptopis stages |
+| M6 | On the drift, short of the winter sea ice | Sea ice never advances over the larva |
+| M5 | On the drift, under the edge of the winter sea ice | Sea ice advances over a larva younger than furcilia IV |
 
 - **The recruits** are the furcilia IV to VI under the winter sea ice. They are drawn in two places, which are the two classes: where the sea floor is deeper than 2000 m (off-shelf/slope) and where it is shallower (on-shelf/slope). A dotted line rises from the sea floor at 2000 m between the two.
 
-The diagram gives no threshold of a rule: they are in the text.
+The diagram gives the codes alone, with no name and no threshold of a rule: they are in the caption and the text.
 
 ## Design
 
@@ -66,10 +66,10 @@ Gray is kept for geography, colour for data, black for the coastline.
 
 In the diagram:
 
-- **Black and gray:** black for the simulated drift, the larvae on it and their names; gray (`"0.6"`) and a dashed path for what is not simulated. The sea floor takes the gray of the land of the map, and the sea ice a lighter gray with a black outline.
-- **The rules:** each cross and its label take the colour of the outcome in Figures 3 and 4 (M1 `C0`, M3 `C1`, M4 `C2`, M5 `C3`, M6 `C4`). These are also colours of the map, where they stand for other things: the two panels do not share a colour code.
-- **Lines:** 1.5 points for the paths and the crosses, the width of the frame for the sea surface, the outline of the sea ice and the dotted line.
-- **Legend:** the two kinds of path and the cross, at the bottom of the panel, where the water is empty.
+- **Black and gray:** black for the simulated drift, the larvae on it and their names; gray (`"0.6"`) and a dashed path for what is not simulated. The sea floor takes the gray of the land of the map, and the sea ice a lighter gray. The sea surface, the sea ice and the sea floor have the same black outline.
+- **The rules:** each code is in the box of the subarea labels of the map, opaque here so that the path does not show through, and takes the colour of the outcome in Figures 3 and 4 (M1 `C0`, M3 `C1`, M4 `C2`, M5 `C3`, M6 `C4`). These are also colours of the map, where they stand for other things: the two panels do not share a colour code.
+- **Lines:** 1.5 points for the paths, the width of the frame for the sea surface, the outlines of the sea ice and of the sea floor and the dotted line.
+- **Legend:** the two kinds of path and the box of a rule, at the bottom of the panel, where the water is too deep for the sea floor to show.
 - **Pictograms:** the adult, the embryo, the nauplius, the calyptopis and the furcilia are stylised shapes built in `pictograms.py`, not anatomical drawings, and not to scale with each other. They are not taken from another source.
 
 ## Files

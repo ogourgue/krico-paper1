@@ -39,11 +39,12 @@ to the sea floor at the bottom. Neither is to scale.
     hatches at depth, and the nauplius swims back up.
   - Black: the simulated drift with the currents, from calyptopis I to the
     advance of sea ice.
-  - A cross in the colour of its outcome in Figures 3 and 4: where a rule
-    acts. M1 at spawning, M3 during the descent and the ascent, M4 during the
+  - The code of each rule in a box like those of the subareas of the map,
+    where the rule acts, in the colour of its outcome in Figures 3 and 4. M1
+    at spawning, M3 during the descent and the ascent, M4 during the
     calyptopis stages, M6 when sea ice never advances over the larva, M5 when
     it advances over a larva younger than furcilia IV. M2 (the embryo reaches
-    the sea floor before it hatches) is in gray and in brackets: no release
+    the sea floor before it hatches) is in gray, on the sea floor: no release
     can meet it, because the sea floor of the assumed spawning zone is deeper
     than the hatching depth.
   - The recruits, furcilia IV to VI under sea ice, in the two places that
@@ -81,9 +82,11 @@ import matplotlib.patches as mpatches
 import matplotlib.pyplot as plt
 import numpy as np
 import xarray as xr
+from matplotlib.legend_handler import HandlerBase
 from matplotlib.lines import Line2D
 from matplotlib.patches import PathPatch
 from matplotlib.path import Path as MplPath
+from matplotlib.text import Text
 from shapely import affinity
 from shapely.geometry import LineString, Polygon, box
 from shapely.geometry.polygon import orient
@@ -253,11 +256,9 @@ RULE_COLORS = {
     "M6": "C4",
 }
 
-# Width of the paths and of the crosses, in points. The sea surface, the
-# outline of the sea ice and the dotted line take axes.linewidth.
+# Width of the paths, in points. The sea surface, the outlines of the sea ice
+# and of the sea floor and the dotted line take axes.linewidth.
 PATH_WIDTH = 1.5
-# Size of the cross that marks where a rule acts, in points.
-CROSS_SIZE = 5
 
 # Depth of the sea surface, of the names of the stages, of the drifting
 # larvae and of the two rows of labels below them.
@@ -275,7 +276,7 @@ ICE_ABOVE, ICE_BELOW = 12, 13
 # Sea floor: under the spawning adult, the assumed spawning zone; under the
 # winter sea ice, the shelf and slope. Both run off the bottom of the panel.
 # Between the two the water is too deep for the sea floor to show.
-SPAWNING_ZONE = [(-5, 198), (60, 216), (140, 240), (215, 260), (275, 278), (320, 294)]
+SPAWNING_ZONE = [(-5, 190), (60, 207), (140, 229), (215, 250), (270, 270), (310, 292)]
 SHELF_SLOPE = [(540, 300), (582, 256), (618, 220), (654, 190), (690, 172), (726, 164)]
 # The point of the sea floor at SHELF_SLOPE_MAX: a point of SHELF_SLOPE.
 SHELF_SLOPE_EDGE = (618, 220)
@@ -298,23 +299,28 @@ PATH = (
     [(194, 214), (222, 210), (241, 197), (246, 188)],
     [(246, 156), (247, 122), (258, 100), (274, 88)],
 )
-PATH_HEADS = ((140, 142, 90), (246.3, 150, -90))
+PATH_HEADS = ((140, 144, 90), (246.3, 150, -90))
+
+# Centre of the legend, at the bottom of the panel, where the water is too
+# deep for the sea floor to show.
+LEGEND_X = 428
 
 # Drift: x-range of the two arrows, between the larvae.
-DRIFT = ((328, 384), (444, 520))
+DRIFT = ((328, 384), (444, 524))
 HEAD_WIDTH = 7
 HEAD_LENGTH = 9
 
-# Where the rules act (x, y): M1 at spawning, M3 on the descent and on the
-# ascent, M2 on the sea floor, M4 during the calyptopis stages, M6 short of
-# the winter sea ice and M5 under its edge.
-CROSSES = {
-    "M1": [(140, 124)],
-    "M2": [],
-    "M3": [(140.6, 177), (246.6, 133)],
-    "M4": [(352, LANE)],
-    "M6": [(474, LANE)],
-    "M5": [(498, LANE)],
+# Where the rules act (x, y), which is where their codes are written: M1 at
+# spawning, M3 on the descent and on the ascent, M2 on the sea floor, M4
+# during the calyptopis stages, M6 short of the winter sea ice and M5 under
+# its edge.
+RULES = {
+    "M1": [(140, 125)],
+    "M2": [(186, 242)],
+    "M3": [(140, 180), (246.5, 128)],
+    "M4": [(351, LANE)],
+    "M6": [(468, LANE)],
+    "M5": [(497, LANE)],
 }
 
 
@@ -685,6 +691,18 @@ def to_patch(geom, **kwargs):
     )
 
 
+class RuleBoxHandler(HandlerBase):
+    """Legend handle of the rules: the letter M in the box of a rule, with
+    less padding, so that the box fits in a line of the legend."""
+
+    def create_artists(self, legend, orig_handle, xdescent, ydescent, width,
+                       height, fontsize, trans):
+        return [Text(width / 2 - xdescent, height / 2 - ydescent, "M",
+                     ha="center", va="center_baseline", fontsize=fontsize,
+                     bbox={**make_label_bbox(), "boxstyle": "round,pad=0.15"},
+                     transform=trans)]
+
+
 # ---------------------------------------------------------------------------
 # Panel (b): the diagram
 # ---------------------------------------------------------------------------
@@ -710,6 +728,9 @@ def draw_life_cycle(ax) -> None:
     # Sea floor, sea ice and the sea surface between the two slabs.
     for profile in (SPAWNING_ZONE, SHELF_SLOPE):
         draw(sea_floor(profile, height), SEA_FLOOR_COLOR)
+        curve = pictograms.open_curve(profile)
+        ax.plot(curve[:, 0], curve[:, 1], color=SIMULATED,
+                linewidth=frame_width)
     for x_range, seed in ((ICE_SUMMER, 3), (ICE_WINTER, 5)):
         draw(sea_ice(*x_range, seed=seed), SEA_ICE_COLOR,
              edgecolor=SIMULATED, linewidth=frame_width)
@@ -745,53 +766,47 @@ def draw_life_cycle(ax) -> None:
     for x_start, x_end in DRIFT:
         draw(drift_arrow(x_start, x_end, LANE), SIMULATED)
 
-    # The rules, where they act.
-    for rule, points in CROSSES.items():
+    # The rules, where they act: their codes in boxes like those of the
+    # subareas of the map, but opaque, so that the path does not show
+    # through the code.
+    for rule, points in RULES.items():
         for x, y in points:
-            ax.plot(x, y, marker="x", markersize=CROSS_SIZE,
-                    markeredgewidth=PATH_WIDTH, color=RULE_COLORS[rule],
-                    zorder=3)
+            ax.text(x, y, rule, color=RULE_COLORS[rule], ha="center",
+                    va="center", bbox=make_label_bbox(), zorder=3)
 
     # Labels.
     text(44, SURFACE, "Sea ice retreats")
     text(611, SURFACE, "Sea ice advances")
     text(131, 104, "Spawning", NOT_SIMULATED, ha="right")
-    text(131, 124, "M1 sea ice", RULE_COLORS["M1"], ha="right")
     text(131, 158, "Embryo", NOT_SIMULATED, ha="right")
     text(264, 172, "Nauplius", NOT_SIMULATED, ha="left")
-    text(193, 128, f"{DESCENT_ASCENT_DAYS} days", NOT_SIMULATED)
-    text(193, 155, "M3 cold water", RULE_COLORS["M3"])
-    text(186, 230, "(M2 sea floor)", RULE_COLORS["M2"])
+    text(193, 154, f"{DESCENT_ASCENT_DAYS} days", NOT_SIMULATED)
     text(CALYPTOPIS[1][0], NAMES, "Calyptopis I-III")
     text(FURCILIA_EARLY[1][0], NAMES, "Furcilia I-III")
     text(edge_x, NAMES, "Furcilia IV-VI")
-    text(CROSSES["M4"][0][0], ROWS[0], "M4 starvation", RULE_COLORS["M4"])
-    text(DRIFT[1][1], ROWS[0], "M6 no sea-ice advance", RULE_COLORS["M6"],
-         ha="right")
-    text(DRIFT[1][1], ROWS[1], "M5 before furcilia IV", RULE_COLORS["M5"],
-         ha="right")
     for (_, (x, _)), name in ((RECRUIT_OFF, "off-shelf/slope"),
                               (RECRUIT_ON, "on-shelf/slope")):
         text(x, ROWS[0], "Recruit")
         text(x, ROWS[1], name)
-    text(8, 256, "Assumed spawning zone", ha="left")
-    text(8, 268.5, "(1000-2000 m)", ha="left")
-    text(width - 8, 256, "Shelf and slope", ha="right")
-    text(width - 8, 268.5, f"(<{SHELF_SLOPE_MAX} m)", ha="right")
+    text(8, 254, "Assumed spawning zone", ha="left")
+    text(8, 266.5, "(1000-2000 m)", ha="left")
+    text(width - 8, 254, "Shelf and slope", ha="right")
+    text(width - 8, 266.5, f"(<{SHELF_SLOPE_MAX} m)", ha="right")
     text(edge_x - 5, edge_y - 8, f"{SHELF_SLOPE_MAX} m", ha="right")
 
-    # Legend: the two parts of the path, and the cross of the rules.
+    # Legend: the two parts of the path, and the box of a rule.
+    rule_box = mpatches.Patch(label="Rule of the classification, where it acts")
     ax.legend(
         handles=[
             Line2D([], [], color=NOT_SIMULATED, linewidth=PATH_WIDTH,
                    dashes=(3, 2.5), label="Not simulated"),
             Line2D([], [], color=SIMULATED, linewidth=PATH_WIDTH,
                    label="Simulated drift with the currents"),
-            Line2D([], [], color=SIMULATED, linestyle="none", marker="x",
-                   markersize=CROSS_SIZE, markeredgewidth=PATH_WIDTH,
-                   label="Where a rule of the classification acts"),
+            rule_box,
         ],
+        handler_map={rule_box: RuleBoxHandler()},
         loc="lower center",
+        bbox_to_anchor=(LEGEND_X / width, 0),
         alignment="left",
         framealpha=1.0,
     )
