@@ -32,7 +32,8 @@ Panel (b), the diagram: what happens to a krill larva between spawning and
 its first winter, and where each rule of the classification acts. It is drawn
 from shapes and reads no data. Time runs from left to right, from spawning in
 summer to the advance of sea ice, and depth from the sea surface at the top
-to the sea floor at the bottom. Neither is to scale.
+to the sea floor at the bottom. Neither is to scale. The bottom of the panel
+is the sea floor at 2000 m, on both sides: a deeper sea floor does not show.
 
   - Gray and dashed: the 24 days between spawning and the first feeding
     stage (calyptopis I), which are not simulated. The embryo sinks and
@@ -286,12 +287,15 @@ ICE_WINTER = (492, 730)
 ICE_ABOVE, ICE_BELOW = 12, 13
 
 # Sea floor: under the spawning adult, the assumed spawning zone; under the
-# winter sea ice, the shelf and slope. Both run off the bottom of the panel.
-# Between the two the water is too deep for the sea floor to show.
+# winter sea ice, the shelf and slope. The bottom of the panel is the sea
+# floor at SHELF_SLOPE_MAX for both: the spawning zone runs off the panel
+# there, and the shelf and slope come out of it there. Between the two the
+# water is too deep for the sea floor to show.
 SPAWNING_ZONE = [(-5, 190), (60, 207), (140, 229), (190, 246), (222, 266), (240, 292)]
-SHELF_SLOPE = [(562, 300), (592, 258), (618, 220), (654, 190), (690, 172), (726, 164)]
-# The point of the sea floor at SHELF_SLOPE_MAX: a point of SHELF_SLOPE.
-SHELF_SLOPE_EDGE = (618, 220)
+SHELF_SLOPE = [(613, 318), (618, 287), (624, 254), (637, 222), (661, 195), (694, 178), (726, 172)]
+# The point of the sea floor at SHELF_SLOPE_MAX: a point of SHELF_SLOPE, at
+# the bottom of the panel.
+SHELF_SLOPE_EDGE = (618, 287)
 
 # Stages: width (or height) and centre.
 ADULT = ({"w": 110}, (164, 64))
@@ -810,7 +814,7 @@ def draw_life_cycle(ax) -> None:
     text(8, 266.5, "(1000-2000 m)", ha="left")
     text(width - 8, 254, "Shelf and slope", ha="right")
     text(width - 8, 266.5, f"(<{SHELF_SLOPE_MAX} m)", ha="right")
-    text(edge_x - 5, edge_y - 8, f"{SHELF_SLOPE_MAX} m", ha="right")
+    text(edge_x - 5, edge_y - 14, f"{SHELF_SLOPE_MAX} m", ha="right")
 
     # Legend, in two columns: the two parts of the path, then the rules. The
     # lines are a little further apart than by default, to keep the boxes of

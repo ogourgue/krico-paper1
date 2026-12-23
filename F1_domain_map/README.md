@@ -27,7 +27,7 @@ The sea-ice edges are context for the low sea-ice extent since 2016, not analysi
 A diagram, not a data figure: it is drawn from shapes and reads no data. Time runs from left to right, from spawning in summer to the advance of sea ice, and depth from the sea surface at the top to the sea floor at the bottom. Neither is to scale.
 
 - **Sea ice,** at both ends of the surface: it retreats before spawning (left) and advances at the end (right).
-- **Sea floor:** the assumed spawning zone (1000-2000 m) under the spawning adult, the shelf and slope (shallower than 2000 m) under the winter sea ice. Between the two the water is too deep for the sea floor to show.
+- **Sea floor:** the assumed spawning zone (1000-2000 m) under the spawning adult, the shelf and slope (shallower than 2000 m) under the winter sea ice. The bottom of the panel is the sea floor at 2000 m on both sides: the spawning zone runs off the panel there, and the shelf and slope come out of it there. Between the two the water is too deep for the sea floor to show.
 - **In gray and dashed, what is not simulated:** the adult spawns near the surface, the embryo sinks and hatches at depth, and the nauplius swims back up. This takes 24 days.
 - **In black, what is simulated:** the larva drifts with the currents from its first feeding stage (calyptopis I), through the calyptopis and furcilia stages, until sea ice advances over it.
 - **The code of each rule of the classification is written where the rule acts,** in a box like those of the subareas of the map, once per rule. The legend says in a few words what each rule removes:
@@ -41,7 +41,7 @@ A diagram, not a data figure: it is drawn from shapes and reads no data. Time ru
 | M5 | On the drift, under the edge of the winter sea ice | Sea ice before furcilia IV | Sea ice advances over a larva younger than furcilia IV |
 | M6 | On the drift, short of the winter sea ice | No sea-ice advance | Sea ice never advances over the larva |
 
-- **The larvae that no rule removes** are the furcilia IV to VI under the winter sea ice, labelled "ready for winter": the winter under sea ice is not simulated. They are drawn in two places, which are the two classes: where the sea floor is deeper than 2000 m (off-shelf/slope) and where it is shallower (on-shelf/slope). A dotted line rises from the sea floor at 2000 m between the two.
+- **The larvae that no rule removes** are the furcilia IV to VI under the winter sea ice, labelled "ready for winter": the winter under sea ice is not simulated. They are drawn in two places, which are the two classes: where the sea floor is deeper than 2000 m (off-shelf/slope) and where it is shallower (on-shelf/slope). A dotted line rises between the two from the sea floor at 2000 m, which is at the bottom of the panel.
 
 The diagram gives no threshold of a rule: they are in the text.
 
