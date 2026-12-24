@@ -1,0 +1,64 @@
+subarea,name,rule,assigned_pct,alone_pct,hidden_pct,hidden_by_M1_pct,hidden_by_M3_pct,hidden_by_M4_pct
+88.3,Bellingshausen Sea,M1_spawning_under_ice,56.9986,56.9986,0.0000,,,
+88.3,Bellingshausen Sea,M3_cold_sensitivity,0.0001,0.0002,0.0001,0.0001,,
+88.3,Bellingshausen Sea,M4_calyptopis_starvation,7.7815,52.5973,44.8158,44.8158,0.0000,
+88.3,Bellingshausen Sea,M5_overwintering_stage,12.5350,34.1031,21.5681,16.0315,0.0000,5.5367
+88.3,Bellingshausen Sea,M6_and_censored,5.6867,11.2299,5.5432,5.3615,0.0000,0.1817
+88.3,Bellingshausen Sea,exited_domain,0.0461,0.0501,0.0040,0.0033,0.0000,0.0007
+88.3,Bellingshausen Sea,ready_for_winter,16.9520,54.6169,37.6649,35.6023,0.0001,2.0625
+48.1,Antarctic Peninsula,M1_spawning_under_ice,10.0236,10.0236,0.0000,,,
+48.1,Antarctic Peninsula,M3_cold_sensitivity,0.2522,0.2522,0.0000,0.0000,,
+48.1,Antarctic Peninsula,M4_calyptopis_starvation,5.2305,12.7922,7.5617,7.5617,0.0000,
+48.1,Antarctic Peninsula,M5_overwintering_stage,8.5170,15.4383,6.9214,3.8136,0.0000,3.1078
+48.1,Antarctic Peninsula,M6_and_censored,29.7865,31.2388,1.4523,0.9217,0.1519,0.3787
+48.1,Antarctic Peninsula,exited_domain,0.0321,0.0345,0.0024,0.0008,0.0000,0.0016
+48.1,Antarctic Peninsula,ready_for_winter,46.1581,53.2884,7.1302,5.2875,0.1003,1.7424
+48.2,South Orkney Islands,M1_spawning_under_ice,12.3188,12.3188,0.0000,,,
+48.2,South Orkney Islands,M3_cold_sensitivity,0.0351,0.0351,0.0000,0.0000,,
+48.2,South Orkney Islands,M4_calyptopis_starvation,3.8785,10.9464,7.0679,7.0679,0.0000,
+48.2,South Orkney Islands,M5_overwintering_stage,6.8057,8.0621,1.2564,0.4358,0.0000,0.8206
+48.2,South Orkney Islands,M6_and_censored,21.7818,25.7507,3.9688,2.9322,0.0109,1.0258
+48.2,South Orkney Islands,exited_domain,0.0025,0.0026,0.0000,0.0000,0.0000,0.0000
+48.2,South Orkney Islands,ready_for_winter,55.1776,66.1847,11.0071,8.9508,0.0242,2.0321
+48.3,South Georgia,M1_spawning_under_ice,0.0000,0.0000,0.0000,,,
+48.3,South Georgia,M3_cold_sensitivity,0.0000,0.0000,0.0000,0.0000,,
+48.3,South Georgia,M4_calyptopis_starvation,0.0000,0.0000,0.0000,0.0000,0.0000,
+48.3,South Georgia,M5_overwintering_stage,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+48.3,South Georgia,M6_and_censored,98.1759,98.1759,0.0000,0.0000,0.0000,0.0000
+48.3,South Georgia,exited_domain,1.0626,1.0626,0.0000,0.0000,0.0000,0.0000
+48.3,South Georgia,ready_for_winter,0.7615,0.7615,0.0000,0.0000,0.0000,0.0000
+48.4,South Sandwich Islands,M1_spawning_under_ice,12.3489,12.3489,0.0000,,,
+48.4,South Sandwich Islands,M3_cold_sensitivity,0.0000,0.0000,0.0000,0.0000,,
+48.4,South Sandwich Islands,M4_calyptopis_starvation,1.2688,6.5329,5.2641,5.2641,0.0000,
+48.4,South Sandwich Islands,M5_overwintering_stage,1.9055,1.9337,0.0281,0.0180,0.0000,0.0101
+48.4,South Sandwich Islands,M6_and_censored,24.6636,30.8064,6.1428,5.4509,0.0000,0.6919
+48.4,South Sandwich Islands,exited_domain,0.0000,0.0000,0.0000,0.0000,0.0000,0.0000
+48.4,South Sandwich Islands,ready_for_winter,59.8132,67.2599,7.4468,6.8800,0.0000,0.5668
+48.5,Weddell Sea,M1_spawning_under_ice,88.8773,88.8773,0.0000,,,
+48.5,Weddell Sea,M3_cold_sensitivity,0.0867,0.7383,0.6515,0.6515,,
+48.5,Weddell Sea,M4_calyptopis_starvation,8.8496,96.6610,87.8114,87.7556,0.0558,
+48.5,Weddell Sea,M5_overwintering_stage,1.8307,79.3532,77.5225,69.3704,0.0824,8.0697
+48.5,Weddell Sea,M6_and_censored,0.0058,0.0602,0.0544,0.0522,0.0000,0.0023
+48.5,Weddell Sea,exited_domain,0.1025,1.0913,0.9889,0.9055,0.0036,0.0798
+48.5,Weddell Sea,ready_for_winter,0.2474,19.4953,19.2479,18.5493,0.0007,0.6978
+48.6N,Bouvet,M1_spawning_under_ice,0.2450,0.2450,0.0000,,,
+48.6N,Bouvet,M3_cold_sensitivity,0.0000,0.0000,0.0000,0.0000,,
+48.6N,Bouvet,M4_calyptopis_starvation,0.0346,0.1036,0.0690,0.0690,0.0000,
+48.6N,Bouvet,M5_overwintering_stage,0.0011,0.0011,0.0000,0.0000,0.0000,0.0000
+48.6N,Bouvet,M6_and_censored,94.0154,94.2799,0.2645,0.2312,0.0000,0.0333
+48.6N,Bouvet,exited_domain,3.4692,3.4692,0.0000,0.0000,0.0000,0.0000
+48.6N,Bouvet,ready_for_winter,2.2347,2.2498,0.0151,0.0138,0.0000,0.0013
+48.6S,Dronning Maud Land,M1_spawning_under_ice,42.0307,42.0307,0.0000,,,
+48.6S,Dronning Maud Land,M3_cold_sensitivity,0.1335,0.2909,0.1574,0.1574,,
+48.6S,Dronning Maud Land,M4_calyptopis_starvation,24.8301,56.2006,31.3704,31.2740,0.0965,
+48.6S,Dronning Maud Land,M5_overwintering_stage,25.5425,77.9336,52.3910,29.0015,0.1284,23.2611
+48.6S,Dronning Maud Land,M6_and_censored,0.0453,0.1596,0.1143,0.1054,0.0000,0.0089
+48.6S,Dronning Maud Land,exited_domain,0.0085,0.0691,0.0607,0.0518,0.0000,0.0088
+48.6S,Dronning Maud Land,ready_for_winter,7.4094,21.8376,14.4282,12.8719,0.0050,1.5513
+domain,Domain,M1_spawning_under_ice,28.3778,28.3778,0.0000,,,
+domain,Domain,M3_cold_sensitivity,0.0607,0.1988,0.1381,0.1381,,
+domain,Domain,M4_calyptopis_starvation,6.3584,30.9843,24.6259,24.6035,0.0224,
+domain,Domain,M5_overwintering_stage,6.2255,29.0213,22.7958,17.6130,0.0313,5.1516
+domain,Domain,M6_and_censored,39.5385,41.0453,1.5068,1.2427,0.0153,0.2487
+domain,Domain,exited_domain,0.7645,0.9519,0.1874,0.1710,0.0007,0.0158
+domain,Domain,ready_for_winter,18.6745,28.9815,10.3070,9.3512,0.0134,0.9423
